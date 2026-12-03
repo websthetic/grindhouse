@@ -1,0 +1,48 @@
+{#
+    Membership plan cards (+ private coaching packages row). Prices: _data/plans.js. Styles: sections.less.
+    Set before including:
+      planList     list of plans (default: trial week + the three semi-private plans)
+      memTitle     heading (default: Memberships)
+      memText      intro line
+      hidePrivate  true to leave out the private coaching row
+#}
+{% set _plans = planList or [plans.trial].concat(plans.semiPrivate) %}
+{% set check = '<svg class="cs-check" aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' %}
+<section id="memberships">
+    <div class="cs-container">
+        <div class="cs-header">
+            <h2 class="cs-title"><span class="cs-line">{{ memTitle or "Memberships" }}</span></h2>
+            <p class="cs-text">
+                {{ memText or "Start with a one-week trial, then pick the membership that fits your goals and your schedule. All prices plus HST." }}
+            </p>
+        </div>
+        <ul class="cs-plan-group cs-count-{{ _plans | length }}">
+            {% for plan in _plans %}
+            <li class="cs-plan{% if plan.featured %} cs-featured{% endif %}">
+                <span class="cs-badge">{{ plan.badge }}</span>
+                <h3 class="cs-plan-name">{{ plan.name }}</h3>
+                <p class="cs-price"><span class="cs-amount">{{ plan.amount }}</span> <span class="cs-term">{{ plan.term }}</span></p>
+                <p class="cs-plan-text">{{ plan.text }}</p>
+                <ul class="cs-features">
+                    {% for feature in plan.features %}
+                    <li class="cs-feature">{{ check | safe }}<span>{{ feature | safe }}</span></li>
+                    {% endfor %}
+                </ul>
+                <a href="{{ plan.url or "/trial/" }}" class="{{ 'cs-button-solid' if plan.featured else 'cs-button-outline' }} cs-plan-button">{{ plan.button }}</a>
+            </li>
+            {% endfor %}
+        </ul>
+        {% if not hidePrivate %}
+        <!-- Private coaching packages -->
+        <div class="cs-private">
+            <h3 class="cs-private-title">Private Coaching</h3>
+            <ul class="cs-private-list">
+                {% for pack in plans.private %}
+                <li class="cs-private-item"><span class="cs-private-amount">{{ pack.amount }}</span> {{ pack.sessions }} sessions</li>
+                {% endfor %}
+            </ul>
+            <a href="/private-training/" class="cs-link">About private coaching <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        </div>
+        {% endif %}
+    </div>
+</section>

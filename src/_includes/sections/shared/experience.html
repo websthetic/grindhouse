@@ -1,0 +1,61 @@
+{#
+    Scroll story - centred title, then on desktop a big photo sticks on the left while the steps scroll past on the
+    right; the photo swaps to match the step in the middle of the screen and a red line fills as you go (see
+    /assets/js/experience.js). The intro line and button sit under the title on phones and after the last step on
+    desktop (one place in the markup, moved by the grid).
+    On phones each step shows its own photo above its text. Styles: sections.less.
+    Set before including:
+      expSteps   a list from _data/steps.js (default: steps.home)
+      expTitle   [first line, accent line] (default: The Grindhouse / Experience)
+      expText    intro paragraph
+      expButton  button label - links to the trial (leave unset for no button)
+#}
+{% set _steps = expSteps or steps.home %}
+{% set _title = expTitle or ["The Grindhouse", "Experience"] %}
+{% set _total = ("0" + (_steps | length)) if (_steps | length) < 10 else (_steps | length) %}
+<section id="experience">
+    <div class="cs-container">
+        <div class="cs-header">
+            <h2 class="cs-title">
+                <span class="cs-line">{{ _title[0] | safe }}</span>
+                <span class="cs-line cs-accent">{{ _title[1] | safe }}</span>
+            </h2>
+        </div>
+
+        <div class="cs-story">
+            <!-- the intro line and the button - under the title on phones, after the last step on desktop -->
+            <div class="cs-outro">
+                <p class="cs-text">
+                    {{ expText or "From your first session to your hundredth, here’s what training with us looks like." }}
+                </p>
+                {% if expButton %}<a href="/trial/" class="cs-button-solid">{{ expButton }}</a>{% endif %}
+            </div>
+
+            <!-- Desktop: the sticky photo - one image per step, stacked, the active one shows -->
+            <div class="cs-media" aria-hidden="true">
+                <div class="cs-frame">
+                    {% for step in _steps %}
+                    <img class="cs-shot{% if loop.first %} is-active{% endif %}" data-shot="{{ loop.index0 }}" src="{% if step.image.startsWith('/assets/') %}{% getUrl step.image | resize({ width: 1100 }) | webp %}{% else %}{{ step.image }}{% endif %}" alt="" width="640" height="760" loading="lazy" decoding="async" style="{{ step.crop or '--fx: 50%; --fy: 50%;' }}">
+                    {% endfor %}
+                    <span class="cs-counter"><span class="cs-counter-now">01</span> / {{ _total }}</span>
+                </div>
+            </div>
+
+            <ol class="cs-steps">
+                {% for step in _steps %}
+                {% set num = ("0" + loop.index) if loop.index < 10 else loop.index %}
+                <li class="cs-item{% if loop.first %} is-active{% endif %}" data-step="{{ loop.index0 }}">
+                    <!-- Phones: each step's own photo -->
+                    <span class="cs-picture" aria-hidden="true">
+                        <img src="{% if step.image.startsWith('/assets/') %}{% getUrl step.image | resize({ width: 800 }) | webp %}{% else %}{{ step.image }}{% endif %}" alt="" width="640" height="420" loading="lazy" decoding="async" style="{{ step.crop or '--fx: 50%; --fy: 50%;' }}">
+                    </span>
+                    <span class="cs-number" aria-hidden="true">{{ num }}</span>
+                    <h3 class="cs-h3">{{ step.title }}</h3>
+                    <p class="cs-short">{{ step.short }}</p>
+                    <p class="cs-long">{{ step.long }}</p>
+                </li>
+                {% endfor %}
+            </ol>
+        </div>
+    </div>
+</section>

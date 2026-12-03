@@ -1,0 +1,77 @@
+---
+title: "Boxing Classes & Training in Mississauga | Grindhouse Boxing Club"
+description: "Boxing classes and boxing training in Mississauga for every level, from beginner boxing classes to national champions. Technique-first semi-private and private boxing training on Queensway E."
+permalink: "/boxing/"
+hero:
+    topper: "Boxing classes in Mississauga"
+    title: ["Built on", "technique."]
+    text: "Real boxing, coached properly. From your first jab to fight night, every session is built on technique, conditioning and a coach who knows your name."
+    image: "/assets/images/site/bag-work-closeup.png"
+    imagePos: "60% 30%"
+    buttons:
+        - { label: "Book Your $45 Trial Week", url: "trial" }
+        - { label: "Ways To Train", url: "#ways-to-train", style: "outline" }
+    facts:
+        - { value: "Est. 2020", label: "Queensway E, Mississauga" }
+        - { value: "Level 4", label: "Boxing coaching expertise" }
+        - { value: "All levels", label: "First-timers to pros" }
+        - { value: "55kg", label: "National Champion coached here" }
+---
+
+{% extends "layouts/page.html" %}
+
+{% block body %}
+
+    {% include "sections/page-hero.html" %}
+
+    {% set b = {
+        label: "Not just a sport",
+        words: ["Discipline", "Confidence", "Focus"],
+        lead: "Boxing builds more than fitness. It builds discipline, confidence and a clear head, and it is one of the best workouts there is.",
+        text: [
+            "Grindhouse is a boutique boxing club in Mississauga. Our coaches train athletes of every level, from complete beginners and fitness-focused members to amateurs and professionals, with the same attention to detail.",
+            "You’ll learn real technique: stance, footwork, defence and combinations, built up step by step and put to work on the bags and pads. Boxing training is available during all of our operating hours."
+        ],
+        link: { url: "/about/", label: "Meet the coaches" },
+        photo: { src: "/assets/images/site/pad-work-close.jpg", alt: "Member throwing a punch on the pads", pos: "50% 30%" }
+    } %}
+    {% include "inner/creed.html" %}
+
+    {% set b = {
+        title: ["Boxing for", "every goal"],
+        text: "Whatever brings you to the gym, your coach builds your training around it.",
+        items: [
+            { title: "First-timers", text: "Never thrown a punch? Perfect. Our beginner boxing classes start with the basics at a comfortable pace, so you build confidence and good habits from day one." },
+            { title: "Fitness &amp; weight loss", text: "Boxing training mixed with strength and conditioning burns serious energy and keeps every session interesting, with no two workouts the same." },
+            { title: "Confidence &amp; self-defence", text: "Learn to move, protect yourself and stay calm under pressure, in a supportive, welcoming room." },
+            { title: "Competition", text: "Preparing for the ring? Our coaches have taken amateur boxers from Provincials to a National Championship." }
+        ]
+    } %}
+    {% include "blocks/points.html" %}
+
+    {% set b = {
+        title: ["Inside a", "session"],
+        text: "Every session is designed to keep you engaged, energized and progressing toward your goals.",
+        steps: steps.boxingSession,
+        button: { label: "Book Your Trial", url: "/trial/" }
+    } %}
+    {% include "inner/process.html" %}
+
+    {% set storyTopper = "Coached at Grindhouse" %}
+    {% include "blocks/max-story.html" %}
+
+    {% set b = {
+        id: "ways-to-train",
+        title: ["Two ways", "to train"],
+        text: "Train boxing in a small group, one-on-one with a coach, or combine the two. Your trial week includes a private lesson, so you can try both.",
+        items: [
+            { url: "/semi-private-training/", title: "Semi-Private<br>Training", text: "Small-group boxing, strength and conditioning with a coach who knows your name and your numbers.", image: "/assets/images/site/semi-private-session.jpg", alt: "Members training together in a semi-private session", pos: "50% 40%" },
+            { url: "/private-training/", title: "Private<br>Coaching", text: "One-on-one boxing built entirely around your goals, your schedule and your starting point.", image: "/assets/images/site/private-coaching.jpg", alt: "Coach holding pads for a member in a private session", pos: "50% 40%" }
+        ]
+    } %}
+    {% include "inner/paths.html" %}
+
+    {% set b = { items: faqs.boxing, text: "Thinking about starting boxing? Here are the questions we hear most." } %}
+    {% include "inner/faq.html" %}
+
+{% endblock %}

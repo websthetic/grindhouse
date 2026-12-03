@@ -1,0 +1,1797 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// SHARED SECTIONS
+// Sections used on the homepage: Training, Experience (steps), Trainers, Testimonials,
+// Instagram and Memberships. Markup lives in _includes/sections/shared/.
+// Loaded by index.html. (The FAQ has its own stylesheet, faq.less.)
+// ─────────────────────────────────────────────────────────────────────────────
+
+/*-- -------------------------- -->
+<---          Training          -->
+<--- -------------------------- -*/
+
+/* Mobile - 360px */
+@media only screen and (min-width: 0rem) {
+    #training {
+        padding: var(--sectionPadding);
+        background-color: var(--nearBlack);
+        position: relative;
+        z-index: 2;
+
+        .cs-container {
+            width: 100%;
+            max-width: (1280/16rem);
+            margin: auto;
+        }
+
+        .cs-header {
+            /* 40px - 56px */
+            margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+            display: flex;
+            flex-direction: column;
+            gap: (16/16rem);
+        }
+
+        .cs-title {
+            /* 48px - 88px */
+            font-size: clamp(3rem, 5.6vw, 5.5rem);
+            line-height: 0.95;
+            max-width: none;
+            margin: 0;
+            color: var(--white);
+            /* two stacked lines */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cs-text {
+            max-width: (360/16rem);
+            margin: 0;
+            color: var(--white);
+            opacity: 0.7;
+        }
+
+        /* Service panels - tall photos with the copy laid over a dark fade at the bottom */
+        .cs-card-group {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: (12/16rem);
+        }
+
+        .cs-item {
+            list-style: none;
+        }
+
+        .cs-link {
+            height: 100%;
+            min-height: (440/16rem);
+            /* 24px - 36px */
+            padding: clamp(1.5rem, 2.8vw, 2.25rem);
+            text-decoration: none;
+            color: var(--white);
+            background-color: var(--charcoal);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+
+            /* dark fade so the copy always reads over the photo */
+            &:before {
+                content: "";
+                background: linear-gradient(180deg, rgba(17, 17, 17, 0.4) 0%, rgba(17, 17, 17, 0) 25%, rgba(17, 17, 17, 0.15) 40%, rgba(17, 17, 17, 0.8) 68%, rgba(17, 17, 17, 0.95) 100%);
+                position: absolute;
+                inset: 0;
+                z-index: -1;
+                pointer-events: none;
+            }
+
+            /* red bar that grows along the bottom edge on hover */
+            &:after {
+                content: "";
+                height: 4px;
+                background-color: var(--primary);
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            &:hover,
+            &:focus-visible {
+                .cs-picture img {
+                    filter: grayscale(0);
+                    transform: scale(1.05);
+                }
+
+                .cs-arrow {
+                    transform: translateX(4px);
+                }
+
+                .cs-number {
+                    color: var(--primary);
+                }
+
+                &:after {
+                    transform: scaleX(1);
+                }
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--primary);
+                outline-offset: 4px;
+            }
+        }
+
+        .cs-picture {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            display: block;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: 50% 40%;
+                /* black and white, colour on hover */
+                filter: grayscale(1);
+                display: block;
+                transition: filter 0.5s, transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+        }
+
+        .cs-number {
+            font-family: var(--headerFont);
+            /* 40px - 56px */
+            font-size: clamp(2.5rem, 4vw, 3.5rem);
+            line-height: 1;
+            color: var(--white);
+            transition: color 0.4s;
+        }
+
+        .cs-info {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .cs-h3 {
+            font-family: var(--headerFont);
+            /* 30px - 40px */
+            font-size: clamp(1.875rem, 3vw, 2.5rem);
+            line-height: 1;
+            max-width: (360/16rem);
+            margin: 0 0 (14/16rem);
+            color: var(--white);
+        }
+
+        .cs-item-text {
+            font-size: var(--bodyFontSize);
+            line-height: var(--bodyLineHeight);
+            max-width: (380/16rem);
+            color: var(--white);
+            opacity: 0.8;
+            display: block;
+        }
+
+        .cs-explore {
+            font-size: (14/16rem);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            white-space: nowrap;
+            margin-top: (24/16rem);
+            color: var(--white);
+            display: inline-flex;
+            align-items: center;
+            gap: (6/16rem);
+        }
+
+        .cs-arrow {
+            flex: none;
+            transition: transform 0.3s;
+        }
+    }
+}
+
+/* Tablet - 768px: taller panels */
+@media only screen and (min-width: 48rem) {
+    #training {
+        .cs-link {
+            min-height: (520/16rem);
+        }
+    }
+}
+
+/* Desktop - 1024px: header row, and the three panels side by side - the hovered one widens */
+@media only screen and (min-width: 64rem) {
+    #training {
+        .cs-header {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: (48/16rem);
+        }
+
+        .cs-text {
+            /* sits level with the top of the headline, like the reference */
+            align-self: center;
+        }
+
+        .cs-card-group {
+            flex-direction: row;
+            gap: (16/16rem);
+        }
+
+        .cs-item {
+            flex: 1 1 0;
+            min-width: 0;
+            transition: flex-grow 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+
+            &:hover,
+            &:focus-within {
+                flex-grow: 1.45;
+            }
+        }
+
+        .cs-link {
+            min-height: 0;
+            /* 560px - 640px tall */
+            height: clamp(35rem, 46vw, 40rem);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #training {
+        .cs-item,
+        .cs-link:after,
+        .cs-picture img {
+            transition: none;
+        }
+    }
+}
+
+/*-- -------------------------- -->
+<---         Experience         -->
+<--- -------------------------- -*/
+
+/* Mobile - 360px */
+@media only screen and (min-width: 0rem) {
+    #experience {
+        padding: var(--sectionPadding);
+        /* no bottom padding - the photo and the last step run to the section's edge */
+        padding-bottom: 0;
+        background-color: var(--nearBlack);
+        position: relative;
+        z-index: 2;
+        /* clip, not hidden - hidden would stop the photo from sticking */
+        overflow: clip;
+
+        .cs-container {
+            width: 100%;
+            max-width: (1280/16rem);
+            margin: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header - just the title, centred */
+        .cs-header {
+            /* 24px on phones (the intro line follows), 64px on desktop */
+            margin-bottom: clamp(1.5rem, 5vw, 4rem);
+            text-align: center;
+        }
+
+        .cs-title {
+            /* 48px - 88px */
+            font-size: clamp(3rem, 5.6vw, 5.5rem);
+            line-height: 0.95;
+            max-width: none;
+            margin: 0;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cs-accent {
+            color: var(--primary);
+        }
+
+        /* the intro line and the button - centred under the title on phones */
+        .cs-outro {
+            /* 40px - 56px */
+            margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .cs-text {
+            font-size: var(--bodyLargeFontSize);
+            line-height: var(--bodyLargeLineHeight);
+            max-width: (440/16rem);
+            margin: 0 0 (24/16rem);
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        /* ---------- Steps ---------- */
+        .cs-steps {
+            margin: 0;
+            padding: 0 0 0 (28/16rem);
+            display: flex;
+            flex-direction: column;
+            /* 40px - 56px */
+            gap: clamp(2.5rem, 5vw, 3.5rem);
+            position: relative;
+
+            /* the track, and the red line that fills it as you scroll. experience.js runs it from the first
+               marker to the last (--track-top / --track-h) and fills it (--progress) */
+            &:before,
+            &:after {
+                content: "";
+                width: 2px;
+                height: var(--track-h, 100%);
+                position: absolute;
+                top: var(--track-top, 0);
+                left: 0;
+            }
+
+            &:before {
+                background-color: rgba(237, 237, 237, 0.2);
+            }
+
+            &:after {
+                background-color: var(--primary);
+                transform: scaleY(var(--progress, 0));
+                transform-origin: top;
+            }
+        }
+
+        .cs-item {
+            list-style: none;
+            position: relative;
+            transition: opacity 0.4s;
+
+            /* the marker on the line */
+            &:before {
+                content: "";
+                width: (12/16rem);
+                height: (12/16rem);
+                background-color: var(--nearBlack);
+                border: 2px solid rgba(237, 237, 237, 0.4);
+                position: absolute;
+                top: (6/16rem);
+                left: (-35/16rem);
+                z-index: 1;
+                transition: background-color 0.3s, border-color 0.3s;
+            }
+        }
+
+        .cs-picture {
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            margin-bottom: (20/16rem);
+            background-color: var(--charcoal);
+            display: block;
+            overflow: hidden;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: var(--fx, 50%) var(--fy, 50%);
+                filter: grayscale(1);
+                display: block;
+            }
+        }
+
+        .cs-number {
+            font-family: var(--headerFont);
+            /* 40px - 64px */
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            line-height: 1;
+            margin-bottom: (12/16rem);
+            color: transparent;
+            -webkit-text-stroke: 1.5px rgba(237, 237, 237, 0.4);
+            display: block;
+            transition: color 0.4s, -webkit-text-stroke-color 0.4s;
+        }
+
+        .cs-h3 {
+            font-family: var(--headerFont);
+            /* 30px - 48px */
+            font-size: clamp(1.875rem, 3.6vw, 3rem);
+            line-height: 1;
+            text-transform: uppercase;
+            margin: 0 0 (14/16rem);
+            color: var(--white);
+        }
+
+        .cs-short {
+            font-size: var(--bodyLargeFontSize);
+            font-weight: 700;
+            line-height: 1.4;
+            margin: 0 0 (8/16rem);
+            color: var(--white);
+        }
+
+        .cs-long {
+            max-width: (480/16rem);
+            margin: 0;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        /* the active step */
+        .cs-item.is-active {
+            &:before {
+                background-color: var(--primary);
+                border-color: var(--primary);
+            }
+
+            .cs-number {
+                color: var(--primary);
+                -webkit-text-stroke-color: var(--primary);
+            }
+        }
+
+        /* phones: the section has no bottom padding, so the steps keep some space under the last one */
+        .cs-story {
+            padding-bottom: clamp(3.75rem, 7.82vw, 6.25rem);
+        }
+
+        /* the sticky photo is desktop only */
+        .cs-media {
+            display: none;
+        }
+    }
+}
+
+/* Desktop - 1024px: header row; full-bleed sticky photo left, steps scroll past on the right */
+@media only screen and (min-width: 64rem) {
+    #experience {
+        /* lets the photo measure how far it is from the screen edge (100cqw = the container's width) */
+        .cs-container {
+            container-type: inline-size;
+        }
+
+        .cs-story {
+            padding-bottom: 0;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            column-gap: clamp(3rem, 6vw, 6rem);
+        }
+
+        /* full bleed: reaches the left edge of the screen and fills its height while the steps scroll */
+        .cs-media {
+            display: block;
+            /* stays pinned through the steps and the closing line + button below them */
+            grid-column: 1;
+            grid-row: 1 / span 2;
+            height: 100vh;
+            margin-left: calc((100cqw - 100vw) / 2);
+            position: sticky;
+            top: 0;
+        }
+
+        .cs-frame {
+            height: 100%;
+            background-color: var(--charcoal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cs-shot {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: var(--fx, 50%) var(--fy, 50%);
+            filter: grayscale(1);
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transform: scale(1.06);
+            transition: opacity 0.6s, transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+            &.is-active {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .cs-counter {
+            font-family: var(--headerFont);
+            font-size: (20/16rem);
+            line-height: 1;
+            padding: (10/16rem) (14/16rem);
+            background-color: var(--nearBlack);
+            color: var(--white);
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            z-index: 2;
+        }
+
+        .cs-counter-now {
+            color: var(--primary);
+        }
+
+        /* the photos live in the sticky frame */
+        .cs-picture {
+            display: none;
+        }
+
+        /* each step gets about half a screen, so they pass one at a time beside the photo */
+        .cs-steps {
+            gap: 0;
+            /* start level with the middle of the screen, where the steps switch */
+            padding-top: calc(50vh - 2rem);
+            grid-column: 2;
+            grid-row: 1;
+
+        }
+
+        .cs-item {
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+
+            /* the last step only needs its own height - the closing line follows it */
+            &:last-child {
+                min-height: 0;
+            }
+        }
+
+        /* desktop: after the last step, lined up with the steps' text */
+        .cs-outro {
+            grid-column: 2;
+            grid-row: 2;
+            margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
+            /* room below the button before the photo and section end */
+            padding: 0 0 clamp(4rem, 12vh, 7.5rem) (28/16rem);
+            text-align: left;
+            align-items: flex-start;
+        }
+
+        /* with the script running, steps you're not on step back */
+        &.is-story .cs-item:not(.is-active) {
+            opacity: 0.35;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #experience {
+        .cs-item,
+        .cs-shot,
+        .cs-number {
+            transition: none;
+        }
+
+        .cs-shot {
+            transform: none;
+        }
+    }
+}
+
+/*-- -------------------------- -->
+<---          Trainers          -->
+<--- -------------------------- -*/
+
+/* Mobile - 360px */
+@media only screen and (min-width: 0rem) {
+    #trainers {
+        padding: var(--sectionPadding);
+        background-color: var(--nearBlack);
+        position: relative;
+        z-index: 2;
+
+        .cs-container {
+            width: 100%;
+            max-width: (1280/16rem);
+            margin: auto;
+        }
+
+        .cs-header {
+            /* 32px - 48px */
+            margin-bottom: clamp(2rem, 4.5vw, 3rem);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: (16/16rem);
+        }
+
+        .cs-title {
+            /* 48px - 88px */
+            font-size: clamp(3rem, 5.6vw, 5.5rem);
+            line-height: 0.95;
+            max-width: none;
+            margin: 0;
+            color: var(--white);
+        }
+
+        .cs-link {
+            font-size: (14/16rem);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            /* sits level with the middle of the heading */
+            margin-bottom: clamp(0.75rem, 2vw, 1.5rem);
+            color: var(--white);
+            display: inline-flex;
+            align-items: center;
+            gap: (6/16rem);
+
+            &:hover .cs-arrow {
+                transform: translateX(4px);
+            }
+        }
+
+        .cs-arrow {
+            transition: transform 0.3s;
+        }
+
+        .cs-card-group {
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: (20/16rem);
+        }
+
+        /* bordered card - portrait on the left, details along the bottom right */
+        .cs-item {
+            list-style: none;
+            /* 20px - 32px */
+            padding: clamp(1.25rem, 2.5vw, 2rem);
+            border: 1px solid rgba(237, 237, 237, 0.12);
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            gap: clamp(1.5rem, 3vw, 2rem);
+            transition: border-color 0.3s;
+
+            &:hover {
+                border-color: rgba(237, 237, 237, 0.35);
+
+                .cs-picture img {
+                    transform: scale(1.03);
+                }
+            }
+        }
+
+        .cs-picture {
+            width: 100%;
+            /* tall portrait */
+            aspect-ratio: 2 / 3;
+            background-color: #1b1b1b;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                /* keeps the face in frame when the square photo is cropped to a tall portrait */
+                object-position: 50% 20%;
+                display: block;
+                transition: transform 0.6s;
+            }
+        }
+
+        .cs-placeholder {
+            font-size: (12/16rem);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(237, 237, 237, 0.45);
+        }
+
+        /* details sit along the bottom of the card */
+        .cs-info {
+            align-self: end;
+        }
+
+        .cs-role {
+            font-size: var(--topperFontSize);
+            line-height: var(--topperLineHeight);
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: (8/16rem);
+            color: var(--primary);
+            display: block;
+        }
+
+        .cs-name {
+            /* 36px - 52px */
+            font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+            line-height: 1;
+            margin: 0 0 (14/16rem);
+            color: var(--white);
+        }
+
+        .cs-bio {
+            font-size: var(--bodyFontSize);
+            line-height: var(--bodyLineHeight);
+            max-width: (340/16rem);
+            margin: 0;
+            color: var(--white);
+            opacity: 0.6;
+        }
+    }
+}
+
+/* Mobile - shorter cards: square photo (the full original image) instead of the tall portrait */
+@media only screen and (max-width: 47.9375rem) {
+    #trainers {
+        .cs-picture {
+            aspect-ratio: 1 / 1;
+        }
+    }
+}
+
+/* Tablet - 768px: portrait beside the details */
+@media only screen and (min-width: 48rem) {
+    #trainers {
+        .cs-item {
+            /* larger portrait */
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+        }
+    }
+}
+
+/* Desktop - 1024px: two cards side by side */
+@media only screen and (min-width: 64rem) {
+    #trainers {
+        .cs-card-group {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            /* shared rows (spacer, role, name, bio) so both cards line up while sitting at the bottom */
+            grid-template-rows: 1fr auto auto auto;
+            column-gap: (24/16rem);
+            row-gap: 0;
+        }
+
+        .cs-item {
+            grid-row: span 4;
+            grid-template-rows: subgrid;
+            row-gap: 0;
+        }
+
+        .cs-picture {
+            grid-column: 1;
+            grid-row: 1 / -1;
+        }
+
+        /* role, name and bio become items of the shared rows */
+        .cs-info {
+            display: contents;
+        }
+
+        .cs-role,
+        .cs-name,
+        .cs-bio {
+            grid-column: 2;
+        }
+
+        .cs-role {
+            grid-row: 2;
+        }
+
+        .cs-name {
+            grid-row: 3;
+        }
+
+        .cs-bio {
+            grid-row: 4;
+        }
+    }
+}
+
+/*-- -------------------------- -->
+<---        Testimonials        -->
+<--- -------------------------- -*/
+
+/* Near-black with faint vertical grid lines; the heading on the left, the quote card (flat grey) spans three
+   columns, and the fourth column holds the counter, the Google link and Next / Previous. */
+
+/* Mobile - 360px */
+@media only screen and (min-width: 0rem) {
+    #testimonials {
+        padding: var(--sectionPadding);
+        background-color: var(--nearBlack);
+        position: relative;
+        z-index: 2;
+        overflow: hidden;
+
+        /* --line: the grid line colour */
+        --line: rgba(237, 237, 237, 0.08);
+
+        .cs-container {
+            width: 100%;
+            max-width: (1280/16rem);
+            margin: auto;
+            position: relative;
+
+            /* the grid lines - run the full height of the section (it clips them) */
+            &:before {
+                content: "";
+                position: absolute;
+                top: -50rem;
+                bottom: -50rem;
+                left: 0;
+                right: 0;
+                border-left: 1px solid var(--line);
+                border-right: 1px solid var(--line);
+                pointer-events: none;
+            }
+        }
+
+        .cs-title {
+            /* 48px - 88px */
+            font-size: clamp(3rem, 5.6vw, 5.5rem);
+            line-height: 0.95;
+            max-width: none;
+            /* 32px - 64px */
+            margin: 0 0 clamp(2rem, 5vw, 4rem);
+            padding: 0 (16/16rem);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .cs-accent {
+            color: var(--primary);
+        }
+
+        .cs-carousel {
+            border-top: 1px solid var(--line);
+            border-bottom: 1px solid var(--line);
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            position: relative;
+        }
+
+        /* ---------- the card ---------- */
+        .cs-card {
+            /* 360px - 560px */
+            min-height: clamp(22.5rem, 40vw, 35rem);
+            /* flat grey */
+            background-color: var(--charcoal);
+            display: grid;
+            position: relative;
+            overflow: hidden;
+            touch-action: pan-y;
+        }
+
+        /* the auto-advance timer - a red bar along the top of the card */
+        .cs-timer {
+            height: 3px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 2;
+            background-color: rgba(237, 237, 237, 0.1);
+            pointer-events: none;
+        }
+
+        .cs-timer-fill {
+            width: 100%;
+            height: 100%;
+            background-color: var(--primary);
+            display: block;
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+
+        .cs-timer.is-running .cs-timer-fill {
+            animation: review-timer 8s linear forwards;
+        }
+
+        &.is-paused .cs-timer.is-running .cs-timer-fill {
+            animation-play-state: paused;
+        }
+
+        /* every quote in the same cell - the card is as tall as the longest */
+        .cs-slide {
+            margin: 0;
+            /* 24px - 72px */
+            padding: clamp(1.5rem, 5.5vw, 4.5rem);
+            grid-area: 1 / 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cs-initials {
+            font-family: var(--headerFont);
+            font-size: (22/16rem);
+            line-height: 1;
+            width: (56/16rem);
+            height: (56/16rem);
+            background-color: var(--primary);
+            color: var(--white);
+            display: grid;
+            place-items: center;
+            flex: none;
+            /* 32px - 64px */
+            margin-bottom: clamp(2rem, 5vw, 4rem);
+        }
+
+        .cs-quote {
+            margin: 0 0 auto;
+            max-width: (900/16rem);
+
+            p {
+                font-family: var(--bodyFont);
+                /* 22px - 38px */
+                font-size: clamp(1.375rem, 2.9vw, 2.375rem);
+                font-weight: 700;
+                line-height: 1.25;
+                margin: 0;
+                color: var(--white);
+
+                & + p {
+                    margin-top: (14/16rem);
+                }
+            }
+        }
+
+        /* long reviews come down a size so they still fit the card */
+        .cs-long .cs-quote p {
+            /* 18px - 26px */
+            font-size: clamp(1.125rem, 1.9vw, 1.625rem);
+            line-height: 1.4;
+        }
+
+        .cs-author {
+            /* 32px - 56px */
+            margin-top: clamp(2rem, 4.5vw, 3.5rem);
+            display: flex;
+            flex-direction: column;
+            gap: (6/16rem);
+        }
+
+        .cs-name {
+            font-family: var(--headerFont);
+            /* 22px - 28px */
+            font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+            line-height: 1;
+            text-transform: uppercase;
+            color: var(--white);
+        }
+
+        .cs-role {
+            font-size: (13/16rem);
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* ---------- the side column ---------- */
+        .cs-side {
+            border-top: 1px solid var(--line);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .cs-side-top {
+            padding: (20/16rem) (16/16rem);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: (12/16rem);
+        }
+
+        .cs-count {
+            font-family: var(--headerFont);
+            font-size: (20/16rem);
+            line-height: 1;
+            letter-spacing: 0.06em;
+            margin: 0;
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        .cs-count-now {
+            color: var(--white);
+        }
+
+        .cs-slashes {
+            color: var(--primary);
+            margin-left: (4/16rem);
+        }
+
+        .cs-link {
+            font-size: (13/16rem);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            color: var(--white);
+            display: inline-flex;
+            align-items: center;
+            gap: (6/16rem);
+
+            &:hover .cs-arrow {
+                transform: translateX(4px);
+            }
+        }
+
+        .cs-arrow {
+            transition: transform 0.3s;
+        }
+
+        /* Next / Previous - two rows on desktop, side by side on phones */
+        .cs-nav {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .cs-nav-button {
+            font-family: var(--headerFont);
+            /* 20px - 24px */
+            font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+            line-height: 1;
+            text-transform: uppercase;
+            /* 20px - 28px */
+            padding: clamp(1.25rem, 2vw, 1.75rem) (16/16rem);
+            background: none;
+            border: 0;
+            border-top: 1px solid var(--line);
+            color: var(--white);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: (12/16rem);
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s;
+
+            svg {
+                transition: transform 0.3s;
+            }
+
+            &:hover {
+                background-color: var(--primary);
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--primary);
+                outline-offset: -2px;
+            }
+        }
+
+        .cs-next {
+            order: 2;
+            border-left: 1px solid var(--line);
+
+            &:hover svg {
+                transform: translateX(4px);
+            }
+        }
+
+        .cs-prev {
+            order: 1;
+
+            &:hover svg {
+                transform: translateX(-4px);
+            }
+        }
+
+        /* with the script: only the active quote shows, sliding in */
+        &.is-carousel {
+            .cs-slide {
+                opacity: 0;
+                visibility: hidden;
+                transform: translateX(2rem);
+                transition: opacity 0.45s, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s 0.45s;
+
+                &.from-left {
+                    transform: translateX(-2rem);
+                }
+
+                &.is-active {
+                    opacity: 1;
+                    visibility: visible;
+                    transform: none;
+                    transition: opacity 0.45s 0.1s, transform 0.6s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s;
+                }
+            }
+        }
+
+        /* without the script: every quote listed, no buttons */
+        &:not(.is-carousel) {
+            .cs-slide {
+                grid-area: auto;
+            }
+
+            .cs-count,
+            .cs-nav {
+                display: none;
+            }
+        }
+    }
+}
+
+/* Desktop - 1024px: four columns - the card spans three, the side column is the fourth */
+@media only screen and (min-width: 64rem) {
+    #testimonials {
+        .cs-container:before {
+            /* lines on the column edges, a quarter apart */
+            border: 0;
+            background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+            background-size: 25% 100%;
+            border-right: 1px solid var(--line);
+        }
+
+        .cs-title {
+            padding: 0 (24/16rem);
+        }
+
+        .cs-carousel {
+            grid-template-columns: 3fr 1fr;
+        }
+
+        .cs-side {
+            border-top: 0;
+        }
+
+        .cs-side-top {
+            padding: (28/16rem) (24/16rem);
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: flex-start;
+            gap: (24/16rem);
+        }
+
+        .cs-count {
+            font-size: (22/16rem);
+        }
+
+        .cs-nav {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .cs-nav-button {
+            padding: (28/16rem) (24/16rem);
+        }
+
+        .cs-next {
+            order: 1;
+            border-left: 0;
+        }
+
+        .cs-prev {
+            order: 2;
+        }
+    }
+}
+
+@keyframes review-timer {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #testimonials {
+        /* no auto-advance, so no timer */
+        .cs-timer {
+            display: none;
+        }
+
+        .cs-slide,
+        .cs-nav-button,
+        .cs-nav-button svg {
+            transition: none !important;
+        }
+
+        .cs-slide {
+            transform: none !important;
+        }
+    }
+}
+
+/*-- -------------------------- -->
+<---         Instagram          -->
+<--- -------------------------- -*/
+
+/* Mobile - 360px */
+@media only screen and (min-width: 0rem) {
+    #instagram {
+        padding: clamp(3.75rem, 7.82vw, 6.25rem) (16/16rem);
+        background-color: var(--nearBlack);
+        position: relative;
+        z-index: 2;
+        overflow: hidden;
+
+        .cs-container {
+            width: 100%;
+            max-width: (1280/16rem);
+            margin: auto;
+        }
+
+        .cs-header {
+            /* 32px - 48px */
+            margin-bottom: clamp(2rem, 4.5vw, 3rem);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: (20/16rem);
+        }
+
+        .cs-title {
+            /* 48px - 88px */
+            font-size: clamp(3rem, 5.6vw, 5.5rem);
+            line-height: 0.95;
+            max-width: none;
+            margin: 0;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cs-accent {
+            color: var(--primary);
+        }
+
+        .cs-link {
+            font-size: (14/16rem);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            margin-bottom: (8/16rem);
+            color: var(--white);
+            display: inline-flex;
+            align-items: center;
+            gap: (6/16rem);
+
+            &:hover .cs-arrow {
+                transform: translateX(4px);
+            }
+        }
+
+        .cs-arrow {
+            transition: transform 0.3s;
+        }
+
+        /* Marquee - one full-bleed row scrolling left forever.
+           Two identical tracks sit side by side; each slides one full track width, so the loop has no seam. */
+        .cs-marquee {
+            /* space between photos: 12px - 24px */
+            --marquee-gap: clamp(0.75rem, 1.6vw, 1.5rem);
+            /* cancel the section's side padding so it touches the screen edges */
+            margin: 0 (-16/16rem);
+            display: flex;
+            overflow: hidden;
+
+            &:hover .cs-track {
+                animation-play-state: paused;
+            }
+        }
+
+        .cs-track {
+            /* the gap after the last tile keeps the spacing even where the two tracks meet */
+            margin: 0;
+            padding: 0 var(--marquee-gap) 0 0;
+            display: flex;
+            flex: none;
+            gap: var(--marquee-gap);
+            animation: instagram-marquee 40s linear infinite;
+        }
+
+        .cs-tile {
+            list-style: none;
+            /* 3:4 portrait photos, 216px - 336px wide */
+            width: clamp(13.5rem, 23vw, 21rem);
+            aspect-ratio: 3 / 4;
+            flex: none;
+            position: relative;
+        }
+
+        .cs-tile-link {
+            background-color: var(--charcoal);
+            display: block;
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                /* black and white, colour on hover */
+                filter: grayscale(1);
+                display: block;
+                transition: filter 0.5s, transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            /* subtle grain over every tile */
+            &:after {
+                content: "";
+                width: 100%;
+                height: 100%;
+                background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+                background-size: (150/16rem) (150/16rem);
+                opacity: 0.2;
+                mix-blend-mode: overlay;
+                position: absolute;
+                top: 0;
+                left: 0;
+                pointer-events: none;
+            }
+
+            &:hover,
+            &:focus-visible {
+                img {
+                    filter: grayscale(0);
+                    transform: scale(1.05);
+                }
+
+                .cs-overlay {
+                    opacity: 1;
+                }
+
+                .cs-ig {
+                    transform: scale(1);
+                }
+            }
+
+            &:focus-visible {
+                outline: 2px solid var(--primary);
+                outline-offset: 3px;
+            }
+        }
+
+        /* red wash and Instagram icon on hover */
+        .cs-overlay {
+            width: 100%;
+            height: 100%;
+            color: var(--white);
+            background-color: rgba(213, 43, 53, 0.35); /* --boxingRed at 35% */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .cs-ig {
+            width: (36/16rem);
+            height: auto;
+            transform: scale(0.7);
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    }
+}
+
+@keyframes instagram-marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-100%, 0, 0); }
+}
+
+/* Reduced motion: no scrolling - the row becomes a swipeable strip and the duplicate copy is hidden */
+@media (prefers-reduced-motion: reduce) {
+    #instagram {
+        .cs-marquee {
+            overflow-x: auto;
+        }
+
+        .cs-track {
+            animation: none;
+
+            &[aria-hidden="true"] {
+                display: none;
+            }
+        }
+    }
+}
+
+/*-- -------------------------- -->
+<---        Memberships         -->
+<--- -------------------------- -*/
+
+/* Mobile - 360px */
+@media only screen and (min-width: 0rem) {
+    #memberships {
+        padding: var(--sectionPadding);
+        background-color: var(--nearBlack);
+        position: relative;
+        z-index: 2;
+
+        .cs-container {
+            width: 100%;
+            max-width: (1280/16rem);
+            margin: auto;
+        }
+
+        .cs-header {
+            /* 32px - 56px */
+            margin-bottom: clamp(2rem, 5vw, 3.5rem);
+            display: flex;
+            flex-direction: column;
+            gap: (16/16rem);
+        }
+
+        .cs-title {
+            /* 48px - 88px */
+            font-size: clamp(3rem, 5.6vw, 5.5rem);
+            line-height: 0.95;
+            max-width: none;
+            margin: 0;
+            color: var(--white);
+        }
+
+        .cs-text {
+            max-width: (380/16rem);
+            margin: 0;
+            color: var(--white);
+            opacity: 0.7;
+        }
+
+        .cs-plan-group {
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: (20/16rem);
+        }
+
+        /* plan card - bordered like the trainer cards */
+        .cs-plan {
+            list-style: none;
+            /* 28px - 40px */
+            padding: clamp(1.75rem, 3vw, 2.5rem);
+            border: 1px solid rgba(237, 237, 237, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            transition: border-color 0.3s, transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+
+            &:hover {
+                border-color: rgba(237, 237, 237, 0.4);
+                transform: translateY(-4px);
+            }
+        }
+
+        .cs-badge {
+            font-size: var(--topperFontSize);
+            line-height: var(--topperLineHeight);
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: (16/16rem);
+            color: var(--primary);
+        }
+
+        .cs-plan-name {
+            /* 30px - 40px */
+            font-size: clamp(1.875rem, 2.8vw, 2.5rem);
+            line-height: 1;
+            margin: 0 0 (20/16rem);
+            color: var(--white);
+        }
+
+        .cs-price {
+            margin: 0 0 (16/16rem);
+            color: var(--white);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            column-gap: (8/16rem);
+            row-gap: (4/16rem);
+        }
+
+        .cs-amount {
+            font-family: var(--headerFont);
+            /* 56px - 80px */
+            font-size: clamp(3.5rem, 5.5vw, 5rem);
+            line-height: 1;
+        }
+
+        .cs-term {
+            font-size: (15/16rem);
+            font-weight: 700;
+            /* "/ month" stays together - drops under the price as one piece on narrow cards */
+            white-space: nowrap;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        .cs-plan-text {
+            font-size: (15/16rem);
+            line-height: 1.6;
+            margin: 0 0 (24/16rem);
+            color: var(--white);
+            opacity: 0.7;
+        }
+
+        .cs-features {
+            width: 100%;
+            margin: 0 0 (32/16rem);
+            padding: (24/16rem) 0 0;
+            border-top: 1px solid rgba(237, 237, 237, 0.15);
+            display: flex;
+            flex-direction: column;
+            gap: (12/16rem);
+        }
+
+        .cs-feature {
+            list-style: none;
+            font-size: (15/16rem);
+            line-height: 1.5;
+            color: var(--white);
+            display: flex;
+            align-items: flex-start;
+            gap: (10/16rem);
+        }
+
+        .cs-check {
+            margin-top: (3/16rem);
+            flex: none;
+            color: var(--primary);
+        }
+
+        /* button sits at the bottom so all three line up */
+        .cs-plan-button {
+            margin-top: auto;
+        }
+
+        .cs-button-outline {
+            color: var(--white);
+            border-color: var(--white);
+
+            &:before {
+                background-color: var(--white);
+            }
+
+            &:hover {
+                color: var(--nearBlack);
+            }
+        }
+
+        /* Featured trial card - solid Boxing Red */
+        .cs-featured {
+            background-color: var(--primary);
+            border-color: var(--primary);
+
+            &:hover {
+                border-color: var(--primary);
+            }
+
+            .cs-badge {
+                color: var(--white);
+            }
+
+            .cs-plan-text,
+            .cs-term {
+                opacity: 0.9;
+            }
+
+            .cs-features {
+                border-top-color: rgba(255, 255, 255, 0.35);
+            }
+
+            .cs-check {
+                color: var(--white);
+            }
+
+            /* white button, black sweep on hover */
+            .cs-button-solid {
+                color: var(--nearBlack);
+                background-color: var(--white);
+
+                &:hover {
+                    color: var(--white);
+                }
+            }
+        }
+
+        /* Private coaching packages - a bordered row under the plans */
+        .cs-private {
+            /* 20px - 32px */
+            margin-top: clamp(1.25rem, 2.5vw, 2rem);
+            /* 28px - 40px */
+            padding: clamp(1.75rem, 3vw, 2.5rem);
+            border: 1px solid rgba(237, 237, 237, 0.15);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: (20/16rem);
+        }
+
+        .cs-private-title {
+            /* 30px - 40px */
+            font-size: clamp(1.875rem, 2.8vw, 2.5rem);
+            line-height: 1;
+            margin: 0;
+            color: var(--white);
+        }
+
+        .cs-private-list {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-wrap: wrap;
+            column-gap: (40/16rem);
+            row-gap: (12/16rem);
+        }
+
+        .cs-private-item {
+            list-style: none;
+            font-size: (15/16rem);
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: rgba(237, 237, 237, 0.7);
+            display: flex;
+            align-items: baseline;
+            gap: (8/16rem);
+        }
+
+        .cs-private-amount {
+            font-family: var(--headerFont);
+            font-size: (32/16rem);
+            font-weight: 400;
+            letter-spacing: 0;
+            line-height: 1;
+            color: var(--white);
+        }
+
+        .cs-link {
+            font-size: (14/16rem);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            color: var(--white);
+            display: inline-flex;
+            align-items: center;
+            gap: (6/16rem);
+
+            &:hover .cs-arrow {
+                transform: translateX(4px);
+            }
+        }
+
+        .cs-arrow {
+            transition: transform 0.3s;
+        }
+    }
+}
+
+/* Tablet - 768px: two plans per row */
+@media only screen and (min-width: 48rem) {
+    #memberships {
+        .cs-plan-group {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+}
+
+/* Desktop - 1024px: header row */
+@media only screen and (min-width: 64rem) {
+    #memberships {
+        .cs-header {
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .cs-text {
+            margin-bottom: (8/16rem);
+        }
+    }
+}
+
+/* Large Desktop - 1280px: all four plans side by side, private coaching in one line */
+@media only screen and (min-width: 80rem) {
+    #memberships {
+        .cs-plan-group {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .cs-private {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            gap: (32/16rem);
+        }
+    }
+}
+
+/*-- -------------------------- -->
+<---    Mobile Section Headers  -->
+<--- -------------------------- -*/
+
+/* Mobile - bigger section headings (desktop sizes are unchanged) */
+@media only screen and (max-width: 47.9375rem) {
+    #training,
+    #experience,
+    #trainers,
+    #testimonials,
+    #instagram,
+    #memberships {
+        .cs-title {
+            /* 58px on a 390px phone */
+            font-size: min(15vw, 4rem);
+        }
+    }
+}
+
+/*-- -------------------------- -->
+<---        Scroll motion       -->
+<--- -------------------------- -*/
+
+/* Desktop - cards drift against each other as they pass (stacked cards on phones stay still so they never overlap) */
+@media only screen and (min-width: 64rem) {
+    /* Training - outer cards rise, the middle card sinks */
+    #training .cs-item {
+        transform: translateY(calc(var(--drift, 0) * -1.5rem));
+
+        &:nth-child(2) {
+            transform: translateY(calc(var(--drift, 0) * 2rem));
+        }
+    }
+
+    /* Trainers - the two cards move in opposite directions */
+    #trainers .cs-item {
+        transform: translateY(calc(var(--drift, 0) * -2rem));
+
+        &:nth-child(2) {
+            transform: translateY(calc(var(--drift, 0) * 2rem));
+        }
+    }
+}
+
+/*-- -------------------------- -->
+<---     Card count variants    -->
+<--- -------------------------- -*/
+
+/* The shared sections are reused with fewer cards on the inner pages (cs-count-N is set by the include) */
+@media only screen and (min-width: 48rem) {
+    #memberships .cs-plan-group.cs-count-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: (880/16rem);
+    }
+}
+
+@media only screen and (min-width: 64rem) {
+    #memberships .cs-plan-group.cs-count-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* #training needs no count variant - its panels share the row evenly whatever the count */
+}

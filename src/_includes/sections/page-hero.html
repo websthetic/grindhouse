@@ -1,0 +1,83 @@
+{#
+    Top of every inner page. Styles: pages.less ("Page Hero"). Four layouts, picked with hero.style:
+      "photo"     (default) full-bleed black-and-white photo behind the headline - service pages
+      "offer"     photo behind, headline left, an offer card on the right - booking pages (Trial, Membership)
+      "editorial" dark, headline beside a framed photo on a red block - About, Stories
+      "compact"   no photo, short, headline beside the intro so the page content shows straight away - utility pages
+    Reads `hero` from the page front matter:
+      topper (small label - part of the H1, so it carries the page's main search phrase),
+      title: [line one, red line two], text, image (an /assets/ path, resized to webp, or a full URL), imagePos (object-position),
+      size ("short"), buttons: [{ label, url, style: "solid" | "outline" }] - url "trial" means /trial/,
+      facts: [{ value, label }],
+      offer: { tag, price, unit, rows: [{ label, value }], items: [text], button: { label, url }, note }  ("offer" only)
+#}
+{% set _style = hero.style or "photo" %}
+<section id="page-hero" class="cs-{{ _style }}{% if hero.size %} cs-{{ hero.size }}{% endif %}" aria-labelledby="page-title">
+    {% if hero.image and _style != "compact" and _style != "editorial" %}
+    <div class="cs-background" aria-hidden="true">
+        <img src="{% if hero.image.startsWith('/assets/') %}{% getUrl hero.image | resize({ width: 1920 }) | webp %}{% else %}{{ hero.image }}{% endif %}" alt="" width="1920" height="1080" decoding="async" fetchpriority="high"{% if hero.imagePos %} style="object-position: {{ hero.imagePos }};"{% endif %}>
+    </div>
+    {% endif %}
+    <span class="cs-grain" aria-hidden="true"></span>
+
+    <div class="cs-container">
+        <div class="cs-content">
+            <h1 class="cs-title" id="page-title">
+                {% if hero.topper %}<span class="cs-topper">{{ hero.topper | safe }}</span>{% endif %}
+                <span class="cs-line">{{ hero.title[0] | safe }}</span>
+                {% if hero.title[1] %}<span class="cs-line cs-accent">{{ hero.title[1] | safe }}</span>{% endif %}
+            </h1>
+            {% if hero.text or hero.buttons %}
+            <div class="cs-intro">
+                {% if hero.text %}<p class="cs-text">{{ hero.text | safe }}</p>{% endif %}
+                {% if hero.buttons %}
+                <div class="cs-button-group">
+                    {% for button in hero.buttons %}
+                    <a href="{{ "/trial/" if button.url == "trial" else button.url }}" class="cs-button-{{ button.style or 'solid' }}">{{ button.label }}</a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+
+        {% if _style == "offer" and hero.offer %}
+        <aside class="cs-offer-card" aria-label="{{ hero.offer.tag }}">
+            {% if hero.offer.tag %}<span class="cs-offer-tag">{{ hero.offer.tag }}</span>{% endif %}
+            {% if hero.offer.price %}
+            <p class="cs-offer-price"><span class="cs-offer-amount">{{ hero.offer.price | safe }}</span>{% if hero.offer.unit %}<span class="cs-offer-unit">{{ hero.offer.unit | safe }}</span>{% endif %}</p>
+            {% endif %}
+            {% if hero.offer.rows %}
+            <dl class="cs-offer-rows">
+                {% for row in hero.offer.rows %}
+                <div class="cs-offer-row"><dt>{{ row.label | safe }}</dt><dd>{{ row.value | safe }}</dd></div>
+                {% endfor %}
+            </dl>
+            {% endif %}
+            {% if hero.offer.items %}
+            <ul class="cs-offer-items">
+                {% for item in hero.offer.items %}
+                <li><svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="square"><path d="M4 12.5l5 5L20 6.5"/></svg>{{ item | safe }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+            {% if hero.offer.button %}<a href="{{ "/trial/" if hero.offer.button.url == "trial" else hero.offer.button.url }}" class="cs-button-solid cs-offer-button">{{ hero.offer.button.label }}</a>{% endif %}
+            {% if hero.offer.note %}<p class="cs-offer-note">{{ hero.offer.note | safe }}</p>{% endif %}
+        </aside>
+        {% endif %}
+
+        {% if _style == "editorial" and hero.image %}
+        <div class="cs-frame">
+            <img src="{% if hero.image.startsWith('/assets/') %}{% getUrl hero.image | resize({ width: 1100 }) | webp %}{% else %}{{ hero.image }}{% endif %}" alt="" width="1100" height="1375" decoding="async" fetchpriority="high"{% if hero.imagePos %} style="object-position: {{ hero.imagePos }};"{% endif %}>
+        </div>
+        {% endif %}
+    </div>
+
+    {% if hero.facts %}
+    <ul class="cs-facts">
+        {% for fact in hero.facts %}
+        <li class="cs-fact"><span class="cs-fact-value">{{ fact.value | safe }}</span><span class="cs-fact-label">{{ fact.label | safe }}</span></li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</section>

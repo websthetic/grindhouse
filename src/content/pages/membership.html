@@ -1,0 +1,102 @@
+---
+title: "Boutique Gym Membership & Prices in Mississauga | Grindhouse"
+description: "Boutique gym membership prices in Mississauga, all listed: semi-private training from $150/month, private coaching from $70/session, and a $45 trial week. Transparent pricing, plus HST."
+permalink: "/membership/"
+hero:
+    topper: "Boutique gym membership in Mississauga"
+    title: ["Clear prices.", "Real coaching."]
+    text: "No sales pitch, no hidden fees. Every plan, every price, right here. Start with a $45 trial week and we’ll help you choose the right fit."
+    image: "/assets/images/site/gloves-hanging.png"
+    imagePos: "50% 40%"
+    style: "offer"
+    buttons:
+        - { label: "Compare All Plans", url: "#memberships", style: "outline" }
+    offer:
+        tag: "At a glance"
+        rows:
+            - { label: "Semi-private, 1x a week", value: "$150<small>/mo</small>" }
+            - { label: "Semi-private, 2x a week", value: "$250<small>/mo</small>" }
+            - { label: "Semi-private, unlimited", value: "$300<small>/mo</small>" }
+            - { label: "Private coaching", value: "from $70<small>/session</small>" }
+            - { label: "Run program", value: "$150<small>/mo</small>" }
+        button: { label: "Start With the $45 Trial Week", url: "trial" }
+        note: "All prices plus HST."
+---
+
+{% extends "layouts/page.html" %}
+
+{% block pagehead %}
+    <link rel="stylesheet" href="/assets/css/planner.css">
+    <script defer src="/assets/js/planner.js"></script>
+{% endblock %}
+
+{% block body %}
+
+    {% include "sections/page-hero.html" %}
+
+    {% set b = {
+        id: "memberships",
+        title: ["Semi-private", "memberships"],
+        text: "Small-group boxing, strength and conditioning with a coach who knows your goals. Every membership starts with the trial week.",
+        trial: true,
+        rows: plans.semiPrivate
+    } %}
+    {% include "inner/pricing.html" %}
+
+    {% set pl = { topper: "Not sure which plan?", title: ["Build your", "week."] } %}
+    {% include "components/planner.html" %}
+
+    {% set b = {
+        image: "/assets/images/site/sparring-headgear.png",
+        alt: "Member in headgear working one-on-one with a coach",
+        pos: "50% 30%",
+        tag: "From $70 / session",
+        topper: "Private coaching",
+        title: ["One-on-one,", "on your schedule."],
+        text: [
+            "Training built entirely around you, available during all operating hours. Choose a package; the more sessions, the lower the price per session."
+        ],
+        list: [
+            "<strong>10 sessions</strong> &mdash; $900 ($90 per session)",
+            "<strong>20 sessions</strong> &mdash; $1,600 ($80 per session)",
+            "<strong>50 sessions</strong> &mdash; $3,500 ($70 per session)"
+        ],
+        buttons: [{ label: "Ask About Private Coaching", url: "/private-training/#inquire" }],
+        link: { url: "/private-training/", label: "About private coaching" }
+    } %}
+    {% include "blocks/split.html" %}
+
+    {% set b = {
+        light: true,
+        reverse: true,
+        image: "/assets/images/site/running-treadmill.jpg",
+        alt: "Member running on a treadmill",
+        pos: "50% 60%",
+        tag: "From $150 / month",
+        topper: "Winter Run Program",
+        title: ["Run through", "the winter."],
+        text: [
+            "Twelve coached treadmill sessions a month: tempo runs, intervals, progression runs and aerobic base work, on pre-booked slots."
+        ],
+        list: [
+            "<strong>Monthly</strong> &mdash; $150 per month",
+            "<strong>3-month special</strong> &mdash; $399.99"
+        ],
+        buttons: [{ label: "Ask About The Program", url: "/contact/" }],
+        link: { url: "/running/", label: "About the run program" }
+    } %}
+    {% include "blocks/split.html" %}
+
+    {% set b = {
+        dark: true,
+        title: ["Start with a", "trial week"],
+        text: "Every membership starts the same way: one week to experience the coaching, the training and the community.",
+        steps: steps.trial,
+        button: { label: "Book Your Trial", url: "/trial/" }
+    } %}
+    {% include "inner/process.html" %}
+
+    {% set b = { items: faqs.membership, text: "Questions about plans, pricing and billing." } %}
+    {% include "inner/faq.html" %}
+
+{% endblock %}

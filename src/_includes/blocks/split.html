@@ -1,0 +1,33 @@
+{#
+    Photo beside copy. Styles: pages.less (.gh-split). Dark by default.
+    Set b = { id, light: true, reverse: true, image, alt, pos, tag (red caption on the photo), topper,
+              title: [line, red line], text: [paragraphs], list: [items], buttons: [{ label, url, style }],
+              link: { url, label } }
+#}
+<section class="gh-split{% if b.light %} gh-light{% endif %}{% if b.reverse %} gh-reverse{% endif %}"{% if b.id %} id="{{ b.id }}"{% endif %}>
+    <div class="cs-container">
+        <div class="cs-picture" data-drift>
+            <img src="{% if b.image.startsWith('/assets/') %}{% getUrl b.image | resize({ width: 1100 }) | webp %}{% else %}{{ b.image }}{% endif %}" alt="{{ b.alt }}" width="1100" height="1375" loading="lazy" decoding="async"{% if b.pos %} style="object-position: {{ b.pos }};"{% endif %}>
+            {% if b.tag %}<span class="cs-tag">{{ b.tag | safe }}</span>{% endif %}
+        </div>
+        <div class="cs-content">
+            {% if b.topper %}<span class="cs-topper">{{ b.topper }}</span>{% endif %}
+            <h2 class="cs-title">
+                <span class="cs-line">{{ b.title[0] | safe }}</span>
+                {% if b.title[1] %}<span class="cs-line cs-accent">{{ b.title[1] | safe }}</span>{% endif %}
+            </h2>
+            {% for paragraph in b.text %}<p class="cs-text">{{ paragraph | safe }}</p>{% endfor %}
+            {% if b.list %}
+            <ul class="cs-list">
+                {% for item in b.list %}<li>{{ item | safe }}</li>{% endfor %}
+            </ul>
+            {% endif %}
+            {% if b.buttons or b.link %}
+            <div class="cs-actions">
+                {% for button in b.buttons %}<a href="{{ button.url }}" class="cs-button-{{ button.style or 'solid' }}">{{ button.label }}</a>{% endfor %}
+                {% if b.link %}<a href="{{ b.link.url }}" class="cs-link">{{ b.link.label }} <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>{% endif %}
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>

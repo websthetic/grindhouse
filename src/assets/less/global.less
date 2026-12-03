@@ -894,7 +894,7 @@
             margin: auto;
         }
 
-        /* CTA band */
+        /* CTA band - same headline scale as the page's section titles, then a bar with the button */
         .cs-cta {
             /* 48px - 72px */
             padding-bottom: clamp(3rem, 6vw, 4.5rem);
@@ -902,14 +902,14 @@
             border-bottom: 1px solid rgba(237, 237, 237, 0.15);
             display: flex;
             flex-direction: column;
-            align-items: flex-start;
-            gap: (28/16rem);
+            /* 32px - 48px */
+            gap: clamp(2rem, 4.5vw, 3rem);
         }
 
         .cs-cta-title {
-            /* 56px - 128px */
-            font-size: clamp(3.5rem, 9vw, 8rem);
-            line-height: 0.92;
+            /* 48px - 88px - matches the section headings */
+            font-size: clamp(3rem, 5.6vw, 5.5rem);
+            line-height: 0.95;
             margin: 0;
             color: var(--white);
             display: flex;
@@ -917,7 +917,31 @@
         }
 
         .cs-accent {
+            font-style: italic;
+            /* room for the slant so the last letter isn't clipped */
+            padding-right: 0.08em;
             color: var(--primary);
+        }
+
+        .cs-cta-bar {
+            /* 20px - 24px top/bottom, 24px - 40px sides */
+            padding: clamp(1.25rem, 2vw, 1.5rem) clamp(1.5rem, 3vw, 2.5rem);
+            background-color: var(--charcoal);
+            border-left: 4px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: (20/16rem);
+        }
+
+        .cs-cta-prompt {
+            font-family: var(--headerFont);
+            /* 22px - 32px */
+            font-size: clamp(1.375rem, 2.4vw, 2rem);
+            line-height: 1.1;
+            text-transform: uppercase;
+            margin: 0;
+            color: var(--white);
         }
 
         /* Main columns */
@@ -941,6 +965,24 @@
             width: 100%;
             height: auto;
             display: block;
+        }
+
+        .cs-tagline {
+            font-family: var(--headerFont);
+            /* 24px - 30px */
+            font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+            line-height: 1.05;
+            text-transform: uppercase;
+            color: var(--white);
+            margin: 0 0 (14/16rem);
+
+            span {
+                display: block;
+            }
+
+            .cs-accent {
+                color: var(--primary);
+            }
         }
 
         .cs-text {
@@ -1003,7 +1045,7 @@
             letter-spacing: 0.12em;
             text-transform: uppercase;
             margin-bottom: (8/16rem);
-            color: var(--primary);
+            color: var(--redOnDark);
             display: block;
         }
 
@@ -1122,6 +1164,14 @@
             opacity: 0.5;
         }
 
+        .cs-legal {
+            font-size: inherit;
+            color: inherit;
+            margin-left: (12/16rem);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
         .cs-top {
             font-size: (13/16rem);
             font-weight: 700;
@@ -1147,10 +1197,15 @@
 /* Tablet - 768px: CTA title and button side by side */
 @media only screen and (min-width: 48rem) {
     #cs-footer-275 {
-        .cs-cta {
+        .cs-cta-bar {
             flex-direction: row;
             justify-content: space-between;
-            align-items: flex-end;
+            align-items: center;
+            gap: (32/16rem);
+        }
+
+        .cs-cta-bar .cs-button-solid {
+            flex: none;
         }
 
         .cs-main {
@@ -1170,5 +1225,82 @@
         .cs-logo-group {
             grid-column: auto;
         }
+    }
+}
+
+/*-- -------------------------- -->
+<---     Mobile Booking Bar     -->
+<--- -------------------------- -*/
+
+/* Pinned to the bottom of the screen on phones and tablets (components/sticky-book.html).
+   Slides in once the visitor scrolls past the first screen (sticky-book.js adds .cs-visible). */
+@media only screen and (max-width: 63.9375rem) {
+    .gh-sticky-book {
+        width: 100%;
+        padding: (10/16rem) (16/16rem) calc(0.625rem + env(safe-area-inset-bottom));
+        box-sizing: border-box;
+        background-color: var(--nearBlack);
+        border-top: 1px solid rgba(237, 237, 237, 0.15);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: (12/16rem);
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        z-index: 9000;
+        transform: translateY(110%);
+        transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+
+        &.cs-visible {
+            transform: translateY(0);
+        }
+
+        .cs-sticky-text {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .cs-sticky-label {
+            font-family: var(--headerFont);
+            font-size: (20/16rem);
+            line-height: 1.1;
+            text-transform: uppercase;
+            color: var(--white);
+        }
+
+        .cs-sticky-sub {
+            font-size: (12/16rem);
+            line-height: 1.4;
+            color: rgba(255, 255, 255, 0.65);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cs-button-solid {
+            padding: (12/16rem) (20/16rem);
+            flex: none;
+
+            &:before {
+                background-color: var(--white);
+            }
+
+            &:hover {
+                color: var(--nearBlack);
+            }
+        }
+    }
+
+    /* room at the bottom of the page so the bar never covers the footer */
+    body.gh-has-sticky {
+        padding-bottom: (72/16rem);
+    }
+}
+
+@media only screen and (min-width: 64rem) {
+    .gh-sticky-book {
+        display: none;
     }
 }

@@ -10,15 +10,18 @@
 		--boxingRed: #d52b35;
 		--nearBlack: #111111;
 		--charcoal: #2a2a2a;
-		--lightGrey: #ededed;
+		--lightGrey: #f5f5f5;
 		--white: #ffffff;
 
-		/* Paper grain texture used on the light backgrounds */
-		--paperTexture: url("https://websthetic.tor1.cdn.digitaloceanspaces.com/grindhouse/grain-texture-bg.webp");
+		/* Paper grain texture for the light backgrounds - switched off, the light sections are flat now.
+		   To bring it back: url("https://websthetic.tor1.cdn.digitaloceanspaces.com/grindhouse/grain-texture-bg.webp") */
+		--paperTexture: none;
 
 		/* Semantic Roles */
 		--primary: var(--boxingRed);
 		--primaryLight: var(--boxingRed);
+		/* brand red lifted just enough for small text on black and charcoal (WCAG AA contrast) */
+		--redOnDark: #e5414b;
 		--secondary: var(--charcoal);
 		--secondaryLight: var(--lightGrey);
 		--headerColor: var(--nearBlack);
@@ -75,10 +78,8 @@
 		font-family: var(--bodyFont);
 		font-size: 100%;
 		color: var(--bodyTextColor);
-		/* textured page background */
+		/* flat light page background */
 		background-color: var(--lightGrey);
-		background-image: var(--paperTexture);
-		background-blend-mode: multiply;
 	}
 
 	*,

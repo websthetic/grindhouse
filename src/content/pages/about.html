@@ -1,0 +1,84 @@
+---
+title: "About Grindhouse | Boxing Coaches & Boutique Gym in Mississauga"
+description: "Grindhouse is a private, boutique boxing and fitness club on Queensway E in Mississauga, opened in 2020. Meet the coaches and the community behind it."
+permalink: "/about/"
+hero:
+    style: "editorial"
+    topper: "Boxing coaches in Mississauga"
+    title: ["Inspired by health.", "Driven by grit."]
+    text: "A private, boutique boxing and fitness club where the grit of a real boxing gym meets personal coaching, accountability and a community that shows up."
+    image: "/assets/images/site/heavy-bag-member.jpg"
+    imagePos: "72% 40%"
+    buttons:
+        - { label: "Book Your $45 Trial Week", url: "trial" }
+        - { label: "Meet The Coaches", url: "#trainers", style: "outline" }
+---
+
+{% extends "layouts/page.html" %}
+
+{% block body %}
+
+    {% include "sections/page-hero.html" %}
+
+    {% set b = {
+        label: "Our story",
+        statement: ["Small enough that every coach knows your name.", "Serious enough that you see real results."],
+        photos: [
+            { src: "/assets/images/site/gloves-hanging.png", alt: "Boxing gloves hanging on the rack", caption: "The gear" },
+            { src: "/assets/images/site/pad-work-coach-2.png", alt: "Coach working pads with a member", pos: "50% 30%", caption: "The coaching" },
+            { src: "/assets/images/site/speed-bag-portrait.jpg", alt: "Member training on the bag", pos: "50% 20%", caption: "The work" }
+        ],
+        text: [
+            "Grindhouse opened in 2020, built on a decade of community service and coaching experience. We built the club we wanted to train in: boxing, running, strength and conditioning, all under one roof on Queensway East.",
+            "Our members are professionals, business owners and busy people who value their health. They come for the coaching and the accountability, and they stay for the people. From identifying your starting point, to designing your path, to showing you the ropes, Grindhouse is with you every step of the way."
+        ]
+    } %}
+    {% include "inner/origin.html" %}
+
+    {% set b = {
+        items: [
+            { value: "2020", label: "Opened on Queensway E, Mississauga" },
+            { value: "10+ yrs", label: "Of coaching and community service" },
+            { value: "Level 4", label: "Boxing coaching expertise" },
+            { value: "55kg", label: "National Champion coached here" }
+        ]
+    } %}
+    {% include "blocks/proof.html" %}
+
+    {% set b = { id: "trainers", title: ["The", "coaches"], text: "A decade of coaching before the doors opened. Every session, a coach who knows your name." } %}
+    {% include "inner/coaches.html" %}
+
+    {% set b = {
+        light: true,
+        reverse: true,
+        image: "/assets/images/site/gym-logo-wall.jpg",
+        alt: "The Grindhouse logo on the bag rack",
+        pos: "50% 50%",
+        tag: "1215 Queensway E",
+        topper: "The space",
+        title: ["Private.", "Purpose-built."],
+        text: [
+            "Our gym is set up for focused, coached training: heavy bags, pads, a strength area and treadmills for the run program, without the crowds of a big-box gym.",
+            "Sessions are booking-only, so there’s always room to work and a coach with eyes on you."
+        ],
+        buttons: [{ label: "Plan Your Visit", url: "/contact/" }],
+        link: { url: "/schedule/", label: "See the schedule" }
+    } %}
+    {% include "blocks/split.html" %}
+
+    {% set b = {
+        title: ["What we", "stand for"],
+        text: "The four things every session at Grindhouse is built on.",
+        items: [
+            { title: "Personal coaching", text: "Your coach knows your goals, your history and your numbers, and builds your training around them." },
+            { title: "Accountability", text: "Small groups and real relationships mean someone notices when you show up, and when you don’t." },
+            { title: "Community", text: "A welcoming room of like-minded people who push each other and celebrate each other’s wins." },
+            { title: "Long-term results", text: "Technique first, then intensity. We train for health and progress that last, not quick fixes." }
+        ]
+    } %}
+    {% include "blocks/points.html" %}
+
+    {% set b = { title: ["From our", "members"], list: testimonials.all, feature: testimonials.by.glen } %}
+    {% include "inner/quotes.html" %}
+
+{% endblock %}

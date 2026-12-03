@@ -1,0 +1,28 @@
+{#
+    Coach cards from _data/coaches.js. Styles: sections.less (#trainers).
+    Set before including:
+      coachTitle  heading (default: Trainers)
+      coachLink   { url, label } for the link beside the heading (leave unset for none)
+#}
+<section id="trainers">
+    <div class="cs-container">
+        <div class="cs-header">
+            <h2 class="cs-title"><span class="cs-line">{{ coachTitle or "Trainers" }}</span></h2>
+            {% if coachLink %}<a href="{{ coachLink.url }}" class="cs-link">{{ coachLink.label }} <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>{% endif %}
+        </div>
+        <ul class="cs-card-group">
+            {% for coach in coaches %}
+            <li class="cs-item" data-drift>
+                <div class="cs-picture">
+                    <img src="{% if coach.image.startsWith('/assets/') %}{% getUrl coach.image | resize({ width: 700 }) | webp %}{% else %}{{ coach.image }}{% endif %}" alt="{{ coach.alt | safe }}" width="568" height="600" loading="lazy" decoding="async">
+                </div>
+                <div class="cs-info">
+                    <span class="cs-role">{{ coach.role | safe }}</span>
+                    <h3 class="cs-name">{{ coach.name }}</h3>
+                    <p class="cs-bio">{{ coach.bio }}</p>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>

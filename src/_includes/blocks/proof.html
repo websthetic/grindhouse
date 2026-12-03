@@ -1,0 +1,11 @@
+{#
+    Boxing Red band of big numbers. Styles: pages.less (.gh-proof).
+    Set b = { label (for screen readers), items: [{ value, label }] }
+#}
+<section class="gh-proof" aria-label="{{ b.label or 'Grindhouse at a glance' }}">
+    <ul class="cs-list">
+        {% for item in b.items %}
+        <li class="cs-item"><span class="cs-value">{{ item.value | safe }}</span><span class="cs-label">{{ item.label | safe }}</span></li>
+        {% endfor %}
+    </ul>
+</section>

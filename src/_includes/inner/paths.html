@@ -1,0 +1,30 @@
+{#
+    Split tiles - full-bleed photo panels side by side; colour and detail come in on hover. Styles: pages.less (.gh-paths).
+    Set b = { id, title: [line, red line], text, items: [{ url, title, text, image, alt, pos, cta }] }
+#}
+<section class="gh-paths"{% if b.id %} id="{{ b.id }}"{% endif %}>
+    <div class="cs-container">
+        <div class="cs-header">
+            <h2 class="cs-title">
+                <span class="cs-line">{{ b.title[0] | safe }}</span>
+                {% if b.title[1] %}<span class="cs-line cs-accent">{{ b.title[1] | safe }}</span>{% endif %}
+            </h2>
+            {% if b.text %}<p class="cs-text">{{ b.text | safe }}</p>{% endif %}
+        </div>
+    </div>
+    <ul class="cs-tiles">
+        {% for item in b.items %}
+        <li class="cs-tile">
+            <a href="{{ item.url }}" class="cs-tile-link">
+                <img src="{% if item.image.startsWith('/assets/') %}{% getUrl item.image | resize({ width: 1400 }) | webp %}{% else %}{{ item.image }}{% endif %}" alt="{{ item.alt }}" width="1400" height="1000" loading="lazy" decoding="async"{% if item.pos %} style="object-position: {{ item.pos }};"{% endif %}>
+                <span class="cs-tile-content">
+                    <span class="cs-tile-num" aria-hidden="true">{{ ("0" + loop.index) if loop.index < 10 else loop.index }}</span>
+                    <span class="cs-tile-title">{{ item.title | safe }}</span>
+                    <span class="cs-tile-text">{{ item.text }}</span>
+                    <span class="cs-tile-cta">{{ item.cta or "Explore" }} <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+                </span>
+            </a>
+        </li>
+        {% endfor %}
+    </ul>
+</section>

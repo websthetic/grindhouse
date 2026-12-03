@@ -1,0 +1,145 @@
+---
+title: "Contact Grindhouse | Boxing Gym on Queensway E, Mississauga"
+description: "Get in touch with Grindhouse Mississauga at 1215 Queensway E #44. Ask about semi-private training, private coaching or the run program, or book a $45 trial week."
+permalink: "/contact/"
+hero:
+    style: "compact"
+    topper: "Boxing gym in Mississauga"
+    title: ["Let’s", "talk."]
+    text: "Questions about training, memberships or the run program? Send us a message and a coach will get back to you. Want to see the gym first? Let us know and we’ll set up a quick visit."
+    image: "/assets/images/site/gym-logo-wall.jpg"
+    imagePos: "50% 50%"
+    size: "short"
+    buttons:
+        - { label: "Book Your $45 Trial Week", url: "trial" }
+---
+
+{% extends "layouts/page.html" %}
+
+{% block pagehead %}
+    <!-- open-now badge on the hours tile -->
+    <script defer src="/assets/js/hours.js"></script>
+{% endblock %}
+
+{% block body %}
+
+    {% include "sections/page-hero.html" %}
+
+    {%- set directions = "https://www.google.com/maps/dir/?api=1&destination=" + ((client.address.lineOne + ", " + client.address.city + ", " + client.address.state + " " + client.address.zip) | urlencode) %}
+
+    <!-- ============ Ways to reach us ============ -->
+    <section class="gh-reach" aria-label="Ways to reach us">
+        <div class="cs-container">
+            <ul class="cs-tiles">
+                <li class="cs-tile">
+                    <span class="cs-label">Visit</span>
+                    <p class="cs-value">{{ client.address.lineOne }}</p>
+                    <p class="cs-sub">{{ client.address.city }}, {{ client.address.state }} {{ client.address.zip }}</p>
+                    <a href="{{ directions }}" class="cs-link" target="_blank" rel="noopener">Get directions <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+                </li>
+                <li class="cs-tile" data-hours='{{ weekHours.days | dump }}'>
+                    <span class="cs-label">Hours</span>
+                    <!-- filled in by hours.js (Mississauga time) -->
+                    <p class="cs-status" hidden><span class="cs-status-dot" aria-hidden="true"></span><span class="cs-status-text"></span></p>
+                    <p class="cs-sub cs-today-hours">Mon – Thu 7am – 7pm</p>
+                    <a href="/schedule/" class="cs-link">See the week <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+                </li>
+                {%- if client.phoneForTel %}
+                <li class="cs-tile">
+                    <span class="cs-label">Call or text</span>
+                    <p class="cs-value"><a href="tel:{{ client.phoneForTel }}">{{ client.phoneFormatted }}</a></p>
+                    <p class="cs-sub">During opening hours.</p>
+                </li>
+                {%- endif %}
+                {%- if client.email %}
+                <li class="cs-tile">
+                    <span class="cs-label">Email</span>
+                    <p class="cs-value cs-value-small"><a href="mailto:{{ client.email }}">{{ client.email }}</a></p>
+                </li>
+                {%- endif %}
+                <li class="cs-tile">
+                    <span class="cs-label">Instagram</span>
+                    <p class="cs-value">@grindhouse905</p>
+                    <p class="cs-sub">Follow along with the gym.</p>
+                    <a href="{{ client.socials.instagram }}" class="cs-link" target="_blank" rel="noopener">Follow us <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+                </li>
+                <li class="cs-tile cs-tile-red">
+                    <span class="cs-label">New here?</span>
+                    <p class="cs-value">$45 trial week</p>
+                    <p class="cs-sub">Unlimited semi-private sessions for seven days, plus a private lesson.</p>
+                    <a href="/trial/" class="cs-link">Book your trial <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ============ The message form (Netlify form "contact") ============ -->
+    <section class="gh-message" id="message" aria-labelledby="message-title">
+        <div class="cs-container">
+            <div class="cs-panel">
+                <div class="cs-side">
+                    <h2 class="cs-title" id="message-title">
+                        <span class="cs-line">Send us a</span>
+                        <span class="cs-line cs-accent">message</span>
+                    </h2>
+                    <p class="cs-text">Tell us a little about your goals and we’ll point you in the right direction.</p>
+                    <ol class="cs-next">
+                        <li><span class="cs-next-num" aria-hidden="true">01</span><span><strong>Tell us what you’re after</strong>Boxing, getting stronger, race day or just getting started.</span></li>
+                        <li><span class="cs-next-num" aria-hidden="true">02</span><span><strong>A coach gets back to you</strong>Usually within one business day.</span></li>
+                        <li><span class="cs-next-num" aria-hidden="true">03</span><span><strong>Come and see the gym</strong>We’ll set up a quick visit or your trial week.</span></li>
+                    </ol>
+                </div>
+
+                <form class="cs-form" name="contact" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+                    <input type="hidden" name="form-name" value="contact">
+                    <p class="cs-honeypot" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+                    <fieldset class="cs-chips cs-full">
+                        <legend class="cs-field-label">I’m interested in</legend>
+                        {%- for option in ["Semi-private training", "Private coaching", "Run program", "The trial week", "Something else"] %}
+                        <label class="cs-chip"><input type="radio" name="interest" value="{{ option }}"{% if loop.first %} checked{% endif %}><span>{{ option }}</span></label>
+                        {%- endfor %}
+                    </fieldset>
+
+                    <div class="cs-field">
+                        <label class="cs-field-label" for="contact-name">Name</label>
+                        <input id="contact-name" name="name" type="text" autocomplete="name" required>
+                    </div>
+                    <div class="cs-field">
+                        <label class="cs-field-label" for="contact-email">Email</label>
+                        <input id="contact-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+                    </div>
+                    <div class="cs-field cs-full">
+                        <label class="cs-field-label" for="contact-phone">Phone <span class="cs-optional">Optional</span></label>
+                        <input id="contact-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(000) 000-0000">
+                    </div>
+                    <div class="cs-field cs-full">
+                        <label class="cs-field-label" for="contact-message">Message</label>
+                        <textarea id="contact-message" name="message" rows="4" placeholder="Tell us about your goals and your schedule." required></textarea>
+                    </div>
+                    <div class="cs-submit cs-full">
+                        <button type="submit" class="cs-button-solid">Send Message</button>
+                        <p class="cs-note">See our <a href="/privacy/">privacy policy</a>.</p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ Map ============ -->
+    <section class="gh-findus" aria-labelledby="findus-title">
+        <iframe class="cs-map" title="Map to Grindhouse, 1215 Queensway E, Mississauga" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2889.318635484778!2d-79.580851!3d43.59990680000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b47c047888eb3%3A0x4be67f1abe00baa8!2s1215%20Queensway%20E%20%2344%2C%20Mississauga%2C%20ON%20L4Y%203Y3!5e0!3m2!1sen!2sca!4v1698245980323!5m2!1sen!2sca" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="cs-container">
+            <div class="cs-card">
+                <span class="cs-label">Find us</span>
+                <h2 class="cs-title" id="findus-title">On the Queensway</h2>
+                <p class="cs-text">{{ client.address.lineOne }}<br>{{ client.address.city }}, {{ client.address.state }} {{ client.address.zip }}</p>
+                <a href="{{ directions }}" class="cs-button-solid" target="_blank" rel="noopener">Get Directions</a>
+            </div>
+        </div>
+    </section>
+
+    {% set b = { items: faqs.contact, text: "Visiting, booking and your first session." } %}
+    {% include "inner/faq.html" %}
+
+{% endblock %}

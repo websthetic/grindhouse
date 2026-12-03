@@ -1,0 +1,72 @@
+---
+title: "Personal Trainer in Mississauga | Private Boxing Lessons"
+description: "A personal trainer in Mississauga with clear prices: private boxing lessons and one-on-one training from $70 per session, built entirely around your goals and available during all operating hours."
+permalink: "/private-training/"
+hero:
+    topper: "Private personal training in Mississauga"
+    title: ["Embrace the grind.", "One-on-one."]
+    text: "Training built entirely around you: your goals, your schedule and your starting point, with a coach’s full attention every single session."
+    image: "/assets/images/site/pad-work-coach.jpg"
+    imagePos: "50% 35%"
+    buttons:
+        - { label: "Ask About Private Coaching", url: "#inquire" }
+        - { label: "See Packages", url: "#memberships", style: "outline" }
+    facts:
+        - { value: "From $70", label: "Per session, plus HST" }
+        - { value: "10 · 20 · 50", label: "Session packages" }
+        - { value: "Any time", label: "During all operating hours" }
+        - { value: "100%", label: "Built around you" }
+---
+
+{% extends "layouts/page.html" %}
+
+{% block body %}
+
+    {% include "sections/page-hero.html" %}
+
+    {% set b = {
+        label: "Private coaching",
+        lede: ["Every session is", "tailored to you:", "your goals, your level and your schedule, with a coach’s full attention for the whole session."],
+        columns: [
+            { label: "Any level", text: "Professional athletes, fitness enthusiasts and people just starting their journey. A dedicated boxing personal trainer gives you the attention and guidance you need to reach your full potential." },
+            { label: "When you train", text: "Private training is available during all operating hours, so it fits around your work and your life. Tell us your goals and we’ll find the right coach and schedule." }
+        ],
+        link: { url: "#inquire", label: "Ask about private coaching" },
+        photo: { src: "/assets/images/site/bag-work-portrait.jpg", alt: "Member working the heavy bag", pos: "50% 30%" }
+    } %}
+    {% include "inner/lede.html" %}
+
+    {% set b = {
+        title: ["Who it’s", "for"],
+        text: "Private coaching works on its own, or alongside a semi-private membership.",
+        items: [
+            { title: "Competitors", text: "Fight preparation, sparring readiness and sharpening the details that win rounds." },
+            { title: "A fast start", text: "New to boxing? Build your foundation one-on-one before you join a group." },
+            { title: "Specific goals", text: "Weight loss, confidence, self-defence or a skill you want to master. Your sessions target it directly." },
+            { title: "Busy schedules", text: "Train whenever we’re open, at the times that work for you." }
+        ]
+    } %}
+    {% include "blocks/points.html" %}
+
+    {% set b = {
+        id: "memberships",
+        title: ["Session", "packages"],
+        text: "The more sessions in your package, the lower the price per session.",
+        rows: plans.privateCards
+    } %}
+    {% include "inner/pricing.html" %}
+
+    {% set b = { items: faqs.private, text: "Everything you need to know about private coaching." } %}
+    {% include "inner/faq.html" %}
+
+    {% set f = {
+        id: "inquire",
+        formName: "private-coaching",
+        title: ["Let’s talk about", "your goals"],
+        text: "Tell us what you’re working towards and when you like to train. A coach will get back to you to set up your first session.",
+        interest: "Private coaching",
+        button: "Send My Enquiry"
+    } %}
+    {% include "components/contact-form.html" %}
+
+{% endblock %}

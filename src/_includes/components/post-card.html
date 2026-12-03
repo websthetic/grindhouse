@@ -1,0 +1,13 @@
+{# One journal card - expects `post` (a collection item). Add `featured` to make it the large card. #}
+<li class="cs-post{% if featuredCard %} cs-featured{% endif %}">
+    <a href="{{ post.url }}" class="cs-post-link">
+        <span class="cs-post-picture">
+            <img src="{% getUrl post.data.image | resize({ width: 900 }) | webp %}" alt="{{ post.data.imageAlt }}" width="900" height="563" loading="lazy" decoding="async">
+        </span>
+        <span class="cs-post-info">
+            <span class="cs-meta"><span class="cs-topper">{{ post.data.category or "Journal" }}</span><time class="cs-date" datetime="{{ post.date | isoDate }}">{{ post.date | postDate }}</time></span>
+            <h3 class="cs-post-title">{{ post.data.title }}</h3>
+            <span class="cs-post-text">{{ post.data.description }}</span>
+        </span>
+    </a>
+</li>

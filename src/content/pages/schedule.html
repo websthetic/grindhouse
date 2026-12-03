@@ -1,0 +1,71 @@
+---
+title: "Boxing & Fitness Class Schedule | Grindhouse Mississauga"
+description: "See the boxing class schedule at Grindhouse Mississauga and book your sessions. Semi-private boxing, strength and conditioning, and run sessions on Queensway E, Mississauga."
+permalink: "/schedule/"
+hero:
+    style: "compact"
+    topper: "Grindhouse Mississauga"
+    title: ["Class", "schedule."]
+    text: "Live from our booking system. Sessions are booking-only, so reserve your spot before you come in."
+    size: "short"
+    buttons:
+        - { label: "Book a Session", url: "#book" }
+        - { label: "Book Your $45 Trial Week", url: "trial", style: "outline" }
+---
+
+{% extends "layouts/page.html" %}
+
+{% block pagehead %}
+    <!-- open-now badge on the hours card -->
+    <script defer src="/assets/js/hours.js"></script>
+{% endblock %}
+
+{% block body %}
+
+    {% include "sections/page-hero.html" %}
+
+    <!-- ============ The schedule, with the trial and hours cards beside it ============ -->
+    <section class="gh-schedule" aria-label="Class schedule">
+        <div class="cs-container">
+            <!-- the live PushPress calendar - loads as you scroll near it (embed.js) -->
+            <div class="cs-main" id="book">
+                <div class="cs-frame">
+                    <div class="cs-frame-bar">
+                        <span class="cs-live"><span class="cs-live-dot" aria-hidden="true"></span>Live schedule</span>
+                        <a href="{{ client.booking.schedule }}" target="_blank" rel="noopener">Open full screen <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+                    </div>
+                    <iframe data-src="{{ client.booking.schedule }}?framed=1" title="Grindhouse class schedule" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <aside class="cs-side">
+                <div class="cs-card cs-card-trial">
+                    <h2 class="cs-card-title">First time?</h2>
+                    <p class="cs-card-text">Start with a week: $45 for seven days of unlimited semi-private sessions, plus a private lesson with a coach.</p>
+                    <a href="/trial/" class="cs-button-solid">Book Your $45 Trial Week</a>
+                </div>
+
+                <div class="cs-card" data-hours='{{ weekHours.days | dump }}'>
+                    <h2 class="cs-card-title">{{ client.address.lineOne }}</h2>
+                    <!-- filled in by hours.js (Mississauga time) -->
+                    <p class="cs-status" hidden><span class="cs-status-dot" aria-hidden="true"></span><span class="cs-status-text"></span></p>
+                    <dl class="cs-hours">
+                        {%- for row in client.hours %}
+                        <div class="cs-hours-row"><dt>{{ row.days }}</dt><dd>{{ row.time }}</dd></div>
+                        {%- endfor %}
+                    </dl>
+                    <p class="cs-card-text">
+                        {{ client.address.city }}, {{ client.address.state }} {{ client.address.zip }}
+                        {%- if client.phoneForTel %}<br><a href="tel:{{ client.phoneForTel }}">{{ client.phoneFormatted }}</a>{% endif %}
+                        {%- if client.email %}<br><a href="mailto:{{ client.email }}">{{ client.email }}</a>{% endif %}
+                    </p>
+                    <a href="{{ client.address.mapLink }}" class="cs-link" target="_blank" rel="noopener">Open in Google Maps <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    {% set b = { items: [faqs.home[1], faqs.home[3], faqs.home[0]], text: "Booking, cancelling and visiting the gym." } %}
+    {% include "inner/faq.html" %}
+
+{% endblock %}

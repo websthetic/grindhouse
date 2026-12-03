@@ -1,0 +1,84 @@
+{#
+    Netlify form + details card. Styles: pages.less (.gh-contact).
+    Submissions land in Netlify (Forms) and the visitor goes to /thanks/.
+    Set f = { id, formName, title: [line, red line], text, interest (pre-selected option), button, map: true }
+#}
+<section class="gh-contact"{% if f.id %} id="{{ f.id }}"{% endif %}>
+    <div class="cs-container">
+        <div class="cs-form-card">
+            <h2 class="cs-title">
+                <span class="cs-line">{{ f.title[0] | safe }}</span>
+                {% if f.title[1] %}<span class="cs-line cs-accent">{{ f.title[1] | safe }}</span>{% endif %}
+            </h2>
+            <p class="cs-text cs-form-text">{{ f.text | safe }}</p>
+
+            <form class="cs-form" name="{{ f.formName }}" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="{{ f.formName }}">
+                <p class="cs-honeypot" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+                <div class="cs-field">
+                    <label for="{{ f.formName }}-name">Name</label>
+                    <input id="{{ f.formName }}-name" name="name" type="text" autocomplete="name" required>
+                </div>
+                <div class="cs-field">
+                    <label for="{{ f.formName }}-email">Email</label>
+                    <input id="{{ f.formName }}-email" name="email" type="email" autocomplete="email" placeholder="you@email.com" required>
+                </div>
+                <div class="cs-field">
+                    <label for="{{ f.formName }}-phone">Phone <span class="cs-optional">Optional</span></label>
+                    <input id="{{ f.formName }}-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(000) 000-0000">
+                </div>
+                <div class="cs-field">
+                    <label for="{{ f.formName }}-interest">I’m interested in</label>
+                    <select id="{{ f.formName }}-interest" name="interest">
+                        {% for option in ["Semi-private training", "Private coaching", "Run program", "The trial week", "Something else"] %}
+                        <option{% if option == f.interest %} selected{% endif %}>{{ option }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="cs-field cs-full">
+                    <label for="{{ f.formName }}-message">Message</label>
+                    <textarea id="{{ f.formName }}-message" name="message" rows="5" placeholder="Tell us about your goals and your schedule." required></textarea>
+                </div>
+                <div class="cs-submit cs-full">
+                    <button type="submit" class="cs-button-solid">{{ f.button or "Send Message" }}</button>
+                    <p class="cs-note">A coach will get back to you, usually within one business day. See our <a href="/privacy/">privacy policy</a>.</p>
+                </div>
+            </form>
+        </div>
+
+        <div class="cs-info">
+            <div class="cs-info-card">
+                <div class="cs-info-item">
+                    <h3 class="cs-info-label">Visit</h3>
+                    <a href="{{ client.address.mapLink }}" target="_blank" rel="noopener">{{ client.address.lineOne }}<br>{{ client.address.city }}, {{ client.address.state }} {{ client.address.zip }}</a>
+                </div>
+                {% if client.phoneForTel %}
+                <div class="cs-info-item">
+                    <h3 class="cs-info-label">Call or text</h3>
+                    <a href="tel:{{ client.phoneForTel }}">{{ client.phoneFormatted }}</a>
+                </div>
+                {% endif %}
+                {% if client.email %}
+                <div class="cs-info-item">
+                    <h3 class="cs-info-label">Email</h3>
+                    <a href="mailto:{{ client.email }}">{{ client.email }}</a>
+                </div>
+                {% endif %}
+                <div class="cs-info-item">
+                    <h3 class="cs-info-label">Hours</h3>
+                    <ul class="cs-hours">
+                        {% for row in client.hours %}<li><span>{{ row.days }}</span><span>{{ row.time }}</span></li>{% endfor %}
+                    </ul>
+                </div>
+                <div class="cs-info-item">
+                    <h3 class="cs-info-label">Follow</h3>
+                    <a href="{{ client.socials.instagram }}" target="_blank" rel="noopener">@grindhouse905 on Instagram</a>
+                </div>
+            </div>
+            {% if f.map %}
+            <iframe class="cs-map" title="Map to Grindhouse, 1215 Queensway E, Mississauga" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2889.318635484778!2d-79.580851!3d43.59990680000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b47c047888eb3%3A0x4be67f1abe00baa8!2s1215%20Queensway%20E%20%2344%2C%20Mississauga%2C%20ON%20L4Y%203Y3!5e0!3m2!1sen!2sca!4v1698245980323!5m2!1sen!2sca" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            {% endif %}
+        </div>
+    </div>
+</section>

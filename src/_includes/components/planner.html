@@ -1,0 +1,149 @@
+{#
+    "Build your week" - side by side: a two-step form on the left and a live "Your week" panel on the right that fills
+    in their sessions, plan and price as they choose. Step 1 asks all three questions at once (how they train -
+    semi-private or private, the two can't be combined - their days, and a time for each day); step 2 is their details.
+    They send the plan to the owner with the Netlify form "build-your-week" (Netlify > Forms), then land on /thanks/.
+    Styles: less/planner.less (link /assets/css/planner.css in the page head). Script: js/planner.js.
+    Prices come from _data/plans.js (#planner-data below), so they only live in one place.
+    Set pl = { id, topper, title: [line, red line], text } before including (all optional).
+#}
+{% set _p = pl or {} %}
+{% set _title = _p.title or ["Your week.", "Your price."] %}
+{% set _days = [
+    { key: "mon", short: "Mon" }, { key: "tue", short: "Tue" }, { key: "wed", short: "Wed" },
+    { key: "thu", short: "Thu" }, { key: "fri", short: "Fri" }, { key: "sat", short: "Sat" }
+] %}
+<section class="gh-planner" id="{{ _p.id or 'build-your-week' }}" aria-labelledby="planner-title">
+    <script type="application/json" id="planner-data">{{ { semi: plans.semiPrivate, private: plans.private } | dump | safe }}</script>
+    <div class="cs-container">
+        <header class="cs-header">
+            <h2 class="cs-title" id="planner-title">
+                <span class="cs-topper">{{ _p.topper or "Build your week" }}</span>
+                <span class="cs-line">{{ _title[0] | safe }}</span>
+                <span class="cs-line cs-accent">{{ _title[1] | safe }}</span>
+            </h2>
+            <p class="cs-text">{{ _p.text or "Pick your days and see your price. Send it over and a coach will plan your first week around it." | safe }}</p>
+        </header>
+
+        <noscript><p class="cs-text">The planner needs JavaScript. <a href="/membership/">See every price</a> or <a href="/trial/">book your $45 trial week</a>.</p></noscript>
+
+        <div class="cs-panel">
+            <!-- ============ Left: the steps ============ -->
+            <!-- The form wraps every step so Netlify sees one form; only step 4 submits it -->
+            <form class="cs-flow" id="planner-form" name="build-your-week" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field">
+                <input type="hidden" name="form-name" value="build-your-week">
+                <p class="cs-honeypot" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+                <!-- filled in by planner.js for the owner -->
+                <input type="hidden" name="training">
+                <input type="hidden" name="schedule">
+                <input type="hidden" name="sessions-per-week">
+                <input type="hidden" name="plan">
+                <input type="hidden" name="price">
+
+                <!-- Progress - finished steps can be clicked to go back -->
+                <ol class="cs-progress" aria-label="Planner steps">
+                    {%- for st in ["Build your week", "Send my plan"] %}
+                    <li class="cs-progress-item">
+                        <button type="button" class="cs-progress-step" data-goto="{{ loop.index }}"{% if loop.first %} aria-current="step"{% else %} disabled{% endif %}>
+                            <span class="cs-num">{{ loop.index }}</span><span class="cs-progress-label">{{ st }}</span>
+                        </button>
+                    </li>
+                    {%- endfor %}
+                </ol>
+                <p class="cs-step-count" id="planner-count" aria-live="polite">Step 1 of 2</p>
+
+                <div class="cs-stage">
+                    <!-- Step 1: all three questions together -->
+                    <div class="cs-page" data-step="1" tabindex="-1">
+                    <fieldset class="cs-q">
+                        <legend class="cs-label"><span class="cs-q-num">1</span>How do you want to train?</legend>
+                        <div class="cs-seg cs-seg-big">
+                            <label><input type="radio" name="pl-mode" value="semi" checked><span>Semi-private<small>Small group, coached</small></span></label>
+                            <label><input type="radio" name="pl-mode" value="private"><span>Private<small>1-on-1 with a coach</small></span></label>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="cs-q">
+                        <legend class="cs-label"><span class="cs-q-num">2</span>Which days?<small>Pick as many as you like</small></legend>
+                        <div class="cs-days">
+                            {% for d in _days %}
+                            <button type="button" class="cs-day" data-day="{{ d.key }}" aria-pressed="false">{{ d.short }}</button>
+                            {% endfor %}
+                            <span class="cs-day cs-closed" aria-hidden="true">Sun<small>Closed</small></span>
+                        </div>
+                    </fieldset>
+
+                    <fieldset class="cs-q">
+                        <legend class="cs-label"><span class="cs-q-num">3</span>What time each day?</legend>
+                        <p class="cs-hint" id="planner-empty" hidden>Pick a day above first.</p>
+                        <ul class="cs-rows">
+                            {% for d in _days %}
+                            <li class="cs-row" data-row="{{ d.key }}" hidden>
+                                <span class="cs-row-day">{{ d.short }}</span>
+                                <div class="cs-seg" role="radiogroup" aria-label="{{ d.short }} time">
+                                    {% if d.key == "sat" %}
+                                    <label><input type="radio" name="pl-{{ d.key }}-time" value="sat" checked><span>Morning<small>9am – 1pm</small></span></label>
+                                    {% else %}
+                                    <label><input type="radio" name="pl-{{ d.key }}-time" value="early"><span>Early<small>7 – 9am</small></span></label>
+                                    <label><input type="radio" name="pl-{{ d.key }}-time" value="midday"><span>Midday<small>11:30 – 1:30</small></span></label>
+                                    {% if d.key == "fri" %}
+                                    <label><input type="radio" name="pl-{{ d.key }}-time" value="afternoon" checked><span>Afternoon<small>1 – 4pm</small></span></label>
+                                    {% else %}
+                                    <label><input type="radio" name="pl-{{ d.key }}-time" value="evening" checked><span>Evening<small>4 – 7pm</small></span></label>
+                                    {% endif %}
+                                    {% endif %}
+                                </div>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </fieldset>
+                    </div>
+
+                    <!-- Step 2: their details -->
+                    <fieldset class="cs-page" data-step="2" tabindex="-1" hidden>
+                        <legend class="cs-label cs-label-big">Where do we send it?</legend>
+                        <p class="cs-hint">A coach will plan your first week around it and get back to you.</p>
+                        <div class="cs-fields">
+                            <label class="cs-field"><span>Name</span><input name="name" type="text" autocomplete="name" required></label>
+                            <label class="cs-field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+                            <label class="cs-field"><span>Phone <em>optional</em></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+                        </div>
+                    </fieldset>
+                </div>
+
+                <!-- Back / running price (phones) / Next or Send -->
+                <div class="cs-nav">
+                    <button type="button" class="cs-prev" id="planner-prev">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+                        Back
+                    </button>
+                    <p class="cs-running"><strong id="planner-running">$0</strong>/mo</p>
+                    <button type="button" class="cs-button-solid cs-next" id="planner-next">Next</button>
+                    <button type="submit" class="cs-button-solid cs-send" id="planner-send" hidden>Send my plan</button>
+                </div>
+            </form>
+
+            <!-- ============ Right: your week, live ============ -->
+            <aside class="cs-preview" aria-label="Your week">
+                <div class="cs-preview-head">
+                    <span class="cs-preview-title">Your week</span>
+                    <span class="cs-live"><span class="cs-live-dot" aria-hidden="true"></span>Updates as you pick</span>
+                </div>
+
+                <ol class="cs-week" id="planner-week">
+                    {%- for d in _days %}
+                    <li class="cs-week-day" data-week="{{ d.key }}" hidden><span class="cs-week-name">{{ d.short }}</span><span class="cs-week-slot">Rest</span></li>
+                    {%- endfor %}
+                </ol>
+                <p class="cs-week-empty" id="planner-week-empty" hidden>Pick your days and they’ll show up here.</p>
+
+                <div class="cs-result" aria-live="polite">
+                    <p class="cs-plan" id="planner-plan">Semi-private, 2x a week</p>
+                    <p class="cs-price"><span class="cs-amount" id="planner-amount">$0</span><span class="cs-per">/ month</span></p>
+                    <p class="cs-sub" id="planner-sub">Plus HST</p>
+                </div>
+                <p class="cs-small">Starts with a {{ plans.trial.amount }} trial week. No commitment.</p>
+            </aside>
+        </div>
+    </div>
+</section>

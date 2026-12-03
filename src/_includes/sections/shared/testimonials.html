@@ -1,0 +1,59 @@
+{#
+    Testimonials - a dark section with faint grid lines; one big grey quote card, and a side
+    column with the "02 / 04" counter, the Google reviews link and Next / Previous (see /assets/js/testimonials.js).
+    Moves on by itself every 8 seconds (red bar along the top of the card); swipe the card on phones. Without the script every quote is listed. Styles: sections.less.
+    Set before including:
+      reviewList   a list from _data/testimonials.js (default: testimonials.home)
+      reviewTitle  [first line, red line] (default: What our members / say about us)
+#}
+{% set _reviews = reviewList or testimonials.home %}
+{% set _title = reviewTitle or ["What our members", "say about us"] %}
+{% set _total = ("0" + (_reviews | length)) if (_reviews | length) < 10 else (_reviews | length) %}
+<section id="testimonials" aria-labelledby="testimonials-title">
+    <div class="cs-container">
+        <h2 class="cs-title" id="testimonials-title">
+            <span class="cs-line">{{ _title[0] | safe }}</span>
+            <span class="cs-line cs-accent">{{ _title[1] | safe }}</span>
+        </h2>
+
+        <div class="cs-carousel" role="region" aria-roledescription="carousel" aria-label="Member reviews">
+            <!-- the card - every quote sits in the same spot, the active one shows -->
+            <div class="cs-card">
+                <!-- fills as the quote times out, then the next one comes in -->
+                <span class="cs-timer" aria-hidden="true"><span class="cs-timer-fill"></span></span>
+                {% for review in _reviews %}
+                {% set _words = review.name.split(" ") %}
+                {% set _long = (review.quote | join(" ") | length) > 220 %}
+                <figure class="cs-slide{% if loop.first %} is-active{% endif %}{% if _long %} cs-long{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ loop.index }} of {{ _reviews | length }}">
+                    <span class="cs-initials" aria-hidden="true">{{ _words[0][0] }}{{ _words[_words | length - 1][0] }}</span>
+                    <blockquote class="cs-quote">
+                        {% for paragraph in review.quote %}<p>{{ paragraph }}</p>{% endfor %}
+                    </blockquote>
+                    <figcaption class="cs-author">
+                        <span class="cs-name">{{ review.name }}</span>
+                        <span class="cs-role">{{ review.role }}</span>
+                    </figcaption>
+                </figure>
+                {% endfor %}
+            </div>
+
+            <!-- the side column -->
+            <div class="cs-side">
+                <div class="cs-side-top">
+                    <p class="cs-count" aria-live="polite"><span class="cs-count-now">01</span> / {{ _total }} <span class="cs-slashes" aria-hidden="true">//</span></p>
+                    <a href="{{ client.googleReviews }}" class="cs-link" target="_blank" rel="noopener">Read our Google reviews <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+                </div>
+                <div class="cs-nav">
+                    <button class="cs-nav-button cs-next" type="button" aria-label="Next review">
+                        <span>Next</span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+                    </button>
+                    <button class="cs-nav-button cs-prev" type="button" aria-label="Previous review">
+                        <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"><path d="M20 12H5M11 6l-6 6 6 6"/></svg>
+                        <span>Previous</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

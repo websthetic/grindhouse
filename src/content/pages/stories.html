@@ -1,0 +1,62 @@
+---
+title: "Boxing Gym Reviews in Mississauga | Grindhouse Member Stories"
+description: "Real stories from Grindhouse members and athletes, from first-timers finding their confidence to Max Tomines, 2025 National Champion at 55kg."
+permalink: "/stories/"
+hero:
+    style: "editorial"
+    topper: "Boxing gym reviews in Mississauga"
+    title: ["Real people.", "Real results."]
+    text: "From first-timers who found their confidence to a National Champion. These are the people who make Grindhouse what it is."
+    image: "/assets/images/site/semi-private-session.jpg"
+    imagePos: "50% 40%"
+    buttons:
+        - { label: "Start Your Story", url: "trial" }
+        - { label: "Read The Reviews", url: "#testimonials", style: "outline" }
+---
+
+{% extends "layouts/page.html" %}
+
+{% block body %}
+
+    {% include "sections/page-hero.html" %}
+
+    {% set storyTopper = "Featured story" %}
+    {% include "blocks/max-story.html" %}
+
+    {% set b = { id: "testimonials", title: ["In their", "words"], list: testimonials.all, feature: testimonials.by.johnMichael } %}
+    {% include "inner/quotes.html" %}
+
+    {# TODO: add member success stories from the owner (photo, name, goal, result) as more .gh-split blocks #}
+    {% set b = {
+        light: true,
+        reverse: true,
+        image: "/assets/images/site/pad-work-close.jpg",
+        alt: "Member training with a coach",
+        pos: "50% 30%",
+        topper: "Your story",
+        title: ["Every story starts", "with day one."],
+        text: [
+            "Whether you’ve never thrown a punch or you’re chasing a title, it starts the same way: a coach who knows your name, a plan built around your goals and a community that keeps you coming back.",
+            "Your first week costs $45 and includes a private lesson. See where it takes you."
+        ],
+        buttons: [{ label: "Book Your $45 Trial Week", url: "/trial/" }],
+        link: { url: "/semi-private-training/", label: "How semi-private works" }
+    } %}
+    {% include "blocks/split.html" %}
+
+    {% set b = {
+        title: ["Life at", "Grindhouse"],
+        photos: [
+            { src: "/assets/images/site/sparring-headgear.png", alt: "Members working in headgear", pos: "50% 30%" },
+            { src: "/assets/images/site/gloves-hanging.png", alt: "Boxing gloves hanging on the rack" },
+            { src: "/assets/images/site/speed-bag-portrait.jpg", alt: "Member training on the bag", pos: "50% 25%" },
+            { src: "/assets/images/site/pad-work-member.png", alt: "Member throwing a combination on the pads", pos: "40% 40%" },
+            { src: "/assets/images/site/gym-logo-wall.jpg", alt: "The Grindhouse logo on the bag rack" },
+            { src: "/assets/images/site/performance-testing.png", alt: "Member during a performance test", pos: "50% 25%" },
+            { src: "/assets/images/site/focus-mitt.png", alt: "Focus mitt hanging in the gym" },
+            { src: "/assets/images/site/heavy-bags.png", alt: "Heavy bags at Grindhouse" }
+        ]
+    } %}
+    {% include "inner/filmstrip.html" %}
+
+{% endblock %}

@@ -1,0 +1,24 @@
+{#
+    Dark section of numbered cards. Styles: pages.less (.gh-points).
+    Set b = { id, title: [line, red line], text, items: [{ title, text }] }
+#}
+<section class="gh-points"{% if b.id %} id="{{ b.id }}"{% endif %}>
+    <div class="cs-container">
+        <div class="cs-header">
+            <h2 class="cs-title">
+                <span class="cs-line">{{ b.title[0] | safe }}</span>
+                {% if b.title[1] %}<span class="cs-line cs-accent">{{ b.title[1] | safe }}</span>{% endif %}
+            </h2>
+            {% if b.text %}<p class="cs-text">{{ b.text | safe }}</p>{% endif %}
+        </div>
+        <ul class="cs-card-group cs-count-{{ b.items | length }}">
+            {% for item in b.items %}
+            <li class="cs-item">
+                <span class="cs-number" aria-hidden="true">{{ ("0" + loop.index) if loop.index < 10 else loop.index }}</span>
+                <h3 class="cs-h3">{{ item.title | safe }}</h3>
+                <p class="cs-item-text">{{ item.text | safe }}</p>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>

@@ -1,0 +1,30 @@
+{#
+    Origin - light. A centred two-tone statement, a captioned photo triptych (tall centre frame) and the story
+    in two columns with a red drop cap. Static on purpose: no hover or scroll-linked movement, only the one-off reveal.
+    Styles: pages.less ("Origin"). Used on About.
+    Set b = { id, label, statement: [black part, red part], photos: [{ src, alt, pos, caption }] (three), text: [paragraphs] }
+#}
+<section class="gh-origin"{% if b.id %} id="{{ b.id }}"{% endif %}>
+    <div class="cs-container">
+        <div class="cs-header">
+            {% if b.label %}<span class="cs-label">{{ b.label }}</span>{% endif %}
+            <h2 class="cs-statement">
+                <span class="cs-part">{{ b.statement[0] | safe }}</span>
+                <span class="cs-part cs-accent">{{ b.statement[1] | safe }}</span>
+            </h2>
+        </div>
+        <ul class="cs-triptych">
+            {% for photo in b.photos %}
+            <li class="cs-frame">
+                <div class="cs-picture">
+                    <img src="{% getUrl photo.src | resize({ width: 800 }) | webp %}" alt="{{ photo.alt }}" width="800" height="1000" loading="lazy" decoding="async"{% if photo.pos %} style="object-position: {{ photo.pos }};"{% endif %}>
+                </div>
+                {% if photo.caption %}<p class="cs-caption"><span class="cs-index">0{{ loop.index }}</span>{{ photo.caption }}</p>{% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+        <div class="cs-story">
+            {% for paragraph in b.text %}<p class="cs-text">{{ paragraph | safe }}</p>{% endfor %}
+        </div>
+    </div>
+</section>

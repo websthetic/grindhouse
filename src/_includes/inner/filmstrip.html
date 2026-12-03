@@ -1,0 +1,27 @@
+{#
+    Filmstrip - an endless strip of gym photos drifting sideways (pauses on hover, still for reduced motion).
+    Styles: pages.less (.gh-filmstrip). Set b = { title: [line, red line], photos: [{ src, alt, pos }] }
+#}
+<section class="gh-filmstrip" aria-label="Life at Grindhouse">
+    <div class="cs-container">
+        <div class="cs-header">
+            <h2 class="cs-title">
+                <span class="cs-line">{{ b.title[0] | safe }}</span>
+                {% if b.title[1] %}<span class="cs-line cs-accent">{{ b.title[1] | safe }}</span>{% endif %}
+            </h2>
+            <a href="{{ client.socials.instagram }}" class="cs-link" target="_blank" rel="noopener">@grindhouse905 on Instagram <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        </div>
+    </div>
+    <div class="cs-strip">
+        {# the list is written twice so the loop is seamless; the copy is hidden from screen readers #}
+        {% for pass in [1, 2] %}
+        <ul class="cs-reel"{% if pass == 2 %} aria-hidden="true"{% endif %}>
+            {% for photo in b.photos %}
+            <li class="cs-frame">
+                <img src="{% if photo.src.startsWith('/assets/') %}{% getUrl photo.src | resize({ width: 700 }) | webp %}{% else %}{{ photo.src }}{% endif %}" alt="{{ photo.alt if pass == 1 else '' }}" width="700" height="875" loading="lazy" decoding="async"{% if photo.pos %} style="object-position: {{ photo.pos }};"{% endif %}>
+            </li>
+            {% endfor %}
+        </ul>
+        {% endfor %}
+    </div>
+</section>

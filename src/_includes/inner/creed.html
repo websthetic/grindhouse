@@ -1,0 +1,27 @@
+{#
+    Creed - dark. Giant stacked words (solid, outlined, red) on one side; a photo and the copy on the other.
+    Styles: pages.less ("Creed"). Used on Boxing.
+    Set b = { id, label, words: [three words], lead, text: [paragraphs], link: { url, label }, photo: { src, alt, pos } }
+#}
+<section class="gh-creed"{% if b.id %} id="{{ b.id }}"{% endif %}>
+    <div class="cs-container">
+        <div class="cs-words">
+            {% if b.label %}<span class="cs-label">{{ b.label }}</span>{% endif %}
+            <h2 class="cs-list">
+                {% for word in b.words %}<span class="cs-word">{{ word }}</span>{% endfor %}
+            </h2>
+        </div>
+        <div class="cs-side">
+            {% if b.photo %}
+            <div class="cs-picture" data-drift>
+                <img src="{% getUrl b.photo.src | resize({ width: 900 }) | webp %}" alt="{{ b.photo.alt }}" width="900" height="675" loading="lazy" decoding="async"{% if b.photo.pos %} style="object-position: {{ b.photo.pos }};"{% endif %}>
+            </div>
+            {% endif %}
+            <div class="cs-copy">
+                {% if b.lead %}<p class="cs-lead">{{ b.lead | safe }}</p>{% endif %}
+                {% for paragraph in b.text %}<p class="cs-text">{{ paragraph | safe }}</p>{% endfor %}
+                {% if b.link %}<a href="{{ b.link.url }}" class="cs-link">{{ b.link.label }} <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>{% endif %}
+            </div>
+        </div>
+    </div>
+</section>

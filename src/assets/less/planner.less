@@ -1,0 +1,873 @@
+/*-- -------------------------- -->
+<---      Build Your Week         -->
+<--- -------------------------- -*/
+/* components/planner.html + js/planner.js. Two cards side by side: the two-step form on white (progress across the
+   top; step 1 asks all three questions, step 2 the details; Back / Next along the bottom) and the live "Your week" on
+   black beside it, which sticks in view and travels down with the form on desktop.
+   Stacked on phones. Square edges, Anton numbers - the Grindhouse look. Picked days are red. */
+
+/* Mobile - 360px */
+@media only screen and (min-width: 0rem) {
+    .gh-planner {
+        padding: var(--sectionPadding);
+        background-color: var(--lightGrey);
+        background-image: var(--paperTexture);
+        background-size: cover;
+        background-blend-mode: multiply;
+        position: relative;
+        z-index: 2;
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .cs-container {
+            width: 100%;
+            max-width: (1280/16rem);
+            margin: auto;
+        }
+
+        .cs-header {
+            /* 32px - 48px - same as the other sections */
+            margin-bottom: clamp(2rem, 4.5vw, 3rem);
+        }
+
+        .cs-title {
+            /* 48px - 88px - same as the other section headings */
+            font-size: clamp(3rem, 5.6vw, 5.5rem);
+            line-height: 0.95;
+            max-width: none;
+            margin: 0 0 (16/16rem);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cs-topper {
+            font-family: var(--bodyFont);
+            margin-bottom: (12/16rem);
+        }
+
+        .cs-accent {
+            color: var(--primary);
+        }
+
+        .cs-text {
+            max-width: (440/16rem);
+        }
+
+        /* two separate cards - the steps, then the live week */
+        .cs-panel {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr);
+            /* 16px - 24px */
+            gap: clamp(1rem, 2vw, 1.5rem);
+        }
+
+        .cs-flow {
+            min-width: 0;
+            margin: 0;
+            background-color: var(--white);
+            border: 2px solid var(--nearBlack);
+            display: flex;
+            flex-direction: column;
+            scroll-margin-top: (100/16rem);
+        }
+
+        /* ---------- progress ---------- */
+        .cs-progress {
+            margin: 0;
+            padding: 0;
+            border-bottom: 2px solid var(--nearBlack);
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .cs-progress-item {
+            list-style: none;
+
+            & + .cs-progress-item {
+                border-left: 1px solid #e2e2e2;
+            }
+        }
+
+        .cs-progress-step {
+            font: inherit;
+            width: 100%;
+            /* 12px - 18px */
+            padding: clamp(0.75rem, 1.6vw, 1.125rem) (8/16rem);
+            background: none;
+            border: 0;
+            color: #767676;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: (10/16rem);
+            position: relative;
+            cursor: pointer;
+            transition: color 0.2s;
+
+            /* red bar under the current step */
+            &:after {
+                content: "";
+                height: 4px;
+                background-color: var(--primary);
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: -2px;
+                transform: scaleX(0);
+                transform-origin: left;
+                transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            &:disabled {
+                cursor: default;
+            }
+
+            &:not(:disabled):hover {
+                color: var(--nearBlack);
+            }
+
+            &:focus-visible {
+                outline: 3px solid var(--primary);
+                outline-offset: -3px;
+            }
+
+            &[aria-current="step"] {
+                color: var(--nearBlack);
+
+                &:after {
+                    transform: scaleX(1);
+                }
+
+                .cs-num {
+                    background-color: var(--primary);
+                    border-color: var(--primary);
+                    color: var(--white);
+                }
+            }
+
+            &.is-done {
+                color: var(--nearBlack);
+
+                .cs-num {
+                    background-color: var(--nearBlack);
+                    border-color: var(--nearBlack);
+                    color: var(--white);
+                }
+            }
+        }
+
+        .cs-num {
+            font-family: var(--headerFont);
+            font-size: (14/16rem);
+            line-height: 1;
+            width: (28/16rem);
+            height: (28/16rem);
+            border: 2px solid currentColor;
+            display: grid;
+            place-items: center;
+            flex: none;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+        }
+
+        .cs-progress-label {
+            font-size: (11/16rem);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        /* read out by screen readers when the step changes; the progress bar shows it visually */
+        .cs-step-count {
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            border: 0;
+            clip: rect(0 0 0 0);
+            overflow: hidden;
+            position: absolute;
+            white-space: nowrap;
+        }
+
+        /* ---------- the two steps ---------- */
+        .cs-stage {
+            /* 24px - 40px */
+            padding: clamp(1.5rem, 3.5vw, 2.5rem);
+            flex: 1;
+        }
+
+        fieldset {
+            min-width: 0;
+            margin: 0;
+            padding: 0;
+            border: 0;
+        }
+
+        .cs-page {
+            &:focus {
+                outline: none;
+            }
+
+            &.cs-in {
+                animation: planner-step 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+            }
+        }
+
+        /* step 1: the three questions, one under the other */
+        .cs-q + .cs-q {
+            /* 24px - 32px */
+            margin-top: clamp(1.5rem, 3vw, 2rem);
+            padding-top: clamp(1.5rem, 3vw, 2rem);
+            border-top: 1px solid #e2e2e2;
+        }
+
+        /* the question - floated so the legend takes normal margins in every browser */
+        .cs-label {
+            float: left;
+            width: 100%;
+            font-family: var(--headerFont);
+            /* 20px - 26px */
+            font-size: clamp(1.25rem, 2.2vw, 1.625rem);
+            line-height: 1.1;
+            text-transform: uppercase;
+            margin-bottom: (16/16rem);
+            padding: 0;
+            color: var(--nearBlack);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            column-gap: (12/16rem);
+
+            small {
+                font-family: var(--bodyFont);
+                font-size: (13/16rem);
+                text-transform: none;
+                color: #555;
+            }
+        }
+
+        /* step 2's single question stays big */
+        .cs-label-big {
+            /* 30px - 44px */
+            font-size: clamp(1.875rem, 3.6vw, 2.75rem);
+            line-height: 1;
+            margin-bottom: (12/16rem);
+        }
+
+        .cs-q-num {
+            font-size: (14/16rem);
+            line-height: 1;
+            width: (28/16rem);
+            height: (28/16rem);
+            background-color: var(--nearBlack);
+            color: var(--white);
+            display: grid;
+            place-items: center;
+            flex: none;
+        }
+
+        .cs-q > :not(legend),
+        .cs-page > :not(legend) {
+            clear: both;
+        }
+
+        .cs-hint {
+            font-size: (14/16rem);
+            margin: 0 0 (20/16rem);
+            color: #555;
+        }
+
+        /* inputs stay in the DOM for keyboards and screen readers, the label is what's drawn */
+        input[type="radio"] {
+            position: absolute;
+            opacity: 0;
+            width: 1px;
+            height: 1px;
+            pointer-events: none;
+        }
+
+        /* segmented control - equal cells sharing one border */
+        .cs-seg {
+            display: grid;
+            grid-auto-columns: minmax(0, 1fr);
+            grid-auto-flow: column;
+            border: 2px solid var(--nearBlack);
+
+            label {
+                position: relative;
+                display: flex;
+
+                & + label {
+                    border-left: 2px solid var(--nearBlack);
+                }
+            }
+
+            span {
+                font-size: (15/16rem);
+                font-weight: 700;
+                line-height: 1.2;
+                width: 100%;
+                min-height: (52/16rem);
+                padding: (8/16rem);
+                color: var(--nearBlack);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                text-align: center;
+                cursor: pointer;
+                transition: background-color 0.2s, color 0.2s;
+            }
+
+            small {
+                font-size: (12/16rem);
+                font-weight: 400;
+                opacity: 0.75;
+            }
+
+            label:hover input:not(:checked) + span {
+                background-color: #f2f2f2;
+            }
+
+            input:checked + span {
+                background-color: var(--nearBlack);
+                color: var(--white);
+            }
+
+            input:focus-visible + span {
+                outline: 3px solid var(--primary);
+                outline-offset: -5px;
+            }
+        }
+
+        /* step 1: two big choice cards */
+        .cs-seg-big {
+            span {
+                font-family: var(--headerFont);
+                /* 24px - 34px */
+                font-size: clamp(1.5rem, 3vw, 2.125rem);
+                font-weight: 400;
+                text-transform: uppercase;
+                /* 88px - 104px */
+                min-height: clamp(5.5rem, 9vw, 6.5rem);
+                gap: (8/16rem);
+            }
+
+            small {
+                font-family: var(--bodyFont);
+                font-size: (14/16rem);
+                text-transform: none;
+            }
+        }
+
+        /* step 2: day tiles in a week row */
+        .cs-days {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: (6/16rem);
+        }
+
+        .cs-day {
+            font-family: var(--headerFont);
+            /* 16px - 26px */
+            font-size: clamp(1rem, 2.2vw, 1.625rem);
+            text-transform: uppercase;
+            /* 56px - 72px */
+            height: clamp(3.5rem, 6.5vw, 4.5rem);
+            padding: 0;
+            background-color: var(--white);
+            border: 2px solid var(--nearBlack);
+            color: var(--nearBlack);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+
+            &:hover {
+                background-color: #f2f2f2;
+            }
+
+            &[aria-pressed="true"] {
+                background-color: var(--primary);
+                border-color: var(--primary);
+                color: var(--white);
+            }
+
+            &:focus-visible {
+                outline: 3px solid var(--primary);
+                outline-offset: 2px;
+            }
+
+            &.cs-closed {
+                background-color: #f2f2f2;
+                border-color: #f2f2f2;
+                color: #8a8a8a;
+                cursor: default;
+
+                small {
+                    font-family: var(--bodyFont);
+                    font-size: (10/16rem);
+                    letter-spacing: 0.06em;
+                    margin-top: (2/16rem);
+                }
+            }
+        }
+
+        /* step 3: one row per picked day - the day, then its time */
+        .cs-rows {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: (8/16rem);
+        }
+
+        .cs-row {
+            list-style: none;
+            display: grid;
+            grid-template-columns: (52/16rem) minmax(0, 1fr);
+            align-items: center;
+            gap: (10/16rem);
+
+            .cs-seg span {
+                font-size: (14/16rem);
+            }
+        }
+
+        .cs-row-day {
+            font-family: var(--headerFont);
+            font-size: (22/16rem);
+            line-height: 1;
+            text-transform: uppercase;
+            color: var(--nearBlack);
+        }
+
+        /* ---------- step 4: their details ---------- */
+        .cs-honeypot {
+            position: absolute;
+            left: -9999px;
+        }
+
+        .cs-fields {
+            max-width: (520/16rem);
+            display: flex;
+            flex-direction: column;
+            gap: (14/16rem);
+        }
+
+        .cs-field {
+            display: flex;
+            flex-direction: column;
+            gap: (6/16rem);
+
+            span {
+                font-size: (13/16rem);
+                font-weight: 700;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                color: var(--nearBlack);
+            }
+
+            em {
+                font-style: normal;
+                font-weight: 400;
+                text-transform: none;
+                letter-spacing: 0;
+                color: #555;
+            }
+
+            input {
+                font: inherit;
+                font-size: 1rem;
+                width: 100%;
+                padding: (12/16rem) (14/16rem);
+                background-color: var(--white);
+                border: 2px solid var(--nearBlack);
+                border-radius: 0;
+                color: var(--nearBlack);
+
+                &:focus {
+                    outline: 3px solid var(--primary);
+                    outline-offset: 0;
+                }
+            }
+        }
+
+        /* ---------- the live week (right on desktop, below on phones) ---------- */
+        .cs-preview {
+            /* 24px - 32px */
+            padding: clamp(1.5rem, 2.5vw, 2rem);
+            background-color: var(--nearBlack);
+            border: 2px solid var(--nearBlack);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            gap: (24/16rem);
+        }
+
+        .cs-preview-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: (8/16rem);
+        }
+
+        .cs-preview-title {
+            font-family: var(--headerFont);
+            /* 28px - 36px */
+            font-size: clamp(1.75rem, 3vw, 2.25rem);
+            line-height: 1;
+            text-transform: uppercase;
+        }
+
+        .cs-live {
+            font-size: (11/16rem);
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.65);
+            display: inline-flex;
+            align-items: center;
+            gap: (8/16rem);
+        }
+
+        .cs-live-dot {
+            width: (8/16rem);
+            height: (8/16rem);
+            background-color: var(--redOnDark);
+            border-radius: 50%;
+            animation: planner-live 1.6s ease-in-out infinite;
+        }
+
+        /* the week, as a timetable list - picked days get a red edge and their time */
+        .cs-week {
+            margin: 0;
+            padding: 0;
+            border-top: 1px solid rgba(237, 237, 237, 0.15);
+        }
+
+        .cs-week-day {
+            list-style: none;
+            min-height: (44/16rem);
+            padding: (8/16rem) (12/16rem);
+            border-left: 3px solid transparent;
+            border-bottom: 1px solid rgba(237, 237, 237, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: (12/16rem);
+            text-align: right;
+            transition: background-color 0.3s, border-color 0.3s;
+
+            &.is-on {
+                border-left-color: var(--primary);
+                background-color: rgba(213, 43, 53, 0.18);
+
+                .cs-week-name,
+                .cs-week-slot {
+                    color: var(--white);
+                }
+            }
+
+            &.cs-pop {
+                animation: planner-pop 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+            }
+
+        }
+
+        .cs-week:not(:has(.is-on)) {
+            display: none;
+        }
+
+        /* before any day is picked */
+        .cs-week-empty {
+            font-size: (14/16rem);
+            margin: 0;
+            padding: (20/16rem) (16/16rem);
+            border: 1px dashed rgba(237, 237, 237, 0.3);
+            color: rgba(255, 255, 255, 0.65);
+            text-align: center;
+        }
+
+        .cs-week-name {
+            font-family: var(--headerFont);
+            font-size: (20/16rem);
+            line-height: 1;
+            text-transform: uppercase;
+            /* set here - list items otherwise take the site's dark body colour */
+            color: rgba(255, 255, 255, 0.55);
+        }
+
+        .cs-week-slot {
+            font-size: (13/16rem);
+            font-weight: 700;
+            line-height: 1.2;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.4);
+            display: flex;
+            flex-direction: column;
+            gap: (2/16rem);
+
+            small {
+                font-size: (12/16rem);
+                font-weight: 400;
+                letter-spacing: 0;
+                text-transform: none;
+                color: rgba(255, 255, 255, 0.75);
+            }
+        }
+
+        .cs-result {
+            padding-top: (20/16rem);
+            border-top: 1px solid rgba(237, 237, 237, 0.2);
+        }
+
+        .cs-plan {
+            font-size: (15/16rem);
+            font-weight: 700;
+            line-height: 1.4;
+            margin: 0 0 (6/16rem);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cs-plan-sub {
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .cs-price {
+            margin: 0;
+            color: var(--white);
+            display: flex;
+            align-items: baseline;
+            gap: (8/16rem);
+        }
+
+        .cs-amount {
+            font-family: var(--headerFont);
+            /* 56px - 80px */
+            font-size: clamp(3.5rem, 6vw, 5rem);
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .cs-per {
+            font-size: (14/16rem);
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            opacity: 0.7;
+        }
+
+        .cs-sub {
+            font-size: (14/16rem);
+            margin: (8/16rem) 0 0;
+            color: rgba(255, 255, 255, 0.75);
+        }
+
+        .cs-small {
+            font-size: (13/16rem);
+            margin: 0;
+            color: rgba(255, 255, 255, 0.65);
+        }
+
+        /* ---------- Back / running price / Next ---------- */
+        .cs-nav {
+            padding: (16/16rem) clamp(1.5rem, 4.5vw, 3rem);
+            border-top: 1px solid #e2e2e2;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            align-items: center;
+            gap: (16/16rem);
+        }
+
+        .cs-prev {
+            font: inherit;
+            font-size: (14/16rem);
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: (12/16rem) (4/16rem);
+            background: none;
+            border: 0;
+            color: var(--nearBlack);
+            display: inline-flex;
+            align-items: center;
+            gap: (8/16rem);
+            grid-column: 1;
+            cursor: pointer;
+
+            svg {
+                transition: transform 0.3s;
+            }
+
+            &:hover svg {
+                transform: translateX(-4px);
+            }
+
+            &:focus-visible {
+                outline: 3px solid var(--primary);
+                outline-offset: 2px;
+            }
+        }
+
+        .cs-running {
+            font-size: (14/16rem);
+            margin: 0;
+            color: #555;
+            grid-column: 2;
+            text-align: right;
+
+            strong {
+                font-family: var(--headerFont);
+                font-size: (26/16rem);
+                font-weight: 400;
+                line-height: 1;
+                color: var(--nearBlack);
+                font-variant-numeric: tabular-nums;
+            }
+        }
+
+        .cs-next,
+        .cs-send {
+            border: 0;
+            font-family: inherit;
+            grid-column: 3;
+
+            &:disabled {
+                opacity: 0.4;
+                cursor: not-allowed;
+            }
+        }
+    }
+
+    /* the site's own booking bar steps aside while the planner is on screen */
+    body.gh-planner-on .gh-sticky-book {
+        transform: translateY(110%);
+    }
+
+    @keyframes planner-fade {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes planner-pop {
+        from {
+            transform: translateX(-0.5rem);
+            opacity: 0.4;
+        }
+        to {
+            transform: translateX(0);
+            opacity: 1;
+        }
+    }
+
+    @keyframes planner-live {
+        0%,
+        100% {
+            opacity: 1;
+        }
+        50% {
+            opacity: 0.3;
+        }
+    }
+
+    @keyframes planner-step {
+        from {
+            opacity: 0;
+            transform: translateX(1.5rem);
+        }
+        to {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+}
+
+/* Tablet - 768px: header row, price ticket splits into the plan and the price */
+@media only screen and (min-width: 48rem) {
+    .gh-planner {
+        .cs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: (40/16rem);
+        }
+
+        .cs-title {
+            margin: 0;
+        }
+
+        .cs-progress-step {
+            flex-direction: row;
+            justify-content: center;
+            gap: (10/16rem);
+        }
+
+        .cs-progress-label {
+            font-size: (12/16rem);
+        }
+
+    }
+}
+
+/* Desktop - 1024px: steps on the left, the live week on the right as a timetable */
+@media only screen and (min-width: 64rem) {
+    .gh-planner {
+        .cs-panel {
+            grid-template-columns: minmax(0, 1fr) (360/16rem);
+            /* each card keeps its own height, so the week can travel beside a taller form */
+            align-items: start;
+        }
+
+        /* the week sticks in view while the form scrolls past */
+        .cs-preview {
+            position: sticky;
+            top: (24/16rem);
+            transition: top 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* the price lives in the panel beside it */
+        .cs-running {
+            visibility: hidden;
+        }
+    }
+}
+
+/* Desktop: while the site header is showing (it slides back in when you scroll up), the week sits below it */
+@media only screen and (min-width: 64rem) {
+    body:has(#cs-navigation:not(.cs-nav-hidden)) .gh-planner .cs-preview {
+        /* 88px header + 24px */
+        top: (112/16rem);
+    }
+}
+
+/* Mobile - bigger section heading, same as the other sections */
+@media only screen and (max-width: 47.9375rem) {
+    .gh-planner .cs-title {
+        font-size: min(15vw, 4rem);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gh-planner *,
+    .gh-planner *:before,
+    .gh-planner *:after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

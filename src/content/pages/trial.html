@@ -1,0 +1,82 @@
+---
+title: "$45 Boutique Gym Trial Week in Mississauga | Grindhouse"
+description: "Try a Mississauga boxing gym for a full week: unlimited semi-private boxing, strength and conditioning sessions plus a complimentary private lesson, for $45. Book online."
+permalink: "/trial/"
+hideStickyBook: true
+hero:
+    topper: "Gym trial in Mississauga"
+    title: ["One week.", "$45."]
+    text: "Unlimited semi-private sessions for seven days, plus a complimentary private lesson with a coach. The best way to experience Grindhouse."
+    image: "/assets/images/site/pad-work-member.png"
+    imagePos: "45% 35%"
+    style: "offer"
+    buttons:
+        - { label: "How the Week Works", url: "#experience", style: "outline" }
+    offer:
+        tag: "The trial week"
+        price: "$45"
+        unit: "+ HST<br>7 days"
+        items:
+            - "Unlimited semi-private sessions"
+            - "A complimentary private lesson"
+            - "Gloves &amp; wraps for your first session"
+            - "No experience needed"
+        button: { label: "Book Your Trial Week", url: "#book" }
+        note: "Every Grindhouse membership starts here."
+---
+
+{% extends "layouts/page.html" %}
+
+{% block body %}
+
+    {% include "sections/page-hero.html" %}
+
+    <section class="gh-embed" id="book" aria-labelledby="book-title">
+        <div class="cs-container">
+            <div class="cs-header">
+                <h2 class="cs-title" id="book-title">
+                    <span class="cs-line">Book your</span>
+                    <span class="cs-line cs-accent">trial week</span>
+                </h2>
+                <p class="cs-text">Fill in your details and one of our coaches will reach out to answer any questions and reserve your spot in the schedule.</p>
+                <ul class="cs-details">
+                    <li class="cs-detail"><strong>Unlimited sessions</strong><span>7 days</span></li>
+                    <li class="cs-detail"><strong>Private lesson</strong><span>Included</span></li>
+                    <li class="cs-detail"><strong>Gloves &amp; wraps</strong><span>First session</span></li>
+                    <li class="cs-detail"><strong>Price</strong><span>$45 + HST</span></li>
+                </ul>
+            </div>
+            <div class="cs-frame">
+                <div class="cs-frame-bar"><span>Trial week sign-up</span><a href="{{ client.booking.trial }}" target="_blank" rel="noopener">Open in a new tab</a></div>
+                <iframe data-src="{{ client.booking.trial }}/?framed=1" title="Book your Grindhouse trial week" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    {% set b = {
+        title: ["What’s", "included"],
+        text: "Everything you need to find out if Grindhouse is right for you.",
+        items: [
+            { title: "Unlimited sessions", text: "Seven days of semi-private boxing, strength and conditioning. Come as often as you like." },
+            { title: "A private lesson", text: "One-on-one time with a coach to learn your goals, check your starting point and show you the ropes." },
+            { title: "Gear for day one", text: "We provide gloves and hand wraps for your first session. Just bring workout clothes and water." },
+            { title: "A plan that fits", text: "At the end of the week we help you choose the membership that suits your goals and schedule." }
+        ]
+    } %}
+    {% include "blocks/points.html" %}
+
+    {% set b = {
+        id: "experience",
+        title: ["How the", "week works"],
+        text: "From booking to choosing your plan, here’s exactly what to expect.",
+        steps: steps.trial
+    } %}
+    {% include "inner/process.html" %}
+
+    {% set b = { title: ["From our", "members"], list: testimonials.members, feature: testimonials.by.justin } %}
+    {% include "inner/quotes.html" %}
+
+    {% set b = { items: faqs.trial, text: "Everything you need to know before your trial week." } %}
+    {% include "inner/faq.html" %}
+
+{% endblock %}

@@ -100,6 +100,18 @@ module.exports = function (eleventyConfig) {
      */
     eleventyConfig.addFilter("isoDate", filterIsoDate);
 
+    /*
+     * 📰 Latest Posts Filter
+     * Newest posts first, leaving out one URL (the current post), limited to n
+     * Usage: {% for post in collections.post | latestPosts(page.url, 3) %}
+     */
+    eleventyConfig.addFilter("latestPosts", (posts, excludeUrl, n) =>
+        [...(posts || [])]
+            .reverse()
+            .filter((post) => post.url !== excludeUrl)
+            .slice(0, n || posts.length),
+    );
+
     // ═════════════════════════════════════════════════════════════════════════
     // SHORTCODES
     // Generate dynamic content with JavaScript

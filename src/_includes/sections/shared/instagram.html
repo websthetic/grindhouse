@@ -1,0 +1,39 @@
+{#
+    Instagram marquee - one full-bleed row of portrait photos scrolling left on a loop (pure CSS, pauses on hover).
+    Photos from the gym - swap for recent Instagram posts when the owner sends them. Styles: sections.less.
+    The list is written out twice: the second copy is hidden from screen readers and keyboards and only makes the loop seamless.
+#}
+{% set _ig = '<svg class="cs-ig" aria-hidden="true" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>' %}
+{% set _tiles = [
+    { src: "/assets/images/site/sparring-headgear.png", alt: "Members working in headgear at Grindhouse", pos: "50% 30%" },
+    { src: "/assets/images/site/gloves-hanging.png", alt: "Boxing gloves hanging on the rack", pos: "50% 40%" },
+    { src: "/assets/images/site/speed-bag-portrait.jpg", alt: "Member training on the bag", pos: "50% 25%" },
+    { src: "/assets/images/site/gym-logo-wall.jpg", alt: "The Grindhouse logo on the bag rack", pos: "50% 50%" },
+    { src: "/assets/images/site/pad-work-coach-2.png", alt: "Coach working pads with a member", pos: "50% 30%" },
+    { src: "/assets/images/site/heavy-bags.png", alt: "Heavy bags at Grindhouse", pos: "50% 50%" }
+] %}
+<section id="instagram">
+    <div class="cs-container">
+        <div class="cs-header">
+            <h2 class="cs-title">
+                <span class="cs-line">Follow</span>
+                <span class="cs-line cs-accent">Grindhouse</span>
+            </h2>
+            <a href="{{ client.socials.instagram }}" class="cs-link" target="_blank" rel="noopener">@grindhouse905 on Instagram <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        </div>
+    </div>
+    <div class="cs-marquee">
+        {%- for copy in [false, true] %}
+        <ul class="cs-track"{% if copy %} aria-hidden="true" inert{% endif %}>
+            {%- for tile in _tiles %}
+            <li class="cs-tile">
+                <a href="{{ client.socials.instagram }}" class="cs-tile-link" target="_blank" rel="noopener" aria-label="View on Instagram: {{ tile.alt }}">
+                    <img src="{% getUrl tile.src | resize({ width: 700 }) | webp %}" alt="{{ tile.alt }}" width="600" height="800" loading="lazy" decoding="async" style="object-position: {{ tile.pos }};">
+                    <span class="cs-overlay" aria-hidden="true">{{ _ig | safe }}</span>
+                </a>
+            </li>
+            {%- endfor %}
+        </ul>
+        {%- endfor %}
+    </div>
+</section>

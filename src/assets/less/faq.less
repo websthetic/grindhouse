@@ -1,0 +1,195 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// NUMBERED FAQ
+// "Questions? Answered." - centred on charcoal, numbered questions, one answer open at a time.
+// Markup: _includes/inner/faq.html. Used on the homepage and the inner pages, so it has its own small stylesheet
+// (loaded by index.html and layouts/page.html) instead of living in pages.less.
+// ─────────────────────────────────────────────────────────────────────────────
+
+/*-- -------------------------- -->
+<---        Numbered FAQ        -->
+<--- -------------------------- -*/
+
+/* Mobile - 360px */
+@media only screen and (min-width: 0rem) {
+    .gh-faq {
+        padding: var(--sectionPadding);
+        /* charcoal, so it doesn't run straight into the black footer */
+        background-color: var(--charcoal);
+        position: relative;
+        z-index: 1;
+
+        .cs-container {
+            width: 100%;
+            /* same content width as the other sections */
+            max-width: (1280/16rem);
+            margin: auto;
+        }
+
+        .cs-header {
+            margin-bottom: clamp(2.5rem, 5vw, 4rem);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: (12/16rem);
+        }
+
+        .cs-title {
+            /* 52px - 104px */
+            font-size: clamp(3.25rem, 7vw, 6.5rem);
+            line-height: 0.92;
+            max-width: none;
+            margin: 0;
+            color: var(--white);
+        }
+
+        .cs-line {
+            display: block;
+        }
+
+        .cs-accent {
+            color: var(--redOnDark);
+        }
+
+        .cs-text {
+            margin: (8/16rem) auto 0;
+            max-width: (480/16rem);
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .cs-list {
+            border-top: 1px solid rgba(237, 237, 237, 0.18);
+        }
+
+        .cs-item {
+            border-bottom: 1px solid rgba(237, 237, 237, 0.18);
+            transition: background-color 0.3s;
+
+            &[open] {
+                background-color: rgba(17, 17, 17, 0.35);
+            }
+        }
+
+        .cs-question {
+            /* 20px - 28px */
+            padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(0.25rem, 1.5vw, 1.25rem);
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr) auto;
+            gap: clamp(1rem, 2.5vw, 2rem);
+            align-items: center;
+            cursor: pointer;
+            list-style: none;
+
+            &::-webkit-details-marker {
+                display: none;
+            }
+        }
+
+        .cs-num {
+            font-family: var(--headerFont);
+            /* 22px - 32px */
+            font-size: clamp(1.375rem, 2.4vw, 2rem);
+            line-height: 1;
+            color: var(--primary);
+            min-width: 2ch;
+        }
+
+        .cs-q {
+            /* 18px - 22px */
+            font-size: clamp(1.125rem, 1.8vw, 1.375rem);
+            font-weight: 700;
+            line-height: 1.35;
+            color: var(--white);
+            transition: color 0.3s;
+        }
+
+        .cs-question:hover .cs-q {
+            color: var(--primary);
+        }
+
+        /* round toggle - plus turns into a cross */
+        .cs-toggle {
+            width: (40/16rem);
+            height: (40/16rem);
+            border: 1px solid rgba(237, 237, 237, 0.35);
+            border-radius: 50%;
+            position: relative;
+            flex: none;
+            transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), background-color 0.3s, border-color 0.3s;
+
+            &:before,
+            &:after {
+                content: "";
+                width: (14/16rem);
+                height: 2px;
+                background-color: var(--white);
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+            }
+
+            &:after {
+                transform: translate(-50%, -50%) rotate(90deg);
+            }
+        }
+
+        .cs-item[open] .cs-toggle {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            transform: rotate(45deg);
+        }
+
+        .cs-answer {
+            /* lines up with the question text */
+            padding: 0 clamp(0.25rem, 1.5vw, 1.25rem) clamp(1.5rem, 3vw, 2rem) calc(clamp(0.25rem, 1.5vw, 1.25rem) + 2ch + clamp(1rem, 2.5vw, 2rem) + 0.4rem);
+
+            p {
+                font-size: (16/16rem);
+                line-height: 1.7;
+                max-width: (760/16rem);
+                margin: 0;
+                color: rgba(255, 255, 255, 0.75);
+            }
+
+            a {
+                color: var(--white);
+                text-decoration: underline;
+                text-decoration-color: var(--primary);
+                text-underline-offset: 3px;
+            }
+        }
+
+        .cs-more {
+            font-size: (15/16rem);
+            text-align: center;
+            margin: clamp(2rem, 4vw, 3rem) 0 0;
+            color: rgba(255, 255, 255, 0.6);
+
+            a {
+                font-weight: 700;
+                color: var(--white);
+                text-decoration: underline;
+                text-decoration-color: var(--primary);
+                text-underline-offset: 3px;
+            }
+        }
+    }
+}
+
+/* answers open smoothly in browsers that support it */
+@media (prefers-reduced-motion: no-preference) {
+    .gh-faq {
+        interpolate-size: allow-keywords;
+
+        .cs-item::details-content {
+            height: 0;
+            overflow: clip;
+            transition: height 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), content-visibility 0.4s allow-discrete;
+        }
+
+        .cs-item[open]::details-content {
+            height: auto;
+        }
+    }
+}

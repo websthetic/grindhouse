@@ -27,41 +27,46 @@
                         </a>
                     </li>
                     <li class="cs-li">
-                        <a href="/#brand-statement" class="cs-li-link">
+                        <a href="/about/" class="cs-li-link {% if page.url == "/about/" %} cs-active {% endif %}" {% if page.url == "/about/" %} aria-current="page" {% endif %}>
                             About
                         </a>
                     </li>
-                    <li class="cs-li cs-dropdown">
+                    <li class="cs-li">
+                        <a href="/boxing/" class="cs-li-link {% if page.url == "/boxing/" %} cs-active {% endif %}" {% if page.url == "/boxing/" %} aria-current="page" {% endif %}>
+                            Boxing
+                        </a>
+                    </li>
+                    <li class="cs-li cs-dropdown{% if page.url in ["/semi-private-training/", "/private-training/", "/running/"] %} cs-current{% endif %}">
                         <button class="cs-li-link cs-dropdown-toggle" aria-haspopup="menu" aria-expanded="false" id="training-dropdown-toggle">
                             Training
                         </button>
                         <ul class="cs-drop-ul" aria-labelledby="training-dropdown-toggle">
                             <li class="cs-drop-li">
-                                <a href="#" class="cs-li-link cs-drop-link">
+                                <a href="/semi-private-training/" class="cs-li-link cs-drop-link">
                                     <picture class="cs-drop-picture" aria-hidden="true">
-                                        <img src="https://websthetic.tor1.cdn.digitaloceanspaces.com/grindhouse/semi-private-programs.jpg" alt="" width="400" height="280" loading="lazy" decoding="async">
+                                        <img src="{% getUrl "/assets/images/site/semi-private-session.jpg" | resize({ width: 400 }) | webp %}" alt="" width="400" height="280" loading="lazy" decoding="async">
                                     </picture>
                                     <span class="cs-drop-content">
                                         <span class="cs-drop-title">Semi-Private Training</span>
-                                        <span class="cs-drop-desc">Small-group coaching with a coach who knows your name and your numbers.</span>
+                                        <span class="cs-drop-desc">Small-group boxing and conditioning with a coach who knows your name and your numbers.</span>
                                     </span>
                                 </a>
                             </li>
                             <li class="cs-drop-li">
-                                <a href="#" class="cs-li-link cs-drop-link">
+                                <a href="/private-training/" class="cs-li-link cs-drop-link">
                                     <picture class="cs-drop-picture" aria-hidden="true">
-                                        <img src="https://websthetic.tor1.cdn.digitaloceanspaces.com/grindhouse/private-coaching.jpg" alt="" width="400" height="280" loading="lazy" decoding="async">
+                                        <img src="{% getUrl "/assets/images/site/private-coaching.jpg" | resize({ width: 400 }) | webp %}" alt="" width="400" height="280" loading="lazy" decoding="async">
                                     </picture>
                                     <span class="cs-drop-content">
                                         <span class="cs-drop-title">Private Coaching</span>
-                                        <span class="cs-drop-desc">One-on-one programming built entirely around your goals.</span>
+                                        <span class="cs-drop-desc">One-on-one boxing and conditioning built around your goals.</span>
                                     </span>
                                 </a>
                             </li>
                             <li class="cs-drop-li">
-                                <a href="#" class="cs-li-link cs-drop-link">
+                                <a href="/running/" class="cs-li-link cs-drop-link">
                                     <picture class="cs-drop-picture" aria-hidden="true">
-                                        <img src="https://websthetic.tor1.cdn.digitaloceanspaces.com/grindhouse/running-%26-hybrid-programs.jpg" alt="" width="400" height="280" loading="lazy" decoding="async">
+                                        <img src="{% getUrl "/assets/images/site/running-treadmill.jpg" | resize({ width: 400 }) | webp %}" alt="" width="400" height="280" loading="lazy" decoding="async">
                                     </picture>
                                     <span class="cs-drop-content">
                                         <span class="cs-drop-title">Running &amp; Hybrid Programs</span>
@@ -72,28 +77,28 @@
                         </ul>
                     </li>
                     <li class="cs-li">
-                        <a href="/#memberships" class="cs-li-link">
+                        <a href="/membership/" class="cs-li-link {% if page.url == "/membership/" %} cs-active {% endif %}" {% if page.url == "/membership/" %} aria-current="page" {% endif %}>
                             Memberships
                         </a>
                     </li>
                     <li class="cs-li">
-                        <a href="#" class="cs-li-link">
+                        <a href="/schedule/" class="cs-li-link {% if page.url == "/schedule/" %} cs-active {% endif %}" {% if page.url == "/schedule/" %} aria-current="page" {% endif %}>
                             Schedule
                         </a>
                     </li>
                     <li class="cs-li">
-                        <a href="/#cs-footer-275" class="cs-li-link">
+                        <a href="/contact/" class="cs-li-link {% if page.url == "/contact/" %} cs-active {% endif %}" {% if page.url == "/contact/" %} aria-current="page" {% endif %}>
                             Contact
                         </a>
                     </li>
                     <li class="cs-li cs-hide-on-desktop">
-                        <a href="#" class="cs-li-link">
+                        <a href="/trial/" class="cs-li-link {% if page.url == "/trial/" %} cs-active {% endif %}">
                             Book Trial
                         </a>
                     </li>
                 </ul>
             </div>
         </nav>
-        <a href="#" class="cs-button-solid cs-nav-button">Book Trial</a>
+        <a href="/trial/" class="cs-button-solid cs-nav-button">Book Trial</a>
     </div>
 </header>

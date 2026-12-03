@@ -1,0 +1,40 @@
+---
+title: "Thank You | Grindhouse Mississauga"
+description: "Thanks for getting in touch with Grindhouse. A coach will get back to you soon."
+permalink: "/thanks/"
+eleventyExcludeFromCollections: true
+hero:
+    topper: "Message sent"
+    title: ["Thank you.", "We’ll be in touch."]
+    text: "Your message is on its way. A coach will get back to you, usually within one business day. In the meantime, here’s what to do next."
+    image: "/assets/images/site/speed-bag-portrait.jpg"
+    imagePos: "50% 25%"
+    size: "full"
+    buttons:
+        - { label: "Book Your $45 Trial Week", url: "trial" }
+        - { label: "Back To Home", url: "/", style: "outline" }
+---
+{# Netlify forms redirect here. Not in the sitemap (eleventyExcludeFromCollections). #}
+
+{% extends "layouts/page.html" %}
+
+{% block pagehead %}
+    <meta name="robots" content="noindex">
+{% endblock %}
+
+{% block body %}
+
+    {% include "sections/page-hero.html" %}
+
+    {% set b = {
+        title: ["While you", "wait"],
+        text: "Three ways to get to know Grindhouse a little better.",
+        items: [
+            { title: "<a href='/schedule/'>See the schedule</a>", text: "Browse the week and find the session times that fit around your work and your life." },
+            { title: "<a href='/membership/'>Compare plans</a>", text: "Every price, out in the open: semi-private memberships, private packages and the run program." },
+            { title: "<a href='" + client.socials.instagram + "'>Follow along</a>", text: "See the gym, the coaches and the community on Instagram at @grindhouse905." }
+        ]
+    } %}
+    {% include "blocks/points.html" %}
+
+{% endblock %}

@@ -1,0 +1,29 @@
+{#
+    Numbered FAQ - centred on black, one answer open at a time. Styles: pages.less (.gh-faq).
+    Set b = { items (a list from _data/faqs.js), text }
+#}
+<section class="gh-faq" id="faq">
+    <div class="cs-container">
+        <div class="cs-header">
+            <span class="cs-topper">FAQ</span>
+            <h2 class="cs-title">
+                <span class="cs-line">Questions?</span>
+                <span class="cs-line cs-accent">Answered.</span>
+            </h2>
+            {% if b.text %}<p class="cs-text">{{ b.text | safe }}</p>{% endif %}
+        </div>
+        <div class="cs-list">
+            {% for item in b.items %}
+            <details class="cs-item" name="gh-faq"{% if loop.first %} open{% endif %}>
+                <summary class="cs-question">
+                    <span class="cs-num" aria-hidden="true">{{ ("0" + loop.index) if loop.index < 10 else loop.index }}</span>
+                    <span class="cs-q">{{ item.q }}</span>
+                    <span class="cs-toggle" aria-hidden="true"></span>
+                </summary>
+                <div class="cs-answer"><p>{{ item.a | safe }}</p></div>
+            </details>
+            {% endfor %}
+        </div>
+        <p class="cs-more">Still have a question? <a href="/contact/">Send us a message</a> and a coach will get back to you.</p>
+    </div>
+</section>
