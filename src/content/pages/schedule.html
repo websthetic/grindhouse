@@ -1,0 +1,48 @@
+---
+title: "Boxing & Fitness Class Schedule | Grindhouse Mississauga"
+description: "See the boxing class schedule at Grindhouse Mississauga and book your sessions. Semi-private boxing, strength and conditioning, and run sessions on Queensway E, Mississauga."
+permalink: "/schedule/"
+hero:
+    style: "compact"
+    topper: "Boxing class schedule"
+    title: ["Find your", "time."]
+    text: "Before work, at lunch or after the office. Browse the week and book your sessions. New here? Start with the $45 trial week."
+    image: "/assets/images/site/heavy-bags.png"
+    imagePos: "50% 50%"
+    size: "short"
+    buttons:
+        - { label: "Book Your $45 Trial Week", url: "trial" }
+---
+
+{% extends "layouts/page.html" %}
+
+{% block body %}
+
+    {% include "sections/page-hero.html" %}
+
+    <section class="gh-embed" aria-labelledby="schedule-title">
+        <div class="cs-container">
+            <div class="cs-header">
+                <h2 class="cs-title" id="schedule-title">
+                    <span class="cs-line">This</span>
+                    <span class="cs-line cs-accent">week</span>
+                </h2>
+                <p class="cs-text">Sessions are booking-only, so there’s always room to work and a coach with eyes on you. Members book and manage sessions through our booking system.</p>
+                <ul class="cs-details">
+                    {% for row in client.hours %}
+                    <li class="cs-detail"><strong>{{ row.days }}</strong><span>{{ row.time }}</span></li>
+                    {% endfor %}
+                </ul>
+                <a href="/trial/" class="cs-link">New? Start with a trial week <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+            </div>
+            <div class="cs-frame">
+                <div class="cs-frame-bar"><span>Grindhouse schedule</span><a href="{{ client.booking.schedule }}" target="_blank" rel="noopener">Open full screen</a></div>
+                <iframe data-src="{{ client.booking.schedule }}?framed=1" title="Grindhouse class schedule" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    {% set b = { items: [faqs.home[1], faqs.home[3], faqs.home[0]], text: "Booking, cancelling and visiting the gym." } %}
+    {% include "inner/faq.html" %}
+
+{% endblock %}

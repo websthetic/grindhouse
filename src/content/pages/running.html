@@ -1,0 +1,88 @@
+---
+title: "Coached Run Club in Mississauga | Grindhouse Running"
+description: "A coached indoor run club in Mississauga: 12 sessions a month of tempo runs, intervals and aerobic base work on pre-booked treadmills. Pair it with boxing for hybrid training."
+permalink: "/running/"
+hero:
+    topper: "Coached run club in Mississauga"
+    title: ["Build your", "engine."]
+    text: "Structured run training with a running coach through the winter, indoors and on your schedule. Pair it with boxing and strength for an engine that lasts from race day to the final round."
+    image: "/assets/images/site/performance-testing.png"
+    imagePos: "50% 25%"
+    buttons:
+        - { label: "Ask About The Program", url: "/contact/" }
+        - { label: "See Pricing", url: "#memberships", style: "outline" }
+    facts:
+        - { value: "12", label: "Coached sessions a month" }
+        - { value: "3x", label: "Sessions a week" }
+        - { value: "Indoors", label: "Pre-booked treadmill slots" }
+        - { value: "$150", label: "Per month, plus HST" }
+---
+
+{% extends "layouts/page.html" %}
+
+{% block body %}
+
+    {% include "sections/page-hero.html" %}
+
+    {% set b = {
+        light: true,
+        image: "/assets/images/site/running-treadmill.jpg",
+        alt: "Member running on a treadmill",
+        pos: "50% 70%",
+        tag: "Winter Run Program",
+        topper: "The program",
+        title: ["Don’t lose", "your winter."],
+        text: [
+            "The Grindhouse Winter Run Program is for runners training for spring races, the ones who usually fall off in the winter, and anyone who would rather not run outside in the cold.",
+            "If you want structure and results through the colder months, this is the one. Pre-booked treadmill slots mean no waiting and no overcrowding."
+        ],
+        list: [
+            "Three coached sessions a week, 12 a month",
+            "Structured treadmill workouts, planned for you",
+            "Pre-booked slots: no waiting, no overcrowding",
+            "Built to carry you into spring race season"
+        ],
+        buttons: [{ label: "Ask About The Program", url: "/contact/" }]
+    } %}
+    {% include "blocks/split.html" %}
+
+    {% set b = {
+        title: ["The", "workouts"],
+        text: "Every week mixes four kinds of run, each with a job to do.",
+        items: [
+            { title: "Tempo runs", text: "Sustained, comfortably hard efforts that raise the pace you can hold for longer." },
+            { title: "Intervals", text: "Hard repeats with recovery between them to build speed and top-end fitness." },
+            { title: "Progression runs", text: "Start easy and finish fast, teaching your body to push when it’s tired." },
+            { title: "Aerobic base", text: "Steady, easy miles that build the engine everything else is built on." }
+        ]
+    } %}
+    {% include "blocks/points.html" %}
+
+    {% set b = {
+        id: "memberships",
+        title: ["Run program", "pricing"],
+        text: "Train month by month, or commit to the full winter block and save.",
+        rows: plans.running
+    } %}
+    {% include "inner/pricing.html" %}
+
+    {% set b = {
+        reverse: true,
+        image: "/assets/images/site/bag-work-portrait.jpg",
+        alt: "Member working the heavy bag",
+        pos: "50% 20%",
+        topper: "Hybrid training",
+        title: ["Engine and", "power, together."],
+        text: [
+            "Running builds your engine. Boxing, strength and conditioning build your power and your skill. Train them together and each one makes the other better.",
+            "Pair the run program with a semi-private membership and your coach will help you balance the two across your week."
+        ],
+        buttons: [{ label: "Explore Semi-Private", url: "/semi-private-training/" }],
+        link: { url: "/membership/", label: "See all memberships" }
+    } %}
+    {% include "blocks/split.html" %}
+
+    {% set b = { items: faqs.running, text: "Everything you need to know about the run program." } %}
+    {% include "inner/faq.html" %}
+
+{% endblock %}

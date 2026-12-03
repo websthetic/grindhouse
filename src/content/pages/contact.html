@@ -1,0 +1,35 @@
+---
+title: "Contact Grindhouse | Boxing Gym on Queensway E, Mississauga"
+description: "Get in touch with Grindhouse Mississauga at 1215 Queensway E #44. Ask about semi-private training, private coaching or the run program, or book a $45 trial week."
+permalink: "/contact/"
+hero:
+    style: "compact"
+    topper: "Boxing gym in Mississauga"
+    title: ["Let’s", "talk."]
+    text: "Questions about training, memberships or the run program? Send us a message and a coach will get back to you. Want to see the gym first? Let us know and we’ll set up a quick visit."
+    image: "/assets/images/site/gym-logo-wall.jpg"
+    imagePos: "50% 50%"
+    size: "short"
+    buttons:
+        - { label: "Book Your $45 Trial Week", url: "trial" }
+---
+
+{% extends "layouts/page.html" %}
+
+{% block body %}
+
+    {% include "sections/page-hero.html" %}
+
+    {% set f = {
+        formName: "contact",
+        title: ["Send us a", "message"],
+        text: "Tell us a little about your goals and we’ll point you in the right direction.",
+        interest: "Semi-private training",
+        map: true
+    } %}
+    {% include "components/contact-form.html" %}
+
+    {% set b = { items: faqs.contact, text: "Visiting, booking and your first session." } %}
+    {% include "inner/faq.html" %}
+
+{% endblock %}

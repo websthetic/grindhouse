@@ -1,1 +1,18 @@
+# Netlify redirects - old WordPress addresses that changed or no longer exist.
+# Pages that kept their address (/about/, /boxing/, /private-training/, /membership/, /schedule/,
+# /contact/, /blog/ and every blog post) need no rule. Netlify matches with or without the trailing slash.
 
+# The trial is no longer free
+/free-trial/            /trial/         301
+
+# WordPress archives, feeds and sitemaps
+/category/*             /blog/          301
+/tag/*                  /blog/          301
+/author/*               /blog/          301
+/feed/*                 /blog/          301
+/sitemap_index.xml      /sitemap.xml    301
+/page-sitemap.xml       /sitemap.xml    301
+/post-sitemap.xml       /sitemap.xml    301
+/category-sitemap.xml   /sitemap.xml    301
+/post_tag-sitemap.xml   /sitemap.xml    301
+/author-sitemap.xml     /sitemap.xml    301

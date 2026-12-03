@@ -1,0 +1,37 @@
+{#
+    Coach profiles - alternating editorial spreads, from _data/coaches.js. Styles: pages.less (.gh-coaches).
+    Set b = { id, title: [line, red line], text }
+#}
+<section class="gh-coaches"{% if b.id %} id="{{ b.id }}"{% endif %}>
+    <div class="cs-container">
+        <div class="cs-header">
+            <h2 class="cs-title">
+                <span class="cs-line">{{ b.title[0] | safe }}</span>
+                {% if b.title[1] %}<span class="cs-line cs-accent">{{ b.title[1] | safe }}</span>{% endif %}
+            </h2>
+            {% if b.text %}<p class="cs-text">{{ b.text | safe }}</p>{% endif %}
+        </div>
+        {% for coach in coaches %}
+        {% set names = coach.name.split(" ") %}
+        <article class="cs-profile">
+            <span class="cs-index" aria-hidden="true">{{ ("0" + loop.index) if loop.index < 10 else loop.index }}</span>
+            <div class="cs-picture" data-drift>
+                <img src="{% if coach.image.startsWith('/assets/') %}{% getUrl coach.image | resize({ width: 700 }) | webp %}{% else %}{{ coach.image }}{% endif %}" alt="{{ coach.alt | safe }}" width="568" height="600" loading="lazy" decoding="async">
+            </div>
+            <div class="cs-content">
+                <span class="cs-topper">{{ coach.role | safe }}</span>
+                <h3 class="cs-name">
+                    <span class="cs-line">{{ names[0] }}</span>
+                    <span class="cs-line cs-accent">{{ names.slice(1).join(" ") }}</span>
+                </h3>
+                <p class="cs-bio">{{ coach.bio }}</p>
+                {% if coach.tags %}
+                <ul class="cs-tags" aria-label="Specialties">
+                    {% for tag in coach.tags %}<li class="cs-tag">{{ tag }}</li>{% endfor %}
+                </ul>
+                {% endif %}
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>

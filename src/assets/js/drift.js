@@ -12,20 +12,27 @@
 	const elements = Array.from(document.querySelectorAll("[data-drift]"));
 	if (!elements.length) return;
 
+	const last = [];
 	let ticking = false;
 
 	function update() {
 		ticking = false;
 		const viewport = window.innerHeight;
 
-		elements.forEach((el) => {
+		// read every position first, then write - mixing the two forces a layout per element and makes scrolling stutter
+		const values = elements.map((el) => {
 			const rect = el.getBoundingClientRect();
 			// only work on elements on or near the screen
-			if (rect.bottom < -viewport || rect.top > viewport * 2) return;
+			if (rect.bottom < -viewport * 0.5 || rect.top > viewport * 1.5) return null;
 			const offset = rect.top + rect.height / 2 - viewport / 2;
 			const range = (rect.height + viewport) / 2;
-			const drift = Math.min(Math.max(-offset / range, -1), 1);
-			el.style.setProperty("--drift", drift.toFixed(4));
+			return Math.min(Math.max(-offset / range, -1), 1).toFixed(3);
+		});
+
+		values.forEach((drift, i) => {
+			if (drift === null || drift === last[i]) return;
+			last[i] = drift;
+			elements[i].style.setProperty("--drift", drift);
 		});
 	}
 

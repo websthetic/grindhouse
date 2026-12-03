@@ -1,0 +1,18 @@
+{#
+    Layout for every page except the homepage. Loads the inner page building blocks (pages.less) - their own
+    designs, separate from the homepage sections - plus the scroll reveal and drift scripts.
+    Pages put extra head tags in {% block pagehead %} and their content in {% block body %}.
+#}
+{% extends "layouts/base.html" %}
+
+{% block head %}
+    <link rel="stylesheet" href="/assets/css/pages.css">
+    <script defer src="/assets/js/reveal.js"></script>
+    <script defer src="/assets/js/drift.js"></script>
+    <script defer src="/assets/js/embed.js"></script>
+    {# preload the hero photo at the size page-hero.html uses for this layout (compact heroes have none) #}
+    {% if hero and hero.image and hero.image.startsWith("/assets/") and hero.style != "compact" %}
+    <link rel="preload" as="image" href="{% if hero.style == "editorial" %}{% getUrl hero.image | resize({ width: 1100 }) | webp %}{% else %}{% getUrl hero.image | resize({ width: 1920 }) | webp %}{% endif %}">
+    {% endif %}
+    {% block pagehead %}{% endblock %}
+{% endblock %}

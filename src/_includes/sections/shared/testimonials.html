@@ -1,0 +1,32 @@
+{#
+    Testimonial carousel - two show at a time; swipe or use the arrows (see /assets/js/testimonials.js). Styles: sections.less.
+    Set before including:
+      reviewList   a list from _data/testimonials.js (default: testimonials.home)
+      reviewTitle  heading (default: Testimonials)
+#}
+<section id="testimonials" aria-label="Testimonials">
+    <div class="cs-container">
+        <div class="cs-header">
+            <h2 class="cs-title"><span class="cs-line">{{ reviewTitle or "Testimonials" }}</span></h2>
+            <a href="{{ client.googleReviews }}" class="cs-link" target="_blank" rel="noopener">Read our Google reviews <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <ul class="cs-card-group">
+            {% for review in (reviewList or testimonials.home) %}
+            <li class="cs-item">
+                <figure class="cs-figure">
+                    <blockquote class="cs-quote">
+                        {% for paragraph in review.quote %}<p>{% if loop.first %}“{% endif %}{{ paragraph }}{% if loop.last %}”{% endif %}</p>{% endfor %}
+                    </blockquote>
+                    <figcaption class="cs-author">
+                        <span class="cs-name">{{ review.name }}</span> — <span class="cs-role">{{ review.role }}</span>
+                    </figcaption>
+                </figure>
+            </li>
+            {% endfor %}
+        </ul>
+        <div class="cs-arrows">
+            <button class="cs-arrow-button cs-prev" type="button" aria-label="Previous testimonials"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="cs-arrow-button cs-next" type="button" aria-label="Next testimonials"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+    </div>
+</section>

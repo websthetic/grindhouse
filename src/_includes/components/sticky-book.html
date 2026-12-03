@@ -1,0 +1,12 @@
+{#
+    Booking bar pinned to the bottom of the screen on phones and tablets (hidden from 1024px up).
+    Styles: global.less ("Mobile Booking Bar"). Shown after the first screen by /assets/js/sticky-book.js.
+    Pages can hide it with hideStickyBook: true in their front matter (e.g. the trial page itself).
+#}
+<div class="gh-sticky-book" aria-label="Book your trial week">
+    <span class="cs-sticky-text">
+        <span class="cs-sticky-label">$45 Trial Week</span>
+        <span class="cs-sticky-sub">Unlimited sessions + a private lesson</span>
+    </span>
+    <a href="/trial/" class="cs-button-solid">Book Trial</a>
+</div>

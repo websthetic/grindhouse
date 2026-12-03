@@ -1,0 +1,35 @@
+---
+title: "Journal | Boxing, Training & Nutrition Tips | Grindhouse Mississauga"
+description: "Training tips, nutrition, recovery and member stories from the coaches at Grindhouse, a boutique boxing and fitness club in Mississauga."
+permalink: "/blog/"
+hero:
+    style: "compact"
+    topper: "The journal"
+    title: ["Train smarter.", "Live stronger."]
+    text: "Training tips, nutrition, recovery and stories from the Grindhouse community."
+    image: "/assets/images/site/gym-bags-dark.jpg"
+    imagePos: "50% 50%"
+    size: "short"
+---
+
+{% extends "layouts/page.html" %}
+
+{% block body %}
+
+    {% include "sections/page-hero.html" %}
+
+    <section class="gh-posts" aria-labelledby="posts-title">
+        <div class="cs-container">
+            <div class="cs-header">
+                <h2 class="cs-title" id="posts-title"><span class="cs-line">Latest</span></h2>
+            </div>
+            <ul class="cs-post-group">
+                {% for post in collections.post | reverse %}
+                {% set featuredCard = loop.first %}
+                {% include "components/post-card.html" %}
+                {% endfor %}
+            </ul>
+        </div>
+    </section>
+
+{% endblock %}

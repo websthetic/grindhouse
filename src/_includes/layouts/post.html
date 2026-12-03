@@ -1,0 +1,51 @@
+{#
+    A journal post (content/blog/*.md). Front matter: title, url, description, author, date, category,
+    image, imageAlt. Styles: pages.less (Page Hero, Prose, Journal Cards).
+#}
+{% extends "layouts/page.html" %}
+
+{# posts set their hero in the body, so the layout can't preload it - do it here, with the paper texture behind the article #}
+{% block pagehead %}
+    {% if image and image.startsWith("/assets/") %}
+    <link rel="preload" as="image" href="{% getUrl image | resize({ width: 1920 }) | webp %}">
+    {% endif %}
+    <link rel="preload" as="image" href="https://websthetic.tor1.cdn.digitaloceanspaces.com/grindhouse/grain-texture-bg.webp">
+{% endblock %}
+
+{% block body %}
+
+    {% set hero = {
+        topper: category or "Journal",
+        title: [title],
+        text: description,
+        image: image,
+        imagePos: "50% 35%",
+        size: "short"
+    } %}
+    {% include "sections/page-hero.html" %}
+
+    <section class="gh-prose-section" aria-label="Article">
+        <div class="cs-container">
+            <p class="cs-topper">{{ author or "Grindhouse" }} &middot; <time datetime="{{ page.date | isoDate }}">{{ page.date | postDate }}</time></p>
+            <article class="gh-prose">
+                {{ content | safe }}
+            </article>
+            <a href="/blog/" class="cs-back"><svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square" style="transform: scaleX(-1);"><path d="M4 12h15M13 6l6 6-6 6"/></svg> All articles</a>
+        </div>
+    </section>
+
+    <section class="gh-posts gh-dark" aria-labelledby="more-title">
+        <div class="cs-container">
+            <div class="cs-header">
+                <h2 class="cs-title" id="more-title"><span class="cs-line">Keep reading</span></h2>
+                <a href="/blog/" class="cs-link">All articles <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+            </div>
+            <ul class="cs-post-group">
+                {% for post in collections.post | latestPosts(page.url, 3) %}
+                {% include "components/post-card.html" %}
+                {% endfor %}
+            </ul>
+        </div>
+    </section>
+
+{% endblock %}

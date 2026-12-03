@@ -1,0 +1,36 @@
+{#
+    Compare - light. Heading, then two panels side by side: a muted "typical" column against a raised black Grindhouse card.
+    Styles: pages.less ("Compare"). Used on Semi-Private.
+    Set b = { id, title: [line, red line], text, them: { label, items: [] }, us: { label, items: [] }, note }
+#}
+<section class="gh-compare"{% if b.id %} id="{{ b.id }}"{% endif %}>
+    <div class="cs-container">
+        <div class="cs-header">
+            <h2 class="cs-title">
+                <span class="cs-line">{{ b.title[0] | safe }}</span>
+                {% if b.title[1] %}<span class="cs-line cs-accent">{{ b.title[1] | safe }}</span>{% endif %}
+            </h2>
+            {% if b.text %}<p class="cs-text">{{ b.text | safe }}</p>{% endif %}
+        </div>
+        <div class="cs-panels">
+            <div class="cs-panel cs-them">
+                <h3 class="cs-panel-title">{{ b.them.label }}</h3>
+                <ul class="cs-items">
+                    {% for item in b.them.items %}
+                    <li class="cs-item"><svg class="cs-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"/></svg>{{ item | safe }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="cs-panel cs-us">
+                <span class="cs-badge">Grindhouse</span>
+                <h3 class="cs-panel-title">{{ b.us.label }}</h3>
+                <ul class="cs-items">
+                    {% for item in b.us.items %}
+                    <li class="cs-item"><svg class="cs-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M4 12.5l5 5L20 6.5"/></svg>{{ item | safe }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% if b.note %}<p class="cs-note">{{ b.note | safe }}</p>{% endif %}
+    </div>
+</section>

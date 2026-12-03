@@ -1,0 +1,45 @@
+{#
+    Steps accordion - hover (or tap / tab to) a row to open it (see /assets/js/experience.js). Styles: sections.less.
+    Set before including:
+      expSteps   a list from _data/steps.js (default: steps.home)
+      expTitle   [first line, accent line] (default: The Grindhouse / Experience)
+      expText    intro paragraph
+      expButton  button label - links to the trial (leave unset for no button)
+#}
+{% set _steps = expSteps or steps.home %}
+{% set _title = expTitle or ["The Grindhouse", "Experience"] %}
+<section id="experience">
+    <div class="cs-container">
+        <div class="cs-header">
+            <h2 class="cs-title">
+                <span class="cs-line">{{ _title[0] | safe }}</span>
+                <span class="cs-line cs-accent">{{ _title[1] | safe }}</span>
+            </h2>
+            <div class="cs-intro">
+                <p class="cs-text">
+                    {{ expText or "From your first session to your hundredth, here’s what training with us looks like." }}
+                </p>
+                {% if expButton %}<a href="/trial/" class="cs-button-solid">{{ expButton }}</a>{% endif %}
+            </div>
+        </div>
+        <ol class="cs-steps">
+            {% for step in _steps %}
+            {% set num = ("0" + loop.index) if loop.index < 10 else loop.index %}
+            <li class="cs-item{% if loop.first %} is-active{% endif %}">
+                <span class="cs-number" aria-hidden="true">{{ num }}</span>
+                <h3 class="cs-h3">
+                    <button class="cs-toggle" type="button" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="experience-step-{{ num }}">{{ step.title }}</button>
+                </h3>
+                <div class="cs-detail" id="experience-step-{{ num }}">
+                    <p class="cs-short">{{ step.short }}</p>
+                    <p class="cs-long">{{ step.long }}</p>
+                </div>
+                <span class="cs-icon" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+                <span class="cs-picture" aria-hidden="true">
+                    <img src="{% if step.image.startsWith('/assets/') %}{% getUrl step.image | resize({ width: 560 }) | webp %}{% else %}{{ step.image }}{% endif %}" alt="" width="280" height="168" loading="lazy" decoding="async" style="{{ step.crop or '--fx: 50%; --fy: 50%; --z: 1;' }}">
+                </span>
+            </li>
+            {% endfor %}
+        </ol>
+    </div>
+</section>

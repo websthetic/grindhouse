@@ -1,0 +1,31 @@
+{#
+    Process timeline - photo columns hung from a rail with red stops. Styles: pages.less (.gh-process).
+    Set b = { id, dark: true, title: [line, red line], text, steps (a list from _data/steps.js), button: { label, url } }
+#}
+<section class="gh-process{% if b.dark %} gh-dark{% endif %}"{% if b.id %} id="{{ b.id }}"{% endif %}>
+    <div class="cs-container">
+        <div class="cs-header">
+            <h2 class="cs-title">
+                <span class="cs-line">{{ b.title[0] | safe }}</span>
+                {% if b.title[1] %}<span class="cs-line cs-accent">{{ b.title[1] | safe }}</span>{% endif %}
+            </h2>
+            <div class="cs-intro">
+                {% if b.text %}<p class="cs-text">{{ b.text | safe }}</p>{% endif %}
+                {% if b.button %}<a href="{{ b.button.url }}" class="cs-button-solid">{{ b.button.label }}</a>{% endif %}
+            </div>
+        </div>
+        <ol class="cs-rail cs-count-{{ b.steps | length }}">
+            {% for step in b.steps %}
+            <li class="cs-stop">
+                <span class="cs-dot" aria-hidden="true"></span>
+                <div class="cs-picture">
+                    <img src="{% if step.image.startsWith('/assets/') %}{% getUrl step.image | resize({ width: 700 }) | webp %}{% else %}{{ step.image }}{% endif %}" alt="" width="700" height="875" loading="lazy" decoding="async">
+                    <span class="cs-number" aria-hidden="true">{{ ("0" + loop.index) if loop.index < 10 else loop.index }}</span>
+                </div>
+                <h3 class="cs-stop-title">{{ step.title }}</h3>
+                <p class="cs-stop-text">{{ step.long }}</p>
+            </li>
+            {% endfor %}
+        </ol>
+    </div>
+</section>

@@ -1,0 +1,25 @@
+{#
+    Lede - light editorial opener. One large sentence across the page with a highlighted phrase, a rule,
+    then short labelled columns beside a landscape photo. Styles: pages.less ("Lede"). Used on Private.
+    Set b = { id, label, lede: [before, highlight, after], columns: [{ label, text }], link: { url, label }, photo: { src, alt, pos } }
+#}
+<section class="gh-lede"{% if b.id %} id="{{ b.id }}"{% endif %}>
+    <div class="cs-container">
+        {% if b.label %}<span class="cs-label">{{ b.label }}</span>{% endif %}
+        <h2 class="cs-lede">{{ b.lede[0] | safe }} <mark>{{ b.lede[1] | safe }}</mark> {{ b.lede[2] | safe }}</h2>
+        <div class="cs-row">
+            {% for col in b.columns %}
+            <div class="cs-col">
+                <span class="cs-col-label"><span class="cs-col-number">0{{ loop.index }}</span>{{ col.label }}</span>
+                <p class="cs-text">{{ col.text | safe }}</p>
+                {% if loop.last and b.link %}<a href="{{ b.link.url }}" class="cs-link">{{ b.link.label }} <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>{% endif %}
+            </div>
+            {% endfor %}
+            {% if b.photo %}
+            <div class="cs-picture">
+                <img src="{% getUrl b.photo.src | resize({ width: 900 }) | webp %}" alt="{{ b.photo.alt }}" width="900" height="600" loading="lazy" decoding="async"{% if b.photo.pos %} style="object-position: {{ b.photo.pos }};"{% endif %}>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>

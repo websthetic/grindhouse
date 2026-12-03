@@ -1,0 +1,87 @@
+---
+title: "Semi-Private Boxing & Fitness Classes in Mississauga"
+description: "Boutique small-group fitness classes in Mississauga with personal coaching: boxing, strength and conditioning with a coach who knows your goals. Semi-private memberships from $150/month at Grindhouse Mississauga. Start with a $45 trial week."
+permalink: "/semi-private-training/"
+hero:
+    topper: "Semi-private boxing &amp; fitness classes in Mississauga"
+    title: ["Coached,", "not crowded."]
+    text: "Small-group boxing, strength and conditioning with a coach who knows your name, your goals and your numbers. The attention of a personal trainer, with the energy of a group."
+    image: "/assets/images/site/pad-work-wide.png"
+    imagePos: "50% 40%"
+    buttons:
+        - { label: "Book Your $45 Trial Week", url: "trial" }
+        - { label: "See Memberships", url: "#memberships", style: "outline" }
+    facts:
+        - { value: "From $150", label: "Per month, plus HST" }
+        - { value: "≈ $31", label: "Per session on 2x a week" }
+        - { value: "3 plans", label: "1x a week, 2x a week, unlimited" }
+        - { value: "$45", label: "Trial week to start" }
+---
+
+{% extends "layouts/page.html" %}
+
+{% block body %}
+
+    {% include "sections/page-hero.html" %}
+
+    {% set b = {
+        title: ["Personal coaching.", "Group energy."],
+        text: "Semi-private training is the core of Grindhouse: small-group fitness classes with a personal plan and hands-on coaching, alongside like-minded members.",
+        them: {
+            label: "A typical group class",
+            items: [
+                "Follow along from the back of a big room",
+                "One workout for everyone, whatever your level",
+                "Little time for anyone to check your technique",
+                "Progress is left up to you"
+            ]
+        },
+        us: {
+            label: "Semi-private training",
+            items: [
+                "A coach who knows what you’re working towards",
+                "Your work adjusted to your level and goals",
+                "Technique watched and corrected all session long",
+                "Boxing plus strength and conditioning, so you build skill, power and fitness together"
+            ]
+        },
+        note: "Whether you’re a seasoned athlete or just starting out, you’ll get the attention you need to reach your best self. <a href='/boxing/'>More about boxing at Grindhouse</a>."
+    } %}
+    {% include "inner/compare.html" %}
+
+    {% set b = {
+        title: ["What you’ll", "train"],
+        text: "Every session is built from the same three pillars, weighted toward your goals.",
+        items: [
+            { title: "Boxing", text: "Stance, footwork, defence and combinations, drilled with your coach and put to work on the bags and pads." },
+            { title: "Strength", text: "Build real, usable strength that makes you more powerful, more resilient and less injury-prone." },
+            { title: "Conditioning", text: "Finish every session with strength and conditioning work that builds your engine and keeps you coming back fitter." }
+        ]
+    } %}
+    {% include "blocks/points.html" %}
+
+    {% set b = {
+        id: "memberships",
+        title: ["Choose your", "rhythm"],
+        text: "Every membership starts with a $45 trial week, so you can find the right fit before you commit.",
+        trial: true,
+        rows: plans.semiPrivate
+    } %}
+    {% include "inner/pricing.html" %}
+
+    {% set b = {
+        dark: true,
+        title: ["How it", "works"],
+        text: "From your first private lesson to your hundredth session, here’s what semi-private training looks like.",
+        steps: steps.semiPrivate,
+        button: { label: "Book Your Trial", url: "/trial/" }
+    } %}
+    {% include "inner/process.html" %}
+
+    {% set b = { title: ["From our", "members"], list: testimonials.members } %}
+    {% include "inner/quotes.html" %}
+
+    {% set b = { items: faqs.semiPrivate, text: "Everything you need to know about semi-private training. Still unsure? Reach out and we’ll help you find the right fit." } %}
+    {% include "inner/faq.html" %}
+
+{% endblock %}

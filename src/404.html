@@ -1,0 +1,28 @@
+---
+title: "Page Not Found | Grindhouse Mississauga"
+description: "The page you’re looking for has moved or doesn’t exist."
+permalink: "/404.html"
+eleventyExcludeFromCollections: true
+hero:
+    topper: "Error 404"
+    title: ["Wrong", "corner."]
+    crumb: "Page not found"
+    text: "The page you’re looking for has moved or doesn’t exist. Let’s get you back in the ring."
+    image: "/assets/images/site/gym-bags-dark.jpg"
+    word: "404"
+    size: "full"
+    buttons:
+        - { label: "Back To Home", url: "/" }
+        - { label: "Book Your $45 Trial Week", url: "trial", style: "outline" }
+---
+{# Netlify serves /404.html for any address that doesn't exist. #}
+
+{% extends "layouts/page.html" %}
+
+{% block pagehead %}
+    <meta name="robots" content="noindex">
+{% endblock %}
+
+{% block body %}
+    {% include "sections/page-hero.html" %}
+{% endblock %}

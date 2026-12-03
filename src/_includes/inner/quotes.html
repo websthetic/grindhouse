@@ -1,0 +1,40 @@
+{#
+    Quote wall - the first review set huge on a red band, the rest in a masonry grid. Styles: pages.less (.gh-quotes).
+    Set b = { id, title: [line, red line], list (from _data/testimonials.js), feature (one review to lead with - defaults to the first) }
+#}
+{% set _first = b.feature or b.list[0] %}
+<section class="gh-quotes"{% if b.id %} id="{{ b.id }}"{% endif %} aria-label="Reviews">
+    <div class="cs-feature">
+        <figure class="cs-container">
+            <span class="cs-mark" aria-hidden="true">“</span>
+            <blockquote class="cs-big-quote"><p>{{ _first.quote[0] }}</p></blockquote>
+            <figcaption class="cs-big-author"><span class="cs-name">{{ _first.name }}</span><span class="cs-role">{{ _first.role }}</span></figcaption>
+        </figure>
+    </div>
+    {% if b.list.length > 1 %}
+    <div class="cs-wall">
+        <div class="cs-container">
+            <div class="cs-header">
+                <h2 class="cs-title">
+                    <span class="cs-line">{{ b.title[0] | safe }}</span>
+                    {% if b.title[1] %}<span class="cs-line cs-accent">{{ b.title[1] | safe }}</span>{% endif %}
+                </h2>
+                <a href="{{ client.googleReviews }}" class="cs-link" target="_blank" rel="noopener">Read our Google reviews <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+            </div>
+            <ul class="cs-grid cs-count-{{ b.list.length - (1 if (b.list | selectattr('name', 'equalto', _first.name) | length) else 0) }}">
+                {% for review in b.list %}{% if review.name != _first.name %}
+                <li class="cs-card">
+                    <figure>
+                        <span class="cs-card-mark" aria-hidden="true">“</span>
+                        <blockquote class="cs-quote">
+                            {% for paragraph in review.quote %}<p>{{ paragraph }}</p>{% endfor %}
+                        </blockquote>
+                        <figcaption class="cs-author"><span class="cs-name">{{ review.name }}</span><span class="cs-role">{{ review.role }}</span></figcaption>
+                    </figure>
+                </li>
+                {% endif %}{% endfor %}
+            </ul>
+        </div>
+    </div>
+    {% endif %}
+</section>

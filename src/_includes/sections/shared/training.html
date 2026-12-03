@@ -1,0 +1,43 @@
+{#
+    Training path cards. Styles: sections.less (#training).
+    Set before including:
+      pathList      list of cards (default: semi-private, private, running)
+      trainingTitle [line one, line two] (default: Dedicated to / your goals)
+      trainingText  intro line
+#}
+{% set _arrow = '<svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg>' %}
+{% set _paths = pathList or [
+    { url: "/semi-private-training/", title: "Semi-Private Training", text: "Coached small-group sessions: boxing, strength and conditioning with a coach who knows your name and your numbers. More attention, faster results.", image: "/assets/images/site/semi-private-session.jpg", alt: "Coach working with a member on pads during a semi-private session" },
+    { url: "/private-training/", title: "Private Coaching", text: "Private boxing lessons and conditioning built entirely around your goals, your schedule and your starting point.", image: "/assets/images/site/private-coaching.jpg", alt: "Coach holding pads for a member in a one-on-one session" },
+    { url: "/running/", title: "Running &amp; Hybrid Programs", text: "Engine and strength, trained together, for race day, the ring and everything in between.", image: "/assets/images/site/running-treadmill.jpg", alt: "Member running on a treadmill" }
+] %}
+{% set _title = trainingTitle or ["Dedicated to", "your goals"] %}
+<section id="training">
+    <div class="cs-container">
+        <div class="cs-header">
+            <h2 class="cs-title">
+                <span class="cs-line">{{ _title[0] }}</span>
+                <span class="cs-line">{{ _title[1] }}</span>
+            </h2>
+            <p class="cs-text">
+                {{ trainingText or "Semi-private and private personal training in Mississauga: train in a small group, go one-on-one with a coach, or build your engine. Pick your path, or combine them." }}
+            </p>
+        </div>
+        <ul class="cs-card-group cs-count-{{ _paths | length }}">
+            {% for card in _paths %}
+            <li class="cs-item" data-drift>
+                <a href="{{ card.url }}" class="cs-link">
+                    <span class="cs-picture">
+                        <img src="{% if card.image.startsWith('/assets/') %}{% getUrl card.image | resize({ width: 800 }) | webp %}{% else %}{{ card.image }}{% endif %}" alt="{{ card.alt }}" width="480" height="640" loading="lazy" decoding="async">
+                    </span>
+                    <span class="cs-info">
+                        <h3 class="cs-h3">{{ card.title | safe }}</h3>
+                        <span class="cs-item-text">{{ card.text }}</span>
+                        <span class="cs-explore">{{ card.cta or "Explore" }} {{ _arrow | safe }}</span>
+                    </span>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>

@@ -1,0 +1,113 @@
+{#
+    "Build your week" - visitors pick how they train (semi-private or private - the two can't be combined), their
+    days and a time for each day. The price updates as they go. They send the plan to the owner with the Netlify form
+    "build-your-week" (Netlify > Forms), then land on /thanks/.
+    Styles: less/planner.less (link /assets/css/planner.css in the page head). Script: js/planner.js.
+    Prices come from _data/plans.js (#planner-data below), so they only live in one place.
+    Set pl = { id, topper, title: [line, red line], text } before including (all optional).
+#}
+{% set _p = pl or {} %}
+{% set _title = _p.title or ["Your week.", "Your price."] %}
+{% set _days = [
+    { key: "mon", short: "Mon" }, { key: "tue", short: "Tue" }, { key: "wed", short: "Wed" },
+    { key: "thu", short: "Thu" }, { key: "fri", short: "Fri" }, { key: "sat", short: "Sat" }
+] %}
+<section class="gh-planner" id="{{ _p.id or 'build-your-week' }}" aria-labelledby="planner-title">
+    <script type="application/json" id="planner-data">{{ { semi: plans.semiPrivate, private: plans.private } | dump | safe }}</script>
+    <div class="cs-container">
+        <header class="cs-header">
+            <h2 class="cs-title" id="planner-title">
+                <span class="cs-topper">{{ _p.topper or "Build your week" }}</span>
+                <span class="cs-line">{{ _title[0] | safe }}</span>
+                <span class="cs-line cs-accent">{{ _title[1] | safe }}</span>
+            </h2>
+            <p class="cs-text">{{ _p.text or "Pick your days and see your price. Send it over and a coach will plan your first week around it." | safe }}</p>
+        </header>
+
+        <noscript><p class="cs-text">The planner needs JavaScript. <a href="/membership/">See every price</a> or <a href="/trial/">book your $45 trial week</a>.</p></noscript>
+
+        <div class="cs-panel">
+            <!-- ============ The builder ============ -->
+            <div class="cs-builder">
+                <fieldset class="cs-step">
+                    <legend class="cs-label"><span class="cs-num">1</span>How do you want to train?</legend>
+                    <div class="cs-seg" data-field="mode">
+                        <label><input type="radio" name="pl-mode" value="semi" checked><span>Semi-private<small>Small group</small></span></label>
+                        <label><input type="radio" name="pl-mode" value="private"><span>Private<small>1-on-1</small></span></label>
+                    </div>
+                </fieldset>
+
+                <fieldset class="cs-step">
+                    <legend class="cs-label"><span class="cs-num">2</span>Which days?</legend>
+                    <div class="cs-days">
+                        {% for d in _days %}
+                        <button type="button" class="cs-day" data-day="{{ d.key }}" aria-pressed="false">{{ d.short }}</button>
+                        {% endfor %}
+                        <span class="cs-day cs-closed" aria-hidden="true">Sun</span>
+                    </div>
+                </fieldset>
+
+                <fieldset class="cs-step">
+                    <legend class="cs-label"><span class="cs-num">3</span>What time each day?</legend>
+                    <p class="cs-hint" id="planner-empty">Pick a day first.</p>
+                    <ul class="cs-rows">
+                        {% for d in _days %}
+                        <li class="cs-row" data-row="{{ d.key }}" hidden>
+                            <span class="cs-row-day">{{ d.short }}</span>
+                            <div class="cs-seg" role="radiogroup" aria-label="{{ d.short }} time">
+                                {% if d.key == "sat" %}
+                                <label><input type="radio" name="pl-{{ d.key }}-time" value="sat" checked><span>Morning<small>9am – 1pm</small></span></label>
+                                {% else %}
+                                <label><input type="radio" name="pl-{{ d.key }}-time" value="early"><span>Early<small>7 – 9am</small></span></label>
+                                <label><input type="radio" name="pl-{{ d.key }}-time" value="midday"><span>Midday<small>11:30 – 1:30</small></span></label>
+                                {% if d.key == "fri" %}
+                                <label><input type="radio" name="pl-{{ d.key }}-time" value="afternoon" checked><span>Afternoon<small>1 – 4pm</small></span></label>
+                                {% else %}
+                                <label><input type="radio" name="pl-{{ d.key }}-time" value="evening" checked><span>Evening<small>4 – 7pm</small></span></label>
+                                {% endif %}
+                                {% endif %}
+                            </div>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </fieldset>
+            </div>
+
+            <!-- ============ Price + send ============ -->
+            <aside class="cs-ticket" id="planner-ticket" aria-label="Your plan">
+                <div class="cs-summary" id="planner-summary">
+                    <p class="cs-plan" id="planner-plan">Semi-private, 2x a week</p>
+                    <p class="cs-price"><span class="cs-amount" id="planner-amount">$0</span><span class="cs-per">/ month</span></p>
+                    <p class="cs-sub" id="planner-sub">Plus HST</p>
+
+                    <button type="button" class="cs-button-solid cs-send-open" id="planner-open" aria-expanded="false" aria-controls="planner-form">Send my plan</button>
+                    <p class="cs-small">Starts with a {{ plans.trial.amount }} trial week. No commitment.</p>
+                </div>
+
+                <!-- The form - Netlify reads it from the static HTML, the hidden fields are filled in by planner.js -->
+                <form class="cs-form" id="planner-form" name="build-your-week" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="bot-field" hidden>
+                    <input type="hidden" name="form-name" value="build-your-week">
+                    <p class="cs-honeypot" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+                    <input type="hidden" name="training">
+                    <input type="hidden" name="schedule">
+                    <input type="hidden" name="sessions-per-week">
+                    <input type="hidden" name="plan">
+                    <input type="hidden" name="price">
+
+                    <p class="cs-recap" id="planner-recap"></p>
+                    <label class="cs-field"><span>Name</span><input name="name" type="text" autocomplete="name" required></label>
+                    <label class="cs-field"><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+                    <label class="cs-field"><span>Phone <em>optional</em></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+                    <button type="submit" class="cs-button-solid cs-send">Send my plan</button>
+                    <button type="button" class="cs-back" id="planner-back">Back to my plan</button>
+                </form>
+            </aside>
+        </div>
+    </div>
+
+    <!-- phones: live price while building -->
+    <a href="#planner-ticket" class="cs-mini" id="planner-mini" tabindex="-1" aria-hidden="true">
+        <strong id="planner-mini-amount">$0/mo</strong>
+        <span class="cs-mini-go">See my plan</span>
+    </a>
+</section>

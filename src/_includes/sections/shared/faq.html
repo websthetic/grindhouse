@@ -1,0 +1,33 @@
+{#
+    FAQ accordion - one answer open at a time (name="faq"). Styles: sections.less.
+    Set before including:
+      faqItems  a list from _data/faqs.js (default: faqs.home)
+      faqText   intro paragraph
+#}
+<section id="faq">
+    <div class="cs-container">
+        <div class="cs-content">
+            <h2 class="cs-title">
+                <span class="cs-line">Questions?</span>
+                <span class="cs-line cs-accent">Answered.</span>
+            </h2>
+            <p class="cs-text">
+                {{ faqText or "Everything you need to know before your first session. Still unsure? Reach out and we’ll help you find the right fit." }}
+            </p>
+            <a href="/contact/" class="cs-button-solid">Contact Us</a>
+        </div>
+        <div class="cs-faq-group">
+            {% for item in (faqItems or faqs.home) %}
+            <details class="cs-faq-item" name="faq"{% if loop.first %} open{% endif %}>
+                <summary class="cs-question">
+                    <span class="cs-question-text">{{ item.q }}</span>
+                    <span class="cs-plus" aria-hidden="true"></span>
+                </summary>
+                <div class="cs-answer">
+                    <p>{{ item.a | safe }}</p>
+                </div>
+            </details>
+            {% endfor %}
+        </div>
+    </div>
+</section>

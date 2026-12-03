@@ -1,0 +1,47 @@
+{#
+    Price list - an optional black "start here" trial strip, then one row per plan. Styles: pages.less (.gh-pricing).
+    Set b = { id, title: [line, red line], text, trial: true, rows (plans from _data/plans.js), note }
+#}
+<section class="gh-pricing"{% if b.id %} id="{{ b.id }}"{% endif %}>
+    <div class="cs-container">
+        <div class="cs-header">
+            <h2 class="cs-title">
+                <span class="cs-line">{{ b.title[0] | safe }}</span>
+                {% if b.title[1] %}<span class="cs-line cs-accent">{{ b.title[1] | safe }}</span>{% endif %}
+            </h2>
+            {% if b.text %}<p class="cs-text">{{ b.text | safe }}</p>{% endif %}
+        </div>
+
+        {% if b.trial %}
+        <div class="cs-trial">
+            <span class="cs-trial-tag">Start here</span>
+            <div class="cs-trial-price"><span class="cs-trial-amount">{{ plans.trial.amount }}</span><span class="cs-trial-term">Trial week</span></div>
+            <ul class="cs-trial-list">
+                {% for feature in plans.trial.features %}<li>{{ feature | safe }}</li>{% endfor %}
+            </ul>
+            <a href="/trial/" class="cs-button-solid">Book Your Trial</a>
+        </div>
+        {% endif %}
+
+        <ul class="cs-rows">
+            {% for plan in b.rows %}
+            <li class="cs-row{% if plan.featured %} cs-highlight{% endif %}">
+                <div class="cs-row-name">
+                    <span class="cs-row-badge">{{ plan.badge }}</span>
+                    <h3 class="cs-row-title">{{ plan.name }}</h3>
+                    <p class="cs-row-text">{{ plan.text }}</p>
+                </div>
+                <p class="cs-row-price"><span class="cs-row-amount">{{ plan.amount }}</span><span class="cs-row-term">{{ plan.term | replace("/ ", "") }}</span></p>
+                <ul class="cs-row-features">
+                    {% for feature in plan.features %}<li>{{ feature | safe }}</li>{% endfor %}
+                </ul>
+                <a href="{{ plan.url or '/trial/' }}" class="cs-row-button" aria-label="{{ plan.button }}: {{ plan.name }}">
+                    <span>{{ plan.button }}</span>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+                </a>
+            </li>
+            {% endfor %}
+        </ul>
+        <p class="cs-note">{{ b.note or "All prices plus HST." }}</p>
+    </div>
+</section>
