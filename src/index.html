@@ -37,7 +37,7 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
     <!-- Build your week planner -->
     <script defer src="/assets/js/planner.js"></script>
 
-    <!-- Hero scroll: headline fades, video shrinks into a card, intro copy appears -->
+    <!-- Brand statement photo drift -->
     <script defer src="/assets/js/hero.js"></script>
     <!-- Scroll drift (photos and background words move as they pass) -->
     <script defer src="/assets/js/drift.js"></script>
@@ -57,22 +57,16 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
     <!--                    Hero                      -->
     <!-- ============================================ -->
 
-    <!-- Hero + Brand Statement - one seamless paper-textured section (see .cs-flow in critical.less).
-         On scroll the headline and buttons fade, the hero video shrinks into a card and the intro copy
-         appears beside it (see /assets/js/hero.js). -->
+    <!-- Hero + Brand Statement - one section after the other on the same background (see .cs-flow in critical.less).
+         The hero is a static full-screen photo (black & white, darkened) with the headline and buttons. -->
     <div class="cs-flow">
     <section id="hero-143">
-        <!-- pinned to the screen while the hero's scroll track plays -->
         <div class="cs-stage">
-            <!-- Background Video - shown in black & white with a film grain overlay -->
+            <!-- Background photo - shown in black & white under a dark overlay -->
             <div class="cs-background" aria-hidden="true">
-                <video class="cs-video" autoplay muted loop playsinline preload="auto">
-                    <source src="https://websthetic.tor1.cdn.digitaloceanspaces.com/grindhouse/grindhouse-hero-video-placeholder.mp4" type="video/mp4">
-                </video>
-                <span class="cs-grain"></span>
+                <img class="cs-photo" src="{% getUrl "/assets/images/site/gym-bag-wall.jpg" | resize({ width: 2000 }) | webp %}" alt="" width="2128" height="1416" fetchpriority="high" decoding="async">
             </div>
 
-            <!-- headline + buttons fade out as the video shrinks -->
             <div class="cs-container">
                 <h1 class="cs-title">
                     <span class="cs-kicker">Boxing Gym &amp; Personal Training in Mississauga</span>
@@ -83,22 +77,6 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
                     <a href="/trial/" class="cs-button-solid">Book Your $45 Trial Week</a>
                     <a href="/#training" class="cs-button-outline">See The Training</a>
                 </div>
-            </div>
-
-            <!-- copy that appears beside the video card once it has shrunk -->
-            <div class="cs-story">
-                <!-- oversized outlined words behind the card - top line starts at the left edge, bottom line at the right edge, and they drift past each other on scroll -->
-                <span class="cs-story-word" aria-hidden="true"><span class="cs-word-line cs-word-line-one">Work Hard.</span><span class="cs-word-line cs-word-line-two">Train Hard.</span></span>
-                <p class="cs-story-text cs-story-lead">Grindhouse is a boutique boxing gym in Mississauga that personalizes each fitness journey.</p>
-                <!-- Google review - desktop only, fills the bottom-left corner -->
-                <figure class="cs-story-review">
-                    <span class="cs-review-stars" role="img" aria-label="5 out of 5 stars"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg></span>
-                    <blockquote class="cs-review-quote">
-                        <p>“Honestly the best place to meet your goals.”</p>
-                    </blockquote>
-                    <figcaption class="cs-review-author">Joshua D. — Google review</figcaption>
-                </figure>
-                <p class="cs-story-text cs-story-follow">From identifying your starting point, to designing your path to success, to showing you the ropes, Grindhouse is with you every step of the way.</p>
             </div>
         </div>
     </section>
@@ -112,9 +90,7 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
             <span class="cs-topper">Inspired by Health. Driven by Grit.</span>
             <div class="cs-intro">
                 <h2 class="cs-title"><span class="cs-title-line cs-line">More than a place to train.</span> <span class="cs-title-line cs-line">A place to belong.</span></h2>
-                <!-- fallback only: shown when the hero scroll effect is off (reduced motion / no script),
-                     since the hero shows this copy beside the video card otherwise -->
-                <p class="cs-text cs-hero-fallback">
+                <p class="cs-text">
                     Grindhouse is a boutique boxing gym in Mississauga that personalizes each fitness journey. From identifying your starting point, to designing your path to success, to showing you the ropes, Grindhouse is with you every step of the way.
                 </p>
             </div>
