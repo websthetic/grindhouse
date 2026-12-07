@@ -16,6 +16,14 @@
 //   .gh-posts    journal cards
 // ─────────────────────────────────────────────────────────────────────────────
 
+/* small labels (.cs-topper) on the dark blocks use Fire gold - Breathe blue is too dark to read on black */
+.gh-coaches,
+.gh-split:not(.gh-light),
+.gh-story,
+.gh-dark {
+    --topperColor: var(--fire);
+}
+
 @grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 @arrowRight: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.25' stroke-linecap='square'><path d='M4 12h15M13 6l6 6-6 6'/></svg>");
 
@@ -199,7 +207,7 @@
         }
 
         .cs-accent {
-            color: var(--primary);
+            color: var(--accent);
         }
 
         .cs-text {
@@ -406,14 +414,14 @@
 
         .cs-offer-row {
             padding: (12/16rem) 0;
-            border-bottom: 1px solid rgba(17, 17, 17, 0.12);
+            border-bottom: 1px solid var(--sweat);
             display: flex;
             justify-content: space-between;
             align-items: baseline;
             gap: (16/16rem);
 
             &:first-child {
-                border-top: 1px solid rgba(17, 17, 17, 0.12);
+                border-top: 1px solid var(--sweat);
             }
 
             dt {
@@ -443,7 +451,7 @@
         .cs-offer-items {
             margin: 0;
             padding: (16/16rem) 0 0;
-            border-top: 1px solid rgba(17, 17, 17, 0.12);
+            border-top: 1px solid var(--sweat);
             display: flex;
             flex-direction: column;
             gap: (12/16rem);
@@ -683,7 +691,7 @@
             }
 
             .cs-list li {
-                border-color: rgba(17, 17, 17, 0.12);
+                border-color: var(--sweat);
             }
 
             .cs-link {
@@ -773,7 +781,7 @@
         }
 
         .cs-accent {
-            color: var(--primary);
+            color: var(--accent);
         }
 
         .cs-text {
@@ -891,7 +899,7 @@
         }
 
         .cs-accent {
-            color: var(--primary);
+            color: var(--accent);
         }
 
         .cs-text {
@@ -1154,7 +1162,7 @@
         }
 
         .cs-accent {
-            color: var(--primary);
+            color: var(--accent);
         }
 
         /* the text Max sent his coach */
@@ -1206,7 +1214,7 @@
             font-family: var(--headerFont);
             font-size: (20/16rem);
             line-height: 1;
-            color: var(--primary);
+            color: var(--redOnDark);
         }
 
         .cs-event {
@@ -1264,7 +1272,7 @@
         }
 
         .cs-accent {
-            color: var(--primary);
+            color: var(--accent);
         }
 
         .cs-details {
@@ -1276,7 +1284,7 @@
         .cs-detail {
             list-style: none;
             padding: (14/16rem) 0;
-            border-top: 1px solid rgba(17, 17, 17, 0.12);
+            border-top: 1px solid var(--sweat);
             display: flex;
             justify-content: space-between;
             gap: (16/16rem);
@@ -1284,7 +1292,7 @@
             color: var(--bodyTextColor);
 
             &:last-child {
-                border-bottom: 1px solid rgba(17, 17, 17, 0.12);
+                border-bottom: 1px solid var(--sweat);
             }
 
             strong {
@@ -1383,7 +1391,7 @@
 
         .cs-frame {
             background-color: var(--white);
-            border: 1px solid rgba(17, 17, 17, 0.12);
+            border: 1px solid var(--sweat);
 
             iframe {
                 width: 100%;
@@ -1453,11 +1461,13 @@
         }
 
         .cs-card-title {
-            font-family: var(--headerFont);
-            /* 24px - 30px */
-            font-size: clamp(1.5rem, 2.2vw, 1.875rem);
-            line-height: 1.05;
-            text-transform: uppercase;
+            font-family: var(--subheadFont);
+            font-weight: 700;
+            /* 20px - 24px */
+            font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+            line-height: 1.2;
+            letter-spacing: -0.01em;
+            text-transform: none;
             margin: 0 0 (12/16rem);
             color: var(--nearBlack);
         }
@@ -1514,7 +1524,7 @@
             }
 
             &[data-state="soon"] .cs-status-dot {
-                background-color: #f2a33a;
+                background-color: var(--fire);
             }
         }
 
@@ -1529,13 +1539,13 @@
         .cs-hours {
             width: 100%;
             margin: 0 0 (20/16rem);
-            border-top: 1px solid rgba(17, 17, 17, 0.12);
+            border-top: 1px solid var(--sweat);
         }
 
         .cs-hours-row {
             font-size: (14/16rem);
             padding: (10/16rem) 0;
-            border-bottom: 1px solid rgba(17, 17, 17, 0.12);
+            border-bottom: 1px solid var(--sweat);
             display: flex;
             justify-content: space-between;
             gap: (12/16rem);
@@ -1688,7 +1698,7 @@
             }
 
             &[data-state="soon"] .cs-status-dot {
-                background-color: #f2a33a;
+                background-color: var(--fire);
             }
         }
 
@@ -1751,7 +1761,7 @@
         }
 
         .cs-accent {
-            color: var(--redOnDark);
+            color: var(--accent);
         }
 
         .cs-text {
@@ -2070,7 +2080,7 @@
         }
 
         .cs-accent {
-            color: var(--primary);
+            color: var(--accent);
         }
 
         .cs-form-text {
@@ -2638,7 +2648,7 @@
         }
 
         .cs-accent {
-            color: var(--primary);
+            color: var(--accent);
         }
 
         .cs-intro {
@@ -2855,7 +2865,7 @@
         }
 
         .cs-accent {
-            color: var(--primary);
+            color: var(--accent);
         }
 
         .cs-text {
@@ -3127,7 +3137,7 @@
         }
 
         .cs-accent {
-            color: var(--primary);
+            color: var(--accent);
         }
 
         .cs-link {
@@ -3197,7 +3207,7 @@
 
             .cs-role {
                 font-size: (12/16rem);
-                color: var(--primary);
+                color: var(--redOnDark);
             }
         }
     }
@@ -3253,7 +3263,7 @@
         }
 
         .cs-accent {
-            color: var(--primary);
+            color: var(--accent);
         }
 
         .cs-text {
@@ -3308,7 +3318,7 @@
             font-weight: 700;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            color: var(--primary);
+            color: var(--redOnDark);
         }
 
         .cs-trial-list {
@@ -3582,7 +3592,7 @@
         }
 
         .cs-accent {
-            color: var(--primary);
+            color: var(--accent);
         }
 
         .cs-text {
@@ -3687,7 +3697,7 @@
             font-family: var(--headerFont);
             font-size: (20/16rem);
             line-height: 1;
-            color: var(--primary);
+            color: var(--redOnDark);
         }
 
         .cs-tile-title {
@@ -3799,7 +3809,7 @@
         }
 
         .cs-accent {
-            color: var(--primary);
+            color: var(--accent);
         }
 
         .cs-link {
@@ -3951,7 +3961,7 @@
         }
 
         .cs-accent {
-            color: var(--primary);
+            color: var(--accent);
         }
 
         /* three frames, the centre one tallest, all sitting on one baseline */
@@ -4228,7 +4238,7 @@
         }
 
         .cs-accent {
-            color: var(--primary);
+            color: var(--accent);
         }
 
         .cs-header .cs-text {
@@ -4249,12 +4259,13 @@
         }
 
         .cs-panel-title {
-            font-family: var(--headerFont);
-            font-weight: 400;
-            /* 26px - 34px */
-            font-size: clamp(1.625rem, 3vw, 2.125rem);
-            line-height: 1;
-            text-transform: uppercase;
+            font-family: var(--subheadFont);
+            font-weight: 700;
+            /* 22px - 28px */
+            font-size: clamp(1.375rem, 2.3vw, 1.75rem);
+            line-height: 1.15;
+            letter-spacing: -0.01em;
+            text-transform: none;
             margin: 0 0 (24/16rem);
         }
 
@@ -4286,7 +4297,7 @@
             border: 1px dashed rgba(17, 17, 17, 0.3);
 
             .cs-item {
-                border-color: rgba(17, 17, 17, 0.12);
+                border-color: var(--sweat);
                 color: #5f5f5f;
             }
         }

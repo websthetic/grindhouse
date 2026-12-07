@@ -6,7 +6,16 @@
 @media only screen and (min-width: 0px) {
 	/* All elements in the library derive their variables and base styles from this central sheet, simplifying site-wide edits. For instance, if you want to modify how your h2's appear across the site, you just update it once in the global styles, and the changes apply everywhere. */
 	:root {
-		/* Brand Palette */
+		/* Brand Palette - from the Grindhouse Brand Style Guide (black & white ~60%, the four colours ~10% each) */
+		/* Passion (Pantone 1787 C) - big red headline words, and red on dark backgrounds */
+		--passion: #f4364c;
+		/* Fire (Pantone 1365 C) - gold highlights, on dark backgrounds only (too light to read on white) */
+		--fire: #ffb549;
+		/* Breathe (Pantone 3015 C) - blue labels and details on light backgrounds */
+		--breathe: #00629b;
+		/* Sweat (Pantone 420 C) - grey lines and dividers */
+		--sweat: #c7c9c7;
+		/* a deeper Passion for buttons and small red text on light backgrounds, where #f4364c is too light to pass contrast */
 		--boxingRed: #d52b35;
 		--nearBlack: #111111;
 		--charcoal: #2a2a2a;
@@ -20,8 +29,10 @@
 		/* Semantic Roles */
 		--primary: var(--boxingRed);
 		--primaryLight: var(--boxingRed);
-		/* brand red lifted just enough for small text on black and charcoal (WCAG AA contrast) */
-		--redOnDark: #e5414b;
+		/* large red headline words (passes contrast at headline sizes) */
+		--accent: var(--passion);
+		/* red on black and charcoal */
+		--redOnDark: var(--passion);
 		--secondary: var(--charcoal);
 		--secondaryLight: var(--lightGrey);
 		--headerColor: var(--nearBlack);
@@ -65,7 +76,10 @@
 		/* 60px - 100px top and bottom */
 		--sectionPadding: clamp(3.75rem, 7.82vw, 6.25rem) 1rem;
 
-		--headerFont: "Anton", Impact, "Arial Narrow", sans-serif;
+		/* display headlines - League Gothic, a free close match for the logo's Knockout, all caps */
+		--headerFont: "League Gothic", "Anton", Impact, "Arial Narrow", sans-serif;
+		/* smaller headings (card and step titles) - Karla Bold, normal case, per the style guide */
+		--subheadFont: var(--bodyFont);
 		--bodyFont: "Karla", Arial, sans-serif;
 	}
 
@@ -98,7 +112,8 @@
 		text-align: inherit;
 		letter-spacing: 0.1em;
 		font-weight: 700;
-		color: var(--primary);
+		/* Breathe blue on light sections; dark sections set --topperColor to Fire gold */
+		color: var(--topperColor, var(--breathe));
 		margin-bottom: 0.25rem;
 		display: block;
 	}
@@ -285,10 +300,33 @@
 		line-height: var(--h2LineHeight);
 	}
 
+	/* smaller headings: Karla Bold in normal case (the style guide's header face) */
+	h3,
+	h4,
+	h5,
+	h6 {
+		font-family: var(--subheadFont);
+		font-weight: 700;
+		text-transform: none;
+		letter-spacing: -0.01em;
+	}
+
+	/* the big h3s (names, plan titles, post titles) stay in the all-caps display face */
+	h3.cs-name,
+	h3.cs-plan-name,
+	h3.cs-private-title,
+	h3.cs-row-title,
+	h3.cs-post-title {
+		font-family: var(--headerFont);
+		font-weight: 400;
+		text-transform: uppercase;
+		letter-spacing: 0;
+	}
+
 	h3 {
-		font-size: var(--h3FontSize);
-		font-weight: 800;
-		line-height: var(--h3LineHeight);
+		/* 22px - 28px */
+		font-size: clamp(1.375rem, 2.3vw, 1.75rem);
+		line-height: 1.2;
 	}
 
 	p,
@@ -318,7 +356,17 @@
 
 /* Fonts */
 @media only screen and (min-width: 0px) {
-	// Headings: Anton · Body: Karla
+	// Display headlines: League Gothic · Headings and body: Karla
+
+	/* League Gothic - scaled up 17% so its capitals stand as tall as Anton's did (every size set for Anton still fits) */
+	@font-face {
+		font-style: normal;
+		font-family: "League Gothic";
+		font-weight: 100 900;
+		font-display: swap;
+		size-adjust: 117%;
+		src: url("/assets/fonts/LeagueGothic-Regular.woff2") format("woff2"), url("/assets/fonts/LeagueGothic-Regular.woff") format("woff");
+	}
 
 	/* ArchivoNarrow-SemiBold */
 	@font-face {

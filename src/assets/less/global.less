@@ -530,11 +530,12 @@
 		}
 
 		.cs-drop-title {
-			font-family: var(--headerFont);
-			font-size: var(--cardTitleFontSize);
-			font-weight: 800;
-			line-height: var(--cardTitleLineHeight);
-			text-transform: uppercase;
+			font-family: var(--subheadFont);
+			/* 18px - 20px */
+			font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+			font-weight: 700;
+			line-height: 1.2;
+			text-transform: none;
 			color: var(--white);
 		}
 
@@ -920,7 +921,8 @@
             font-style: italic;
             /* room for the slant so the last letter isn't clipped */
             padding-right: 0.08em;
-            color: var(--primary);
+            /* Fire gold - the brand highlight on dark */
+            color: var(--fire);
         }
 
         .cs-cta-bar {
@@ -981,7 +983,7 @@
             }
 
             .cs-accent {
-                color: var(--primary);
+                color: var(--accent);
             }
         }
 
