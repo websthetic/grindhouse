@@ -557,48 +557,41 @@
             margin: 0;
             padding: 0;
             display: grid;
-            grid-template-columns: 1fr;
-            gap: (20/16rem);
+            grid-template-columns: minmax(0, 1fr);
+            /* 48px between stacked trainers on phones */
+            gap: (48/16rem);
         }
 
-        /* bordered card - portrait on the left, details along the bottom right */
+        /* editorial card - no box: a large portrait, then a hairline and the details under it */
         .cs-item {
             list-style: none;
-            /* 20px - 32px */
-            padding: clamp(1.25rem, 2.5vw, 2rem);
-            border: 1px solid rgba(237, 237, 237, 0.12);
-            display: grid;
-            grid-template-columns: minmax(0, 1fr);
-            gap: clamp(1.5rem, 3vw, 2rem);
-            transition: border-color 0.3s;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
 
-            &:hover {
-                border-color: rgba(237, 237, 237, 0.35);
-
-                .cs-picture img {
-                    transform: scale(1.03);
-                }
+            &:hover .cs-picture img {
+                filter: grayscale(0);
+                transform: scale(1.03);
             }
         }
 
         .cs-picture {
             width: 100%;
-            /* tall portrait */
-            aspect-ratio: 2 / 3;
-            background-color: #1b1b1b;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            aspect-ratio: 4 / 5;
+            background-color: var(--charcoal);
             overflow: hidden;
+            display: block;
 
             img {
                 width: 100%;
                 height: 100%;
                 object-fit: cover;
-                /* keeps the face in frame when the square photo is cropped to a tall portrait */
+                /* keeps the face in frame when the square photo is cropped to a portrait */
                 object-position: 50% 20%;
                 display: block;
-                transition: transform 0.6s;
+                /* black and white like the rest of the site's photos; colour eases in on hover */
+                filter: grayscale(1);
+                transition: filter 0.6s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
             }
         }
 
@@ -609,25 +602,27 @@
             color: rgba(237, 237, 237, 0.45);
         }
 
-        /* details sit along the bottom of the card */
         .cs-info {
-            align-self: end;
+            /* 20px - 28px under the photo */
+            margin-top: clamp(1.25rem, 2vw, 1.75rem);
+            padding-top: clamp(1.25rem, 2vw, 1.75rem);
+            border-top: 1px solid rgba(237, 237, 237, 0.15);
         }
 
         .cs-role {
             font-size: var(--topperFontSize);
             line-height: var(--topperLineHeight);
             font-weight: 700;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
-            margin-bottom: (8/16rem);
-            color: var(--redOnDark);
+            margin-bottom: (10/16rem);
+            color: var(--fire);
             display: block;
         }
 
         .cs-name {
-            /* 36px - 52px */
-            font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+            /* 32px - 44px */
+            font-size: clamp(2rem, 3vw, 2.75rem);
             line-height: 1;
             margin: 0 0 (14/16rem);
             color: var(--white);
@@ -636,77 +631,35 @@
         .cs-bio {
             font-size: var(--bodyFontSize);
             line-height: var(--bodyLineHeight);
-            max-width: (340/16rem);
+            max-width: (480/16rem);
             margin: 0;
-            color: var(--white);
-            opacity: 0.6;
+            color: rgba(255, 255, 255, 0.65);
         }
     }
 }
 
-/* Mobile - shorter cards: square photo (the full original image) instead of the tall portrait */
-@media only screen and (max-width: 47.9375rem) {
-    #trainers {
-        .cs-picture {
-            aspect-ratio: 1 / 1;
-        }
-    }
-}
-
-/* Tablet - 768px: portrait beside the details */
+/* Tablet - 768px: two trainers side by side */
 @media only screen and (min-width: 48rem) {
-    #trainers {
-        .cs-item {
-            /* larger portrait */
-            grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-        }
-    }
-}
-
-/* Desktop - 1024px: two cards side by side */
-@media only screen and (min-width: 64rem) {
     #trainers {
         .cs-card-group {
             grid-template-columns: repeat(2, minmax(0, 1fr));
-            /* shared rows (spacer, role, name, bio) so both cards line up while sitting at the bottom */
-            grid-template-rows: 1fr auto auto auto;
-            column-gap: (24/16rem);
-            row-gap: 0;
+            column-gap: clamp(1.5rem, 3vw, 2.5rem);
         }
+    }
+}
 
-        .cs-item {
-            grid-row: span 4;
-            grid-template-rows: subgrid;
-            row-gap: 0;
+/* Desktop - 1024px: a little more room between the two */
+@media only screen and (min-width: 64rem) {
+    #trainers {
+        .cs-card-group {
+            column-gap: clamp(2.5rem, 5vw, 4.5rem);
         }
+    }
+}
 
-        .cs-picture {
-            grid-column: 1;
-            grid-row: 1 / -1;
-        }
-
-        /* role, name and bio become items of the shared rows */
-        .cs-info {
-            display: contents;
-        }
-
-        .cs-role,
-        .cs-name,
-        .cs-bio {
-            grid-column: 2;
-        }
-
-        .cs-role {
-            grid-row: 2;
-        }
-
-        .cs-name {
-            grid-row: 3;
-        }
-
-        .cs-bio {
-            grid-row: 4;
-        }
+@media (prefers-reduced-motion: reduce) {
+    #trainers .cs-picture img {
+        transition: none;
     }
 }
 
@@ -1654,10 +1607,10 @@
 
     /* Trainers - the two cards move in opposite directions */
     #trainers .cs-item {
-        transform: translateY(calc(var(--drift, 0) * -2rem));
+        transform: translateY(calc(var(--drift, 0) * -1.25rem));
 
         &:nth-child(2) {
-            transform: translateY(calc(var(--drift, 0) * 2rem));
+            transform: translateY(calc(var(--drift, 0) * 1.25rem));
         }
     }
 }
