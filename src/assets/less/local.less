@@ -31,7 +31,10 @@
         --drift: 0;
         background-color: var(--lightGrey);
         position: relative;
+        /* above the pinned hero - it slides up over it like a curtain */
         z-index: 1;
+        /* a soft shadow along its top edge as it rises over the photo */
+        box-shadow: 0 -1.5rem 3rem rgba(0, 0, 0, 0.35);
         overflow: hidden;
 
         .cs-container {

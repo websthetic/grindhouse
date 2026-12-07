@@ -37,7 +37,7 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
     <!-- Build your week planner -->
     <script defer src="/assets/js/planner.js"></script>
 
-    <!-- Brand statement photo drift -->
+    <!-- Hero photo parallax + brand statement photo drift -->
     <script defer src="/assets/js/hero.js"></script>
     <!-- Scroll drift (photos and background words move as they pass) -->
     <script defer src="/assets/js/drift.js"></script>
@@ -45,7 +45,7 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
     <script defer src="/assets/js/reveal.js"></script>
     <!-- Latest stories swipe rail (arrows, drag, progress bar) -->
     <script defer src="/assets/js/story-rail.js"></script>
-    <!-- Experience scroll story (sticky photo, active step, progress line) -->
+    <!-- Experience journey (photos drift in their frames as you scroll) -->
     <script defer src="/assets/js/experience.js"></script>
     <!-- Testimonials quote card (Next / Previous, swipe) -->
     <script defer src="/assets/js/testimonials.js"></script>
@@ -58,13 +58,14 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
     <!-- ============================================ -->
 
     <!-- Hero + Brand Statement - one section after the other on the same background (see .cs-flow in critical.less).
-         The hero is a static full-screen photo (black & white, darkened) with the headline and buttons. -->
+         The hero is a full-screen photo (black & white, darkened) that drifts slower than the page as you scroll
+         (parallax - see /assets/js/hero.js). Desktop: headline, intro and buttons sit bottom-left; phones: centred. -->
     <div class="cs-flow">
     <section id="hero-143">
         <div class="cs-stage">
             <!-- Background photo - shown in black & white under a dark overlay -->
             <div class="cs-background" aria-hidden="true">
-                <img class="cs-photo" src="{% getUrl "/assets/images/site/gym-bag-wall.jpg" | resize({ width: 2000 }) | webp %}" alt="" width="2128" height="1416" fetchpriority="high" decoding="async">
+                <img class="cs-photo" data-parallax src="{% getUrl "/assets/images/site/gym-bag-wall.jpg" | resize({ width: 2000 }) | webp %}" alt="" width="2128" height="1416" fetchpriority="high" decoding="async">
             </div>
 
             <div class="cs-container">
@@ -73,6 +74,7 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
                     <span class="cs-line cs-line-one">Train Hard.</span>
                     <span class="cs-line cs-line-two">Work Hard.</span>
                 </h1>
+                <p class="cs-hero-text">Coached small-group and private training, built around your goals, your schedule and your starting point.</p>
                 <div class="cs-button-group">
                     <a href="/trial/" class="cs-button-solid">Book Your $45 Trial Week</a>
                     <a href="/#training" class="cs-button-outline">See The Training</a>
@@ -213,7 +215,7 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
             <div class="cs-content">
                 <h2 class="cs-title" id="location-title">
                     <span class="cs-line">Find</span>
-                    <span class="cs-line cs-accent">The Grindhouse</span>
+                    <span class="cs-line cs-accent">Grindhouse</span>
                 </h2>
                 <p class="cs-text">
                     Our boutique club is on the Queensway in Mississauga. Drop in, say hello, and book your first session.

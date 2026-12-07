@@ -21,10 +21,9 @@
 		["#training .cs-header > *", "up"],
 		["#training .cs-card-group > .cs-item", "up"],
 		// Experience
-		["#experience .cs-header .cs-title", "up"],
-		["#experience .cs-outro > *", "up"],
-		["#experience .cs-steps > .cs-item", "up"],
-		["#experience .cs-frame", "clip"],
+		["#experience .cs-header > *", "up"],
+		["#experience .cs-item > :not(.cs-picture)", "up"],
+		["#experience .cs-picture", "clip"],
 		// Trainers
 		["#trainers .cs-header > *", "up"],
 		["#trainers .cs-card-group > .cs-item", "up"],

@@ -267,31 +267,33 @@
 <---         Experience         -->
 <--- -------------------------- -*/
 
+/* An editorial "journey" - big centred title, then the steps as photo + text cards: staggered down
+   two columns at different sizes with drifting photos (desktop), a swipe carousel (phones and tablets). */
+
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
     #experience {
         padding: var(--sectionPadding);
-        /* no bottom padding - the photo and the last step run to the section's edge */
-        padding-bottom: 0;
         background-color: var(--nearBlack);
         position: relative;
         z-index: 2;
-        /* clip, not hidden - hidden would stop the photo from sticking */
         overflow: clip;
 
         .cs-container {
             width: 100%;
             max-width: (1280/16rem);
             margin: auto;
-            position: relative;
-            z-index: 1;
         }
 
-        /* Header - just the title, centred */
+        /* Header - title, intro and button, centred */
         .cs-header {
-            /* 24px on phones (the intro line follows), 64px on desktop */
-            margin-bottom: clamp(1.5rem, 5vw, 4rem);
+            max-width: (720/16rem);
+            /* 48px - 96px */
+            margin: 0 auto clamp(3rem, 7vw, 6rem);
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
         }
 
         .cs-title {
@@ -299,294 +301,194 @@
             font-size: clamp(3rem, 5.6vw, 5.5rem);
             line-height: 0.95;
             max-width: none;
-            margin: 0;
+            margin: 0 0 (20/16rem);
             color: var(--white);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
 
-        .cs-accent {
-            color: var(--accent);
-        }
+            .cs-line {
+                display: block;
+            }
 
-        /* the intro line and the button - centred under the title on phones */
-        .cs-outro {
-            /* 40px - 56px */
-            margin-bottom: clamp(2.5rem, 5vw, 3.5rem);
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
+            .cs-accent {
+                color: var(--accent);
+            }
         }
 
         .cs-text {
             font-size: var(--bodyLargeFontSize);
-            line-height: var(--bodyLargeLineHeight);
-            max-width: (440/16rem);
-            margin: 0 0 (24/16rem);
+            line-height: 1.6;
+            max-width: (520/16rem);
+            margin: 0 0 (28/16rem);
             color: rgba(255, 255, 255, 0.75);
         }
 
-        /* ---------- Steps ---------- */
-        .cs-steps {
-            margin: 0;
-            padding: 0 0 0 (28/16rem);
+        /* the journey - phones: a swipe carousel, two cards in view with the next one peeking in */
+        .cs-journey {
+            list-style: none;
+            /* runs to the screen edges, the first card lined up with the page margin */
+            margin: 0 (-16/16rem);
+            padding: 0 (16/16rem) (4/16rem);
             display: flex;
-            flex-direction: column;
-            /* 40px - 56px */
-            gap: clamp(2.5rem, 5vw, 3.5rem);
-            position: relative;
+            gap: (12/16rem);
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-padding-inline: (16/16rem);
+            overscroll-behavior-x: contain;
+            scrollbar-width: none;
 
-            /* the track, and the red line that fills it as you scroll. experience.js runs it from the first
-               marker to the last (--track-top / --track-h) and fills it (--progress) */
-            &:before,
-            &:after {
-                content: "";
-                width: 2px;
-                height: var(--track-h, 100%);
-                position: absolute;
-                top: var(--track-top, 0);
-                left: 0;
-            }
-
-            &:before {
-                background-color: rgba(237, 237, 237, 0.2);
-            }
-
-            &:after {
-                background-color: var(--primary);
-                transform: scaleY(var(--progress, 0));
-                transform-origin: top;
+            &::-webkit-scrollbar {
+                display: none;
             }
         }
 
         .cs-item {
-            list-style: none;
-            position: relative;
-            transition: opacity 0.4s;
-
-            /* the marker on the line */
-            &:before {
-                content: "";
-                width: (12/16rem);
-                height: (12/16rem);
-                background-color: var(--nearBlack);
-                border: 2px solid rgba(237, 237, 237, 0.4);
-                position: absolute;
-                top: (6/16rem);
-                left: (-35/16rem);
-                z-index: 1;
-                transition: background-color 0.3s, border-color 0.3s;
-            }
+            /* two cards and a sliver of the third */
+            flex: 0 0 43%;
+            margin: 0;
+            color: var(--white);
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
         }
 
+        /* the photo frame - every photo the same height on phones */
         .cs-picture {
             width: 100%;
-            aspect-ratio: 16 / 10;
-            margin-bottom: (20/16rem);
+            aspect-ratio: 3 / 4;
+            margin-bottom: (16/16rem);
             background-color: var(--charcoal);
-            display: block;
+            position: relative;
             overflow: hidden;
+            display: block;
 
             img {
                 width: 100%;
                 height: 100%;
                 object-fit: cover;
                 object-position: var(--fx, 50%) var(--fy, 50%);
-                filter: grayscale(1);
-                display: block;
+                position: absolute;
+                top: 0;
+                left: 0;
+                filter: grayscale(1) contrast(1.1);
             }
         }
 
-        .cs-number {
-            font-family: var(--headerFont);
-            /* 40px - 64px */
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            line-height: 1;
-            margin-bottom: (12/16rem);
-            color: transparent;
-            -webkit-text-stroke: 1.5px rgba(237, 237, 237, 0.4);
-            display: block;
-            transition: color 0.4s, -webkit-text-stroke-color 0.4s;
-        }
 
         .cs-h3 {
-            font-family: var(--subheadFont);
-            font-weight: 700;
-            /* 24px - 34px */
-            font-size: clamp(1.5rem, 2.6vw, 2.125rem);
-            line-height: 1.15;
-            letter-spacing: -0.01em;
-            text-transform: none;
-            margin: 0 0 (14/16rem);
+            font-family: var(--headerFont);
+            font-weight: 400;
+            /* 24px on phones - 40px, all caps like the Equinox journey titles */
+            font-size: clamp(1.5rem, 2.8vw, 2.5rem);
+            line-height: 1;
+            letter-spacing: 0;
+            text-transform: uppercase;
+            margin: 0 0 (12/16rem);
             color: var(--white);
         }
 
-        .cs-short {
-            font-size: var(--bodyLargeFontSize);
-            font-weight: 700;
-            line-height: 1.4;
-            margin: 0 0 (8/16rem);
-            color: var(--white);
-        }
 
         .cs-long {
-            max-width: (480/16rem);
+            /* 14px on phones - 16px */
+            font-size: clamp(0.875rem, 1.2vw, 1rem);
+            line-height: 1.6;
+            max-width: (420/16rem);
             margin: 0;
-            color: rgba(255, 255, 255, 0.75);
-        }
-
-        /* the active step */
-        .cs-item.is-active {
-            &:before {
-                background-color: var(--primary);
-                border-color: var(--primary);
-            }
-
-            .cs-number {
-                color: var(--primary);
-                -webkit-text-stroke-color: var(--primary);
-            }
-        }
-
-        /* phones: the section has no bottom padding, so the steps keep some space under the last one */
-        .cs-story {
-            padding-bottom: clamp(3.75rem, 7.82vw, 6.25rem);
-        }
-
-        /* the sticky photo is desktop only */
-        .cs-media {
-            display: none;
+            color: rgba(255, 255, 255, 0.7);
         }
     }
 }
 
-/* Desktop - 1024px: header row; full-bleed sticky photo left, steps scroll past on the right */
+/* Desktop - 1024px: the staggered two-column journey
+   left column: 01 (portrait) then 03 (portrait, set in from the left)
+   right column: 02 (big) then 04 (small, set in), each step sitting a little lower than the one before */
 @media only screen and (min-width: 64rem) {
     #experience {
-        /* lets the photo measure how far it is from the screen edge (100cqw = the container's width) */
-        .cs-container {
-            container-type: inline-size;
-        }
-
-        .cs-story {
-            padding-bottom: 0;
+        .cs-journey {
+            margin: 0;
+            padding: 0;
             display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            column-gap: clamp(3rem, 6vw, 6rem);
-        }
-
-        /* full bleed: reaches the left edge of the screen and fills its height while the steps scroll */
-        .cs-media {
-            display: block;
-            /* stays pinned through the steps and the closing line + button below them */
-            grid-column: 1;
-            grid-row: 1 / span 2;
-            height: 100vh;
-            margin-left: calc((100cqw - 100vw) / 2);
-            position: sticky;
-            top: 0;
-        }
-
-        .cs-frame {
-            height: 100%;
-            background-color: var(--charcoal);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .cs-shot {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: var(--fx, 50%) var(--fy, 50%);
-            filter: grayscale(1);
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            transform: scale(1.06);
-            transition: opacity 0.6s, transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
-
-            &.is-active {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-
-        .cs-counter {
-            font-family: var(--headerFont);
-            font-size: (20/16rem);
-            line-height: 1;
-            padding: (10/16rem) (14/16rem);
-            background-color: var(--nearBlack);
-            color: var(--white);
-            position: absolute;
-            right: 0;
-            bottom: 0;
-            z-index: 2;
-        }
-
-        .cs-counter-now {
-            color: var(--fire);
-        }
-
-        /* the photos live in the sticky frame */
-        .cs-picture {
-            display: none;
-        }
-
-        /* each step gets about half a screen, so they pass one at a time beside the photo */
-        .cs-steps {
-            gap: 0;
-            /* start level with the middle of the screen, where the steps switch */
-            padding-top: calc(50vh - 2rem);
-            grid-column: 2;
-            grid-row: 1;
-
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            column-gap: (24/16rem);
+            row-gap: 0;
+            align-items: start;
+            overflow: visible;
         }
 
         .cs-item {
-            min-height: 50vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-start;
+            flex: none;
+        }
 
-            /* the last step only needs its own height - the closing line follows it */
-            &:last-child {
-                min-height: 0;
+        /* desktop photos are a little taller than their frames so they can drift (parallax) */
+        .cs-picture {
+            margin-bottom: (20/16rem);
+
+            img {
+                height: 120%;
+                top: -10%;
+                /* set by experience.js: -1 (frame entering at the bottom) to 1 (leaving at the top) */
+                transform: translate3d(0, calc(var(--shift, 0) * -8%), 0);
+                will-change: transform;
             }
         }
 
-        /* desktop: after the last step, lined up with the steps' text */
-        .cs-outro {
-            grid-column: 2;
-            grid-row: 2;
-            margin: clamp(2.5rem, 5vw, 3.5rem) 0 0;
-            /* room below the button before the photo and section end */
-            padding: 0 0 clamp(4rem, 12vh, 7.5rem) (28/16rem);
-            text-align: left;
-            align-items: flex-start;
+        /* 01 - small portrait, top left */
+        .cs-item-1 {
+            grid-column: 1 / 4;
+            grid-row: 1;
+
+            .cs-picture {
+                aspect-ratio: 3 / 4;
+            }
         }
 
-        /* with the script running, steps you're not on step back */
-        &.is-story .cs-item:not(.is-active) {
-            opacity: 0.35;
+        /* 02 - the big one, top right, level with 01 */
+        .cs-item-2 {
+            grid-column: 7 / 12;
+            grid-row: 1 / span 2;
+
+            .cs-picture {
+                aspect-ratio: 9 / 10;
+            }
+        }
+
+        /* 03 - small portrait, set in from the left, below 01 */
+        .cs-item-3 {
+            grid-column: 2 / 5;
+            grid-row: 2 / span 2;
+            margin-top: (72/16rem);
+
+            .cs-picture {
+                aspect-ratio: 3 / 4;
+            }
+        }
+
+        /* 04 - the smallest, set in on the right, lowest */
+        .cs-item-4 {
+            grid-column: 8 / 11;
+            grid-row: 3;
+            margin-top: (96/16rem);
+
+            .cs-picture {
+                aspect-ratio: 4 / 5;
+            }
+        }
+
+        /* any steps past four just alternate sides */
+        .cs-item:nth-child(n + 5):nth-child(odd) {
+            grid-column: 1 / 4;
+            margin-top: (96/16rem);
+        }
+
+        .cs-item:nth-child(n + 5):nth-child(even) {
+            grid-column: 7 / 12;
+            margin-top: (96/16rem);
         }
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    #experience {
-        .cs-item,
-        .cs-shot,
-        .cs-number {
-            transition: none;
-        }
-
-        .cs-shot {
-            transform: none;
-        }
+    #experience .cs-picture img {
+        transform: none;
     }
 }
 
@@ -877,8 +779,8 @@
         .cs-card {
             /* 360px - 560px */
             min-height: clamp(22.5rem, 40vw, 35rem);
-            /* flat grey */
-            background-color: var(--charcoal);
+            /* brand red, white text (the deeper red, so even the small label passes contrast) */
+            background-color: var(--primary);
             display: grid;
             position: relative;
             overflow: hidden;
@@ -893,14 +795,14 @@
             left: 0;
             right: 0;
             z-index: 2;
-            background-color: rgba(237, 237, 237, 0.1);
+            background-color: rgba(255, 255, 255, 0.25);
             pointer-events: none;
         }
 
         .cs-timer-fill {
             width: 100%;
             height: 100%;
-            background-color: var(--primary);
+            background-color: var(--white);
             display: block;
             transform: scaleX(0);
             transform-origin: left;
@@ -930,7 +832,8 @@
             line-height: 1;
             width: (56/16rem);
             height: (56/16rem);
-            background-color: var(--primary);
+            /* black tile on the red card */
+            background-color: var(--nearBlack);
             color: var(--white);
             display: grid;
             place-items: center;
@@ -987,7 +890,7 @@
             font-weight: 700;
             letter-spacing: 0.1em;
             text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.6);
+            color: var(--white);
         }
 
         /* ---------- the side column ---------- */
@@ -1571,19 +1474,6 @@
             margin-top: auto;
         }
 
-        .cs-button-outline {
-            color: var(--white);
-            border-color: var(--white);
-
-            &:before {
-                background-color: var(--white);
-            }
-
-            &:hover {
-                color: var(--nearBlack);
-            }
-        }
-
         /* Featured trial card - solid Boxing Red */
         .cs-featured {
             background-color: var(--primary);
@@ -1610,15 +1500,7 @@
                 color: var(--white);
             }
 
-            /* white button, black sweep on hover */
-            .cs-button-solid {
-                color: var(--nearBlack);
-                background-color: var(--white);
-
-                &:hover {
-                    color: var(--white);
-                }
-            }
+            /* white button (the section's dark-button colours), black sweep on hover */
         }
 
         /* Private coaching packages - a bordered row under the plans */

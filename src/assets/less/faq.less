@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // NUMBERED FAQ
-// "Questions? Answered." - centred on charcoal, numbered questions, one answer open at a time.
+// "Questions? Answered." - centred on white, numbered questions, one answer open at a time.
 // Markup: _includes/inner/faq.html. Used on the homepage and the inner pages, so it has its own small stylesheet
 // (loaded by index.html and layouts/page.html) instead of living in pages.less.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -12,11 +12,9 @@
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
     .gh-faq {
-        /* small label in gold on the dark background */
-        --topperColor: var(--fire);
         padding: var(--sectionPadding);
-        /* charcoal, so it doesn't run straight into the black footer */
-        background-color: var(--charcoal);
+        /* white - keeps it apart from the light grey sections and the black footer */
+        background-color: var(--white);
         position: relative;
         z-index: 1;
 
@@ -42,7 +40,7 @@
             line-height: 0.92;
             max-width: none;
             margin: 0;
-            color: var(--white);
+            color: var(--nearBlack);
         }
 
         .cs-line {
@@ -56,19 +54,19 @@
         .cs-text {
             margin: (8/16rem) auto 0;
             max-width: (480/16rem);
-            color: rgba(255, 255, 255, 0.7);
+            color: var(--charcoal);
         }
 
         .cs-list {
-            border-top: 1px solid rgba(237, 237, 237, 0.18);
+            border-top: 1px solid var(--sweat);
         }
 
         .cs-item {
-            border-bottom: 1px solid rgba(237, 237, 237, 0.18);
+            border-bottom: 1px solid var(--sweat);
             transition: background-color 0.3s;
 
             &[open] {
-                background-color: rgba(17, 17, 17, 0.35);
+                background-color: var(--lightGrey);
             }
         }
 
@@ -92,7 +90,7 @@
             /* 22px - 32px */
             font-size: clamp(1.375rem, 2.4vw, 2rem);
             line-height: 1;
-            color: var(--redOnDark);
+            color: var(--primary);
             min-width: 2ch;
         }
 
@@ -101,7 +99,7 @@
             font-size: clamp(1.125rem, 1.8vw, 1.375rem);
             font-weight: 700;
             line-height: 1.35;
-            color: var(--white);
+            color: var(--nearBlack);
             transition: color 0.3s;
         }
 
@@ -113,7 +111,7 @@
         .cs-toggle {
             width: (40/16rem);
             height: (40/16rem);
-            border: 1px solid rgba(237, 237, 237, 0.35);
+            border: 1px solid rgba(17, 17, 17, 0.4);
             border-radius: 50%;
             position: relative;
             flex: none;
@@ -124,7 +122,7 @@
                 content: "";
                 width: (14/16rem);
                 height: 2px;
-                background-color: var(--white);
+                background-color: var(--nearBlack);
                 position: absolute;
                 top: 50%;
                 left: 50%;
@@ -136,10 +134,16 @@
             }
         }
 
+        /* open: a black disc with a white cross */
         .cs-item[open] .cs-toggle {
-            background-color: var(--primary);
-            border-color: var(--primary);
+            background-color: var(--nearBlack);
+            border-color: var(--nearBlack);
             transform: rotate(45deg);
+
+            &:before,
+            &:after {
+                background-color: var(--white);
+            }
         }
 
         .cs-answer {
@@ -151,11 +155,11 @@
                 line-height: 1.7;
                 max-width: (760/16rem);
                 margin: 0;
-                color: rgba(255, 255, 255, 0.75);
+                color: var(--charcoal);
             }
 
             a {
-                color: var(--white);
+                color: var(--nearBlack);
                 text-decoration: underline;
                 text-decoration-color: var(--primary);
                 text-underline-offset: 3px;
@@ -166,11 +170,11 @@
             font-size: (15/16rem);
             text-align: center;
             margin: clamp(2rem, 4vw, 3rem) 0 0;
-            color: rgba(255, 255, 255, 0.6);
+            color: var(--charcoal);
 
             a {
                 font-weight: 700;
-                color: var(--white);
+                color: var(--nearBlack);
                 text-decoration: underline;
                 text-decoration-color: var(--primary);
                 text-underline-offset: 3px;

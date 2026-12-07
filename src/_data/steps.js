@@ -1,4 +1,4 @@
-// Step lists for sections/shared/experience.html (scroll story - the photo swaps as each step passes).
+// Step lists for sections/shared/experience.html (staggered photo + text journey, photos drift as you scroll).
 // image: a CDN URL or an /assets/ path (local images are resized to webp at build).
 // crop: optional --fx / --fy (focus point) for the photo. (--z is no longer used.)
 module.exports = {

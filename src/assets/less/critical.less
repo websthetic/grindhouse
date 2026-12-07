@@ -17,10 +17,14 @@
         overflow: clip;
     }
 
-    /* Static full-screen hero: a black & white photo under a dark overlay, headline and buttons centred */
+    /* Full-screen hero: a black & white photo under a dark overlay, headline and buttons centred.
+       It stays pinned while the brand statement slides up over it like a curtain (the brand statement sits above it). */
     #hero-143 {
-        position: relative;
-        z-index: 1;
+        /* set by hero.js as the curtain comes up: 0 = uncovered, 1 = fully covered */
+        --cover: 0;
+        position: sticky;
+        top: 0;
+        z-index: 0;
         text-align: center;
 
         .cs-stage {
@@ -62,15 +66,19 @@
 
         .cs-photo {
             width: 100%;
-            height: 100%;
+            /* taller than the hero so the parallax drift never shows an edge */
+            height: 150%;
             object-fit: cover;
             /* keeps the front bag in frame on narrow screens */
             object-position: 65% 50%;
             position: absolute;
-            top: 0;
+            top: -25%;
             left: 0;
             /* black and white with a bit of extra punch */
             filter: grayscale(1) contrast(1.15);
+            /* --parallax is set by hero.js as you scroll (0 without the script) */
+            transform: translate3d(0, var(--parallax, 0px), 0);
+            will-change: transform;
         }
 
         .cs-container {
@@ -82,6 +90,10 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            /* parallax: rises slowly - a quarter of the scroll speed - as the curtain comes up (no fading),
+               so it stays in view and the curtain catches it gradually */
+            transform: translate3d(0, calc(var(--cover) * -25vh), 0);
+            will-change: transform;
         }
 
         .cs-title {
@@ -125,6 +137,16 @@
             color: var(--accent);
         }
 
+        /* short intro under the headline */
+        .cs-hero-text {
+            /* 16px - 19px */
+            font-size: clamp(1rem, 1.4vw, 1.1875rem);
+            line-height: 1.6;
+            max-width: (480/16rem);
+            margin: 0 0 clamp(1.75rem, 3vw, 2.5rem);
+            color: rgba(255, 255, 255, 0.85);
+        }
+
         .cs-button-group {
             display: flex;
             flex-wrap: wrap;
@@ -132,18 +154,48 @@
             gap: (12/16rem);
         }
 
-        /* white outline button for the dark hero */
-        .cs-button-outline {
-            color: var(--white);
-            border-color: var(--white);
+        /* white buttons on the dark hero (see the buttons in root.less) */
+        --btnBg: var(--white);
+        --btnText: var(--nearBlack);
+    }
+}
 
-            &:before {
-                background-color: var(--white);
-            }
+/* Desktop - 1024px: headline, intro and buttons sit bottom-left, lined up with the rest of the page's content */
+@media only screen and (min-width: 64rem) {
+    #hero-143 {
+        text-align: left;
 
-            &:hover {
-                color: var(--nearBlack);
-            }
+        .cs-stage {
+            align-items: flex-end;
+            /* 96px - 128px below the buttons */
+            padding-bottom: clamp(6rem, 9vw, 8rem);
+        }
+
+        .cs-background:before {
+            /* darker on the left and at the bottom, where the copy sits; the photo stays brighter on the right */
+            background:
+                linear-gradient(to right, rgba(17, 17, 17, 0.85) 0%, rgba(17, 17, 17, 0.55) 45%, rgba(17, 17, 17, 0.2) 100%),
+                linear-gradient(to top, rgba(17, 17, 17, 0.7) 0%, rgba(17, 17, 17, 0) 55%);
+        }
+
+        .cs-container {
+            /* 1280px content + the 16px side padding, like the other sections */
+            max-width: (1312/16rem);
+            margin: 0 auto;
+            align-items: flex-start;
+        }
+
+        .cs-title {
+            /* 72px - 120px */
+            font-size: clamp(4.5rem, 7.5vw, 7.5rem);
+            line-height: 0.9;
+            text-align: left;
+            align-items: flex-start;
+            margin-bottom: clamp(1.5rem, 2.5vw, 2rem);
+        }
+
+        .cs-button-group {
+            justify-content: flex-start;
         }
     }
 }
@@ -152,8 +204,8 @@
 @media only screen and (max-width: 47.9375rem) {
     #hero-143 {
         .cs-title {
-            /* fills the width - each line stays on one row */
-            font-size: 19.5vw;
+            /* each line stays on one row with room to spare */
+            font-size: 17vw;
         }
 
         .cs-button-group {

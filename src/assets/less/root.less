@@ -151,14 +151,20 @@
 		opacity: 0;
 	}
 
-	// Buttons - can be replaced using Grindhouse's "Button" Stitches. Make sure to clear the default .cs-button-solid/outline styles from any new stitches you place.
+	// Buttons - black and white, per the style guide (colour stays a ~10% accent).
+	// They follow the background through two variables:
+	//   light sections (default): black button, white text - outline is black
+	//   dark sections set --btnBg: var(--white) and --btnText: var(--nearBlack) (see .gh-dark-buttons() in pages.less)
+	// Hover: the other colour sweeps in from the left (solid turns white-on-black or black-on-white).
 	.cs-button-solid {
 		z-index: 1;
 		position: relative;
 		display: inline-block;
-		background-color: var(--primary);
+		background-color: var(--btnBg, var(--nearBlack));
+		/* same 2px edge as the outline button, so both are the same size - and it keeps the shape on hover */
+		border: 2px solid var(--btnBg, var(--nearBlack));
 		width: auto;
-		padding: (16/16rem) (32/16rem);
+		padding: (14/16rem) (30/16rem);
 		text-decoration: none;
 		text-transform: uppercase;
 		font-size: var(--buttonFontSize);
@@ -167,13 +173,13 @@
 		overflow: hidden;
 
 		// Transition Properties
-		color: var(--bodyTextColorWhite);
+		color: var(--btnText, var(--white));
 		transition: color 0.3s;
 		transition-delay: 0.1s;
 		text-align: center;
 
 		&:hover {
-			color: var(--white);
+			color: var(--btnBg, var(--nearBlack));
 
 			&:before {
 				/* sweep in from the left */
@@ -190,7 +196,7 @@
 			content: "";
 			opacity: 1;
 			display: block;
-			background-color: var(--nearBlack);
+			background-color: var(--btnText, var(--white));
 			height: 100%;
 
 			//Transition properties - same motion as the nav link underline: in left-to-right, out toward the right
@@ -212,16 +218,16 @@
 		font-size: var(--buttonFontSize);
 		line-height: var(--buttonLineHeight);
 		font-weight: 700;
-		border: 2px solid var(--nearBlack);
+		border: 2px solid var(--btnBg, var(--nearBlack));
 
 		// Transition Properties
-		color: var(--nearBlack);
+		color: var(--btnBg, var(--nearBlack));
 		transition: color 0.3s;
 		transition-delay: 0.1s;
 		text-align: center;
 
 		&:hover {
-			color: var(--white);
+			color: var(--btnText, var(--white));
 
 			&:before {
 				/* sweep in from the left */
@@ -238,7 +244,7 @@
 			content: "";
 			opacity: 1;
 			display: block;
-			background-color: var(--nearBlack);
+			background-color: var(--btnBg, var(--nearBlack));
 			height: 100%;
 
 			//Transition properties - same motion as the nav link underline: in left-to-right, out toward the right
@@ -247,6 +253,24 @@
 			transform-origin: right;
 			transition: transform 0.3s ease;
 		}
+	}
+
+	/* dark areas: white buttons (inner-page dark blocks use .gh-dark-buttons() in pages.less) */
+	#cs-navigation,
+	#cs-footer-275,
+	#experience,
+	#memberships,
+	#location,
+	.gh-findus .cs-card,
+	.gh-schedule .cs-card-trial {
+		--btnBg: var(--white);
+		--btnText: var(--nearBlack);
+	}
+
+	/* light cards inside dark areas: back to black buttons */
+	.cs-offer-card {
+		--btnBg: var(--nearBlack);
+		--btnText: var(--white);
 	}
 
 	// Utilities - small classes useful in various common situations

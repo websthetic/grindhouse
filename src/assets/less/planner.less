@@ -4,7 +4,8 @@
 /* components/planner.html + js/planner.js. Two cards side by side: the two-step form on white (progress across the
    top; step 1 asks all three questions, step 2 the details; Back / Next along the bottom) and the live "Your week" on
    black beside it, which sticks in view and travels down with the form on desktop.
-   Stacked on phones. Square edges, Anton numbers - the Grindhouse look. Picked days are red. */
+   Stacked on phones. Quiet and editorial: hairline Sweat-grey borders, Karla labels, small "01" numbers,
+   and black-and-white selections (picked days and times fill black, the chosen plan gets a black outline). */
 
 /* Mobile - 360px */
 @media only screen and (min-width: 0rem) {
@@ -67,7 +68,7 @@
             min-width: 0;
             margin: 0;
             background-color: var(--white);
-            border: 2px solid var(--nearBlack);
+            border: 1px solid var(--sweat);
             display: flex;
             flex-direction: column;
             scroll-margin-top: (100/16rem);
@@ -77,7 +78,7 @@
         .cs-progress {
             margin: 0;
             padding: 0;
-            border-bottom: 2px solid var(--nearBlack);
+            border-bottom: 1px solid var(--sweat);
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
@@ -106,15 +107,15 @@
             cursor: pointer;
             transition: color 0.2s;
 
-            /* red bar under the current step */
+            /* thin black line under the current step */
             &:after {
                 content: "";
-                height: 4px;
-                background-color: var(--primary);
+                height: 2px;
+                background-color: var(--nearBlack);
                 position: absolute;
                 left: 0;
                 right: 0;
-                bottom: -2px;
+                bottom: -1px;
                 transform: scaleX(0);
                 transform-origin: left;
                 transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
@@ -129,8 +130,8 @@
             }
 
             &:focus-visible {
-                outline: 3px solid var(--primary);
-                outline-offset: -3px;
+                outline: 2px solid var(--nearBlack);
+                outline-offset: -4px;
             }
 
             &[aria-current="step"] {
@@ -139,43 +140,29 @@
                 &:after {
                     transform: scaleX(1);
                 }
-
-                .cs-num {
-                    background-color: var(--primary);
-                    border-color: var(--primary);
-                    color: var(--white);
-                }
             }
 
             &.is-done {
                 color: var(--nearBlack);
-
-                .cs-num {
-                    background-color: var(--nearBlack);
-                    border-color: var(--nearBlack);
-                    color: var(--white);
-                }
             }
         }
 
+        /* "01" / "02" - plain small numbers */
         .cs-num {
-            font-family: var(--headerFont);
-            font-size: (14/16rem);
+            font-size: (12/16rem);
+            font-weight: 700;
             line-height: 1;
-            width: (28/16rem);
-            height: (28/16rem);
-            border: 2px solid currentColor;
-            display: grid;
-            place-items: center;
+            letter-spacing: 0.08em;
+            font-variant-numeric: tabular-nums;
+            opacity: 0.6;
             flex: none;
-            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
         }
 
         .cs-progress-label {
             font-size: (11/16rem);
             font-weight: 700;
             line-height: 1.2;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.14em;
             text-transform: uppercase;
             text-align: center;
         }
@@ -195,8 +182,8 @@
 
         /* ---------- the two steps ---------- */
         .cs-stage {
-            /* 24px - 40px */
-            padding: clamp(1.5rem, 3.5vw, 2.5rem);
+            /* 24px - 48px */
+            padding: clamp(1.5rem, 4vw, 3rem);
             flex: 1;
         }
 
@@ -219,9 +206,9 @@
 
         /* step 1: the three questions, one under the other */
         .cs-q + .cs-q {
-            /* 24px - 32px */
-            margin-top: clamp(1.5rem, 3vw, 2rem);
-            padding-top: clamp(1.5rem, 3vw, 2rem);
+            /* 28px - 40px */
+            margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+            padding-top: clamp(1.75rem, 3.5vw, 2.5rem);
             border-top: 1px solid var(--sweat);
         }
 
@@ -230,13 +217,13 @@
             float: left;
             width: 100%;
             font-family: var(--subheadFont);
-            font-weight: 700;
-            /* 18px - 22px */
-            font-size: clamp(1.125rem, 1.8vw, 1.375rem);
-            line-height: 1.25;
+            font-weight: 600;
+            /* 17px - 20px */
+            font-size: clamp(1.0625rem, 1.6vw, 1.25rem);
+            line-height: 1.3;
             letter-spacing: -0.01em;
             text-transform: none;
-            margin-bottom: (16/16rem);
+            margin-bottom: (18/16rem);
             padding: 0;
             color: var(--nearBlack);
             display: flex;
@@ -247,28 +234,28 @@
             small {
                 font-family: var(--bodyFont);
                 font-size: (13/16rem);
+                font-weight: 400;
                 text-transform: none;
-                color: #555;
+                color: #666;
             }
         }
 
-        /* step 2's single question stays big */
+        /* step 2's single question - a little bigger than the others */
         .cs-label-big {
-            /* 30px - 44px */
-            font-size: clamp(1.875rem, 3.6vw, 2.75rem);
-            line-height: 1;
-            margin-bottom: (12/16rem);
+            /* 24px - 32px */
+            font-size: clamp(1.5rem, 2.6vw, 2rem);
+            line-height: 1.15;
+            margin-bottom: (10/16rem);
         }
 
+        /* "01" before each question - small and quiet */
         .cs-q-num {
-            font-size: (14/16rem);
+            font-size: (12/16rem);
+            font-weight: 700;
             line-height: 1;
-            width: (28/16rem);
-            height: (28/16rem);
-            background-color: var(--nearBlack);
-            color: var(--white);
-            display: grid;
-            place-items: center;
+            letter-spacing: 0.08em;
+            font-variant-numeric: tabular-nums;
+            color: #8a8a8a;
             flex: none;
         }
 
@@ -292,29 +279,26 @@
             pointer-events: none;
         }
 
-        /* segmented control - equal cells sharing one border */
+        /* options - equal cells, each with its own hairline border */
         .cs-seg {
             display: grid;
             grid-auto-columns: minmax(0, 1fr);
             grid-auto-flow: column;
-            border: 2px solid var(--nearBlack);
+            gap: (8/16rem);
 
             label {
                 position: relative;
                 display: flex;
-
-                & + label {
-                    border-left: 2px solid var(--nearBlack);
-                }
             }
 
             span {
-                font-size: (15/16rem);
-                font-weight: 700;
+                font-size: (14/16rem);
+                font-weight: 600;
                 line-height: 1.2;
                 width: 100%;
                 min-height: (52/16rem);
                 padding: (8/16rem);
+                border: 1px solid var(--sweat);
                 color: var(--nearBlack);
                 display: flex;
                 flex-direction: column;
@@ -322,47 +306,77 @@
                 justify-content: center;
                 text-align: center;
                 cursor: pointer;
-                transition: background-color 0.2s, color 0.2s;
+                transition: background-color 0.2s, border-color 0.2s, color 0.2s;
             }
 
             small {
                 font-size: (12/16rem);
                 font-weight: 400;
-                opacity: 0.75;
+                margin-top: (2/16rem);
+                opacity: 0.7;
             }
 
             label:hover input:not(:checked) + span {
-                background-color: #f2f2f2;
+                border-color: var(--nearBlack);
             }
 
             input:checked + span {
                 background-color: var(--nearBlack);
+                border-color: var(--nearBlack);
                 color: var(--white);
             }
 
             input:focus-visible + span {
-                outline: 3px solid var(--primary);
-                outline-offset: -5px;
+                outline: 2px solid var(--nearBlack);
+                outline-offset: 2px;
             }
         }
 
-        /* step 1: two big choice cards */
+        /* the two ways to train - option cards with a radio dot; the chosen one gets a black outline */
         .cs-seg-big {
+            gap: (12/16rem);
+
             span {
-                font-family: var(--headerFont);
-                /* 24px - 34px */
-                font-size: clamp(1.5rem, 3vw, 2.125rem);
-                font-weight: 400;
-                text-transform: uppercase;
-                /* 88px - 104px */
-                min-height: clamp(5.5rem, 9vw, 6.5rem);
-                gap: (8/16rem);
+                font-size: (17/16rem);
+                font-weight: 700;
+                min-height: 0;
+                /* room on the right for the dot */
+                padding: (18/16rem) (48/16rem) (18/16rem) (20/16rem);
+                align-items: flex-start;
+                text-align: left;
+                gap: (4/16rem);
+                position: relative;
+
+                /* the radio dot */
+                &:after {
+                    content: "";
+                    width: (16/16rem);
+                    height: (16/16rem);
+                    border: 1px solid var(--sweat);
+                    border-radius: 50%;
+                    box-sizing: border-box;
+                    position: absolute;
+                    top: (20/16rem);
+                    right: (18/16rem);
+                    transition: border 0.2s;
+                }
             }
 
             small {
-                font-family: var(--bodyFont);
                 font-size: (14/16rem);
-                text-transform: none;
+                color: #666;
+                opacity: 1;
+            }
+
+            input:checked + span {
+                background-color: var(--white);
+                border-color: var(--nearBlack);
+                box-shadow: inset 0 0 0 1px var(--nearBlack);
+                color: var(--nearBlack);
+
+                &:after {
+                    border: 5px solid var(--nearBlack);
+                }
             }
         }
 
@@ -374,15 +388,17 @@
         }
 
         .cs-day {
-            font-family: var(--headerFont);
-            /* 16px - 26px */
-            font-size: clamp(1rem, 2.2vw, 1.625rem);
+            font-family: var(--bodyFont);
+            /* 12px - 14px */
+            font-size: clamp(0.75rem, 1.2vw, 0.875rem);
+            font-weight: 700;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
-            /* 56px - 72px */
-            height: clamp(3.5rem, 6.5vw, 4.5rem);
+            /* 48px - 56px */
+            height: clamp(3rem, 5vw, 3.5rem);
             padding: 0;
             background-color: var(--white);
-            border: 2px solid var(--nearBlack);
+            border: 1px solid var(--sweat);
             color: var(--nearBlack);
             display: flex;
             flex-direction: column;
@@ -392,29 +408,34 @@
             transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 
             &:hover {
-                background-color: #f2f2f2;
+                border-color: var(--nearBlack);
             }
 
             &[aria-pressed="true"] {
-                background-color: var(--primary);
-                border-color: var(--primary);
+                background-color: var(--nearBlack);
+                border-color: var(--nearBlack);
                 color: var(--white);
             }
 
             &:focus-visible {
-                outline: 3px solid var(--primary);
+                outline: 2px solid var(--nearBlack);
                 outline-offset: 2px;
             }
 
             &.cs-closed {
-                background-color: #f2f2f2;
-                border-color: #f2f2f2;
+                background-color: transparent;
+                border-style: dashed;
+                border-color: var(--sweat);
                 color: #8a8a8a;
                 cursor: default;
 
+                &:hover {
+                    border-color: var(--sweat);
+                }
+
                 small {
-                    font-family: var(--bodyFont);
-                    font-size: (10/16rem);
+                    font-size: (9/16rem);
+                    font-weight: 400;
                     letter-spacing: 0.06em;
                     margin-top: (2/16rem);
                 }
@@ -438,14 +459,16 @@
             gap: (10/16rem);
 
             .cs-seg span {
-                font-size: (14/16rem);
+                font-size: (13/16rem);
+                min-height: (48/16rem);
             }
         }
 
         .cs-row-day {
-            font-family: var(--headerFont);
-            font-size: (22/16rem);
+            font-size: (12/16rem);
+            font-weight: 700;
             line-height: 1;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
             color: var(--nearBlack);
         }
@@ -469,9 +492,9 @@
             gap: (6/16rem);
 
             span {
-                font-size: (13/16rem);
+                font-size: (12/16rem);
                 font-weight: 700;
-                letter-spacing: 0.06em;
+                letter-spacing: 0.1em;
                 text-transform: uppercase;
                 color: var(--nearBlack);
             }
@@ -488,15 +511,21 @@
                 font: inherit;
                 font-size: 1rem;
                 width: 100%;
-                padding: (12/16rem) (14/16rem);
+                padding: (13/16rem) (14/16rem);
                 background-color: var(--white);
-                border: 2px solid var(--nearBlack);
+                border: 1px solid var(--sweat);
                 border-radius: 0;
                 color: var(--nearBlack);
+                transition: border-color 0.2s, box-shadow 0.2s;
+
+                &:hover {
+                    border-color: #9a9c9a;
+                }
 
                 &:focus {
-                    outline: 3px solid var(--primary);
-                    outline-offset: 0;
+                    outline: none;
+                    border-color: var(--nearBlack);
+                    box-shadow: inset 0 0 0 1px var(--nearBlack);
                 }
             }
         }
@@ -506,7 +535,6 @@
             /* 24px - 32px */
             padding: clamp(1.5rem, 2.5vw, 2rem);
             background-color: var(--nearBlack);
-            border: 2px solid var(--nearBlack);
             color: var(--white);
             display: flex;
             flex-direction: column;
@@ -557,9 +585,8 @@
 
         .cs-week-day {
             list-style: none;
-            min-height: (44/16rem);
-            padding: (8/16rem) (12/16rem);
-            border-left: 3px solid transparent;
+            min-height: (48/16rem);
+            padding: (10/16rem) 0;
             border-bottom: 1px solid rgba(237, 237, 237, 0.15);
             display: flex;
             justify-content: space-between;
@@ -569,9 +596,6 @@
             transition: background-color 0.3s, border-color 0.3s;
 
             &.is-on {
-                border-left-color: var(--primary);
-                background-color: rgba(213, 43, 53, 0.18);
-
                 .cs-week-name,
                 .cs-week-slot {
                     color: var(--white);
@@ -593,15 +617,16 @@
             font-size: (14/16rem);
             margin: 0;
             padding: (20/16rem) (16/16rem);
-            border: 1px dashed rgba(237, 237, 237, 0.3);
+            border: 1px dashed rgba(237, 237, 237, 0.25);
             color: rgba(255, 255, 255, 0.65);
             text-align: center;
         }
 
         .cs-week-name {
-            font-family: var(--headerFont);
-            font-size: (20/16rem);
+            font-size: (13/16rem);
+            font-weight: 700;
             line-height: 1;
+            letter-spacing: 0.1em;
             text-transform: uppercase;
             /* set here - list items otherwise take the site's dark body colour */
             color: rgba(255, 255, 255, 0.55);
@@ -609,10 +634,10 @@
 
         .cs-week-slot {
             font-size: (13/16rem);
-            font-weight: 700;
+            font-weight: 600;
             line-height: 1.2;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
+            letter-spacing: 0.02em;
+            text-transform: none;
             color: rgba(255, 255, 255, 0.4);
             display: flex;
             flex-direction: column;
@@ -634,7 +659,7 @@
 
         .cs-plan {
             font-size: (15/16rem);
-            font-weight: 700;
+            font-weight: 600;
             line-height: 1.4;
             margin: 0 0 (6/16rem);
             color: var(--white);
@@ -718,7 +743,7 @@
             }
 
             &:focus-visible {
-                outline: 3px solid var(--primary);
+                outline: 2px solid var(--nearBlack);
                 outline-offset: 2px;
             }
         }
@@ -726,7 +751,7 @@
         .cs-running {
             font-size: (14/16rem);
             margin: 0;
-            color: #555;
+            color: #666;
             grid-column: 2;
             text-align: right;
 
@@ -858,10 +883,14 @@
     }
 }
 
-/* Mobile - bigger section heading, same as the other sections */
+/* Mobile - bigger section heading, same as the other sections; the two ways to train stack */
 @media only screen and (max-width: 47.9375rem) {
     .gh-planner .cs-title {
         font-size: min(15vw, 4rem);
+    }
+
+    .gh-planner .cs-seg-big {
+        grid-auto-flow: row;
     }
 }
 

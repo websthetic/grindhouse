@@ -111,28 +111,16 @@
     }
 }
 
-/* dark-section buttons: white outline, white sweep */
+/* dark-section buttons: white button with black text, white outline (see the buttons in root.less) */
 .gh-dark-buttons() {
-    .cs-button-outline {
-        color: var(--white);
-        border-color: var(--white);
+    --btnBg: var(--white);
+    --btnText: var(--nearBlack);
+}
 
-        &:before {
-            background-color: var(--white);
-        }
-
-        &:hover {
-            color: var(--nearBlack);
-        }
-    }
-
-    .cs-button-solid:before {
-        background-color: var(--white);
-    }
-
-    .cs-button-solid:hover {
-        color: var(--nearBlack);
-    }
+/* back to black buttons on a light block inside a dark one */
+.gh-light-buttons() {
+    --btnBg: var(--nearBlack);
+    --btnText: var(--white);
 }
 
 /*-- -------------------------- -->
@@ -698,26 +686,7 @@
                 .gh-arrow-link(var(--nearBlack));
             }
 
-            .cs-button-outline {
-                color: var(--nearBlack);
-                border-color: var(--nearBlack);
-
-                &:before {
-                    background-color: var(--nearBlack);
-                }
-
-                &:hover {
-                    color: var(--white);
-                }
-            }
-
-            .cs-button-solid:before {
-                background-color: var(--nearBlack);
-            }
-
-            .cs-button-solid:hover {
-                color: var(--white);
-            }
+            .gh-light-buttons();
         }
 
         .cs-container {

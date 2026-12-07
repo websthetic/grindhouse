@@ -45,7 +45,7 @@
                     {%- for st in ["Build your week", "Send my plan"] %}
                     <li class="cs-progress-item">
                         <button type="button" class="cs-progress-step" data-goto="{{ loop.index }}"{% if loop.first %} aria-current="step"{% else %} disabled{% endif %}>
-                            <span class="cs-num">{{ loop.index }}</span><span class="cs-progress-label">{{ st }}</span>
+                            <span class="cs-num">0{{ loop.index }}</span><span class="cs-progress-label">{{ st }}</span>
                         </button>
                     </li>
                     {%- endfor %}
@@ -56,7 +56,7 @@
                     <!-- Step 1: all three questions together -->
                     <div class="cs-page" data-step="1" tabindex="-1">
                     <fieldset class="cs-q">
-                        <legend class="cs-label"><span class="cs-q-num">1</span>How do you want to train?</legend>
+                        <legend class="cs-label"><span class="cs-q-num">01</span>How do you want to train?</legend>
                         <div class="cs-seg cs-seg-big">
                             <label><input type="radio" name="pl-mode" value="semi" checked><span>Semi-private<small>Small group, coached</small></span></label>
                             <label><input type="radio" name="pl-mode" value="private"><span>Private<small>1-on-1 with a coach</small></span></label>
@@ -64,7 +64,7 @@
                     </fieldset>
 
                     <fieldset class="cs-q">
-                        <legend class="cs-label"><span class="cs-q-num">2</span>Which days?<small>Pick as many as you like</small></legend>
+                        <legend class="cs-label"><span class="cs-q-num">02</span>Which days?<small>Pick as many as you like</small></legend>
                         <div class="cs-days">
                             {% for d in _days %}
                             <button type="button" class="cs-day" data-day="{{ d.key }}" aria-pressed="false">{{ d.short }}</button>
@@ -74,7 +74,7 @@
                     </fieldset>
 
                     <fieldset class="cs-q">
-                        <legend class="cs-label"><span class="cs-q-num">3</span>What time each day?</legend>
+                        <legend class="cs-label"><span class="cs-q-num">03</span>What time each day?</legend>
                         <p class="cs-hint" id="planner-empty" hidden>Pick a day above first.</p>
                         <ul class="cs-rows">
                             {% for d in _days %}
