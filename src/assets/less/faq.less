@@ -65,8 +65,9 @@
             border-bottom: 1px solid var(--sweat);
             transition: background-color 0.3s;
 
+            /* the open question stays white - the black toggle shows which one is open */
             &[open] {
-                background-color: var(--lightGrey);
+                background-color: var(--white);
             }
         }
 
@@ -178,6 +179,90 @@
                 text-decoration: underline;
                 text-decoration-color: var(--primary);
                 text-underline-offset: 3px;
+            }
+        }
+    }
+}
+
+/* Dark version - the homepage FAQ, set with b.dark (it sits between the light testimonials and the black footer).
+   The inner pages keep the white version. */
+@media only screen and (min-width: 0rem) {
+    .gh-faq.gh-faq-dark {
+        --topperColor: rgba(255, 255, 255, 0.65);
+        background-color: var(--nearBlack);
+        /* a fine line where it meets the black footer */
+        border-bottom: 1px solid rgba(237, 237, 237, 0.12);
+
+        .cs-title {
+            color: var(--white);
+        }
+
+        .cs-accent,
+        .cs-num {
+            color: var(--redOnDark);
+        }
+
+        .cs-text {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .cs-list {
+            border-top-color: rgba(237, 237, 237, 0.15);
+        }
+
+        .cs-item {
+            border-bottom-color: rgba(237, 237, 237, 0.15);
+
+            &[open] {
+                background-color: rgba(255, 255, 255, 0.04);
+            }
+        }
+
+        .cs-q {
+            color: var(--white);
+        }
+
+        .cs-question:hover .cs-q {
+            color: var(--redOnDark);
+        }
+
+        .cs-toggle {
+            border-color: rgba(237, 237, 237, 0.35);
+
+            &:before,
+            &:after {
+                background-color: var(--white);
+            }
+        }
+
+        /* open: a white disc with a black cross */
+        .cs-item[open] .cs-toggle {
+            background-color: var(--white);
+            border-color: var(--white);
+
+            &:before,
+            &:after {
+                background-color: var(--nearBlack);
+            }
+        }
+
+        .cs-answer {
+            p {
+                color: rgba(255, 255, 255, 0.75);
+            }
+
+            a {
+                color: var(--white);
+                text-decoration-color: var(--redOnDark);
+            }
+        }
+
+        .cs-more {
+            color: rgba(255, 255, 255, 0.65);
+
+            a {
+                color: var(--white);
+                text-decoration-color: var(--redOnDark);
             }
         }
     }

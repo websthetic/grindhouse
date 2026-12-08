@@ -1,8 +1,8 @@
 {#
-    Numbered FAQ - centred on black, one answer open at a time. Styles: pages.less (.gh-faq).
-    Set b = { items (a list from _data/faqs.js), text }
+    Numbered FAQ - centred, one answer open at a time. Styles: faq.less (.gh-faq).
+    Set b = { items (a list from _data/faqs.js), text, dark } - dark: true puts it on black (the homepage), otherwise white
 #}
-<section class="gh-faq" id="faq">
+<section class="gh-faq{% if b.dark %} gh-faq-dark{% endif %}" id="faq">
     <div class="cs-container">
         <div class="cs-header">
             <span class="cs-topper">FAQ</span>

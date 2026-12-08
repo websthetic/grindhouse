@@ -1,19 +1,17 @@
 /*
- * Hero parallax + curtain + brand statement drift
+ * Hero parallax + curtain
  *   - the hero stays pinned and the brand statement slides up over it like a curtain (CSS: position sticky);
  *     as it's covered, the headline rises slowly, at a quarter of the scroll speed (parallax) (--cover on the hero, 0 - 1)
  *   - the hero photo moves down at a fraction of the scroll speed, so it drifts behind the headline as you scroll
  *     (written to --parallax on the photo; the photo is taller than the hero so no edge ever shows - see critical.less)
- *   - the photos in #brand-statement drift in opposite directions as the section passes (--drift, see local.less)
- * Visitors who prefer reduced motion get a still photo and still collage.
+ * Visitors who prefer reduced motion get a still photo.
  */
 (function () {
 	if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
 	const hero = document.getElementById("hero-143");
 	const photo = hero ? hero.querySelector("[data-parallax]") : null;
-	const statement = document.getElementById("brand-statement");
-	if (!photo && !statement) return;
+	if (!photo) return;
 
 	// how far the photo drifts for each pixel scrolled - kept small so the movement is slow and gentle
 	const SPEED = 0.12;
@@ -37,22 +35,11 @@
 		hero.style.setProperty("--cover", clamp(scrolled / height, 0, 1).toFixed(4));
 	}
 
-	// --drift runs from -1 (section entering at the bottom of the screen) through 0 (centred)
-	// to 1 (leaving at the top)
-	function updateStatement() {
-		if (!statement) return;
-		const rect = statement.getBoundingClientRect();
-		const offset = rect.top + rect.height / 2 - window.innerHeight / 2;
-		const range = (rect.height + window.innerHeight) / 2;
-		statement.style.setProperty("--drift", clamp(-offset / range, -1, 1).toFixed(4));
-	}
-
 	let ticking = false;
 
 	function update() {
 		ticking = false;
 		updateHero();
-		updateStatement();
 	}
 
 	function requestUpdate() {

@@ -16,12 +16,12 @@
 //   .gh-posts    journal cards
 // ─────────────────────────────────────────────────────────────────────────────
 
-/* small labels (.cs-topper) on the dark blocks use Fire gold - Breathe blue is too dark to read on black */
+/* small labels (.cs-topper) on the dark blocks - soft white (red is the only accent colour) */
 .gh-coaches,
 .gh-split:not(.gh-light),
 .gh-story,
 .gh-dark {
-    --topperColor: var(--fire);
+    --topperColor: rgba(255, 255, 255, 0.65);
 }
 
 @grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
@@ -68,7 +68,7 @@
 
 /* small uppercase link with an arrow - matches the homepage section links */
 .gh-arrow-link(@color: var(--nearBlack)) {
-    font-size: (14/16rem);
+    font-size: var(--fs-sm);
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: 0.06em;
@@ -160,7 +160,7 @@
         .cs-topper {
             font-family: var(--bodyFont);
             /* 12px - 14px */
-            font-size: clamp(0.75rem, 1.2vw, 0.875rem);
+            font-size: var(--fs-base);
             font-weight: 700;
             line-height: 1.3;
             letter-spacing: 0.16em;
@@ -182,7 +182,7 @@
 
         .cs-title {
             /* 52px - 120px */
-            font-size: clamp(3.25rem, 9vw, 7.5rem);
+            font-size: var(--fs-hero);
             line-height: 0.92;
             letter-spacing: 0;
             max-width: none;
@@ -200,7 +200,7 @@
 
         .cs-text {
             /* 17px - 20px */
-            font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+            font-size: var(--fs-lg);
             line-height: 1.6;
             max-width: (540/16rem);
             margin: 0 0 clamp(1.75rem, 3vw, 2.5rem);
@@ -237,14 +237,14 @@
         .cs-fact-value {
             font-family: var(--headerFont);
             /* 30px - 44px */
-            font-size: clamp(1.875rem, 3.2vw, 2.75rem);
+            font-size: var(--fs-2xl);
             line-height: 1;
             text-transform: uppercase;
             color: var(--white);
         }
 
         .cs-fact-label {
-            font-size: (13/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             line-height: 1.3;
             letter-spacing: 0.08em;
@@ -362,7 +362,7 @@
         }
 
         .cs-offer-tag {
-            font-size: (12/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             letter-spacing: 0.16em;
             text-transform: uppercase;
@@ -379,13 +379,13 @@
         .cs-offer-amount {
             font-family: var(--headerFont);
             /* 72px - 96px */
-            font-size: clamp(4.5rem, 7vw, 6rem);
+            font-size: var(--fs-display);
             line-height: 0.85;
             color: var(--nearBlack);
         }
 
         .cs-offer-unit {
-            font-size: (13/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             line-height: 1.35;
             letter-spacing: 0.08em;
@@ -413,14 +413,14 @@
             }
 
             dt {
-                font-size: (15/16rem);
+                font-size: var(--fs-base);
                 line-height: 1.35;
                 color: var(--charcoal);
             }
 
             dd {
                 font-family: var(--headerFont);
-                font-size: (24/16rem);
+                font-size: var(--fs-xl);
                 line-height: 1;
                 white-space: nowrap;
                 color: var(--nearBlack);
@@ -428,7 +428,7 @@
 
                 small {
                     font-family: var(--bodyFont);
-                    font-size: (12/16rem);
+                    font-size: var(--fs-xs);
                     font-weight: 700;
                     color: #6d6d6d;
                     margin-left: 2px;
@@ -445,7 +445,7 @@
             gap: (12/16rem);
 
             li {
-                font-size: (16/16rem);
+                font-size: var(--fs-base);
                 line-height: 1.4;
                 list-style: none;
                 color: var(--charcoal);
@@ -468,7 +468,7 @@
         }
 
         .cs-offer-note {
-            font-size: (13/16rem);
+            font-size: var(--fs-sm);
             line-height: 1.4;
             text-align: center;
             color: #6d6d6d;
@@ -514,7 +514,7 @@
 
         .cs-title {
             /* 52px - 104px - a narrower column than the photo layouts */
-            font-size: clamp(3.25rem, 7.2vw, 6.5rem);
+            font-size: var(--fs-display);
         }
 
         .cs-frame {
@@ -584,7 +584,7 @@
 
         .cs-title {
             /* 48px - 104px */
-            font-size: clamp(3rem, 7.5vw, 6.5rem);
+            font-size: var(--fs-display);
             margin-bottom: (16/16rem);
         }
 
@@ -709,8 +709,6 @@
                 width: 100%;
                 height: 100%;
                 object-fit: cover;
-                scale: 1.12;
-                translate: 0 calc(var(--drift, 0) * -5%);
                 display: block;
             }
         }
@@ -718,7 +716,7 @@
         /* small red caption block on the photo */
         .cs-tag {
             font-family: var(--headerFont);
-            font-size: clamp(1.25rem, 2vw, 1.625rem);
+            font-size: var(--fs-xl);
             line-height: 1;
             text-transform: uppercase;
             padding: (16/16rem) (20/16rem);
@@ -738,7 +736,7 @@
 
         .cs-title {
             /* 44px - 80px */
-            font-size: clamp(2.75rem, 5.5vw, 5rem);
+            font-size: var(--fs-display);
             line-height: 0.95;
             max-width: none;
             margin: 0 0 (24/16rem);
@@ -770,7 +768,7 @@
         }
 
         .cs-list li {
-            font-size: (16/16rem);
+            font-size: var(--fs-base);
             line-height: 1.5;
             list-style: none;
             padding: (14/16rem) 0;
@@ -788,7 +786,7 @@
                 content: counter(gh-list, decimal-leading-zero);
                 counter-increment: gh-list;
                 font-family: var(--headerFont);
-                font-size: (14/16rem);
+                font-size: var(--fs-sm);
                 line-height: 1.7;
                 color: var(--primary);
                 flex: none;
@@ -856,7 +854,7 @@
 
         .cs-title {
             /* 48px - 88px */
-            font-size: clamp(3rem, 5.6vw, 5.5rem);
+            font-size: var(--fs-display);
             line-height: 0.95;
             max-width: none;
             margin: 0;
@@ -906,7 +904,7 @@
         .cs-number {
             font-family: var(--headerFont);
             /* 56px - 80px */
-            font-size: clamp(3.5rem, 5.5vw, 5rem);
+            font-size: var(--fs-display);
             line-height: 1;
             color: transparent;
             -webkit-text-stroke: 1px rgba(237, 237, 237, 0.45);
@@ -920,14 +918,14 @@
         }
 
         .cs-h3 {
-            font-size: var(--cardTitleFontSize);
+            font-size: var(--cardTitleFontSize);;
             line-height: 1.1;
             margin: 0;
             color: var(--white);
         }
 
         .cs-item-text {
-            font-size: (15/16rem);
+            font-size: var(--fs-base);
             line-height: 1.6;
             margin: 0;
             color: var(--white);
@@ -1034,14 +1032,14 @@
         .cs-value {
             font-family: var(--headerFont);
             /* 44px - 80px */
-            font-size: clamp(2.75rem, 6vw, 5rem);
+            font-size: var(--fs-display);
             line-height: 0.95;
             text-transform: uppercase;
             color: var(--white);
         }
 
         .cs-label {
-            font-size: (14/16rem);
+            font-size: var(--fs-sm);
             font-weight: 700;
             line-height: 1.4;
             letter-spacing: 0.06em;
@@ -1101,8 +1099,6 @@
                 width: 100%;
                 height: 100%;
                 object-fit: cover;
-                scale: 1.1;
-                translate: 0 calc(var(--drift, 0) * -5%);
                 display: block;
             }
         }
@@ -1119,7 +1115,7 @@
 
         .cs-title {
             /* 44px - 80px */
-            font-size: clamp(2.75rem, 5.5vw, 5rem);
+            font-size: var(--fs-display);
             line-height: 0.95;
             max-width: none;
             margin: 0 0 (24/16rem);
@@ -1138,7 +1134,7 @@
         .cs-quote {
             font-family: var(--headerFont);
             /* 26px - 36px */
-            font-size: clamp(1.625rem, 2.6vw, 2.25rem);
+            font-size: var(--fs-xl);
             line-height: 1.1;
             text-transform: uppercase;
             margin: 0 0 (24/16rem);
@@ -1181,13 +1177,13 @@
 
         .cs-year {
             font-family: var(--headerFont);
-            font-size: (20/16rem);
+            font-size: var(--fs-lg);
             line-height: 1;
             color: var(--redOnDark);
         }
 
         .cs-event {
-            font-size: (16/16rem);
+            font-size: var(--fs-base);
             line-height: 1.5;
             color: var(--white);
         }
@@ -1231,7 +1227,7 @@
 
         .cs-title {
             /* 44px - 72px */
-            font-size: clamp(2.75rem, 5vw, 4.5rem);
+            font-size: var(--fs-display);
             line-height: 0.95;
             margin: 0;
         }
@@ -1257,7 +1253,7 @@
             display: flex;
             justify-content: space-between;
             gap: (16/16rem);
-            font-size: (15/16rem);
+            font-size: var(--fs-base);
             color: var(--bodyTextColor);
 
             &:last-child {
@@ -1292,7 +1288,7 @@
         }
 
         .cs-frame-bar {
-            font-size: (12/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             letter-spacing: 0.1em;
             text-transform: uppercase;
@@ -1372,7 +1368,7 @@
         }
 
         .cs-frame-bar {
-            font-size: (12/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             letter-spacing: 0.1em;
             text-transform: uppercase;
@@ -1433,7 +1429,7 @@
             font-family: var(--subheadFont);
             font-weight: 700;
             /* 20px - 24px */
-            font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+            font-size: var(--fs-xl);
             line-height: 1.2;
             letter-spacing: -0.01em;
             text-transform: none;
@@ -1442,7 +1438,7 @@
         }
 
         .cs-card-text {
-            font-size: (15/16rem);
+            font-size: var(--fs-base);
             line-height: 1.6;
             margin: 0 0 (20/16rem);
             color: var(--bodyTextColor);
@@ -1477,7 +1473,7 @@
 
         /* open-now badge */
         .cs-status {
-            font-size: (13/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             letter-spacing: 0.06em;
             text-transform: uppercase;
@@ -1512,7 +1508,7 @@
         }
 
         .cs-hours-row {
-            font-size: (14/16rem);
+            font-size: var(--fs-sm);
             padding: (10/16rem) 0;
             border-bottom: 1px solid var(--sweat);
             display: flex;
@@ -1607,7 +1603,7 @@
         }
 
         .cs-label {
-            font-size: (12/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             letter-spacing: 0.12em;
             text-transform: uppercase;
@@ -1618,7 +1614,7 @@
         .cs-value {
             font-family: var(--headerFont);
             /* 22px - 28px */
-            font-size: clamp(1.375rem, 2vw, 1.75rem);
+            font-size: var(--fs-xl);
             line-height: 1.05;
             text-transform: uppercase;
             margin: 0 0 (8/16rem);
@@ -1631,13 +1627,13 @@
         }
 
         .cs-value-small {
-            font-size: (18/16rem);
+            font-size: var(--fs-lg);
             text-transform: none;
             word-break: break-word;
         }
 
         .cs-sub {
-            font-size: (14/16rem);
+            font-size: var(--fs-sm);
             line-height: 1.5;
             margin: 0 0 (18/16rem);
             color: var(--bodyTextColor);
@@ -1652,7 +1648,7 @@
         .cs-status {
             font-family: var(--headerFont);
             /* 18px - 22px */
-            font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+            font-size: var(--fs-xl);
             line-height: 1.05;
             text-transform: uppercase;
             margin: 0 0 (8/16rem);
@@ -1719,7 +1715,7 @@
 
         .cs-title {
             /* 44px - 72px */
-            font-size: clamp(2.75rem, 5vw, 4.5rem);
+            font-size: var(--fs-display);
             line-height: 0.95;
             margin: 0 0 (16/16rem);
             color: var(--white);
@@ -1753,13 +1749,13 @@
                 display: grid;
                 grid-template-columns: (40/16rem) minmax(0, 1fr);
                 gap: (12/16rem);
-                font-size: (14/16rem);
+                font-size: var(--fs-sm);
                 line-height: 1.5;
                 color: rgba(255, 255, 255, 0.7);
             }
 
             strong {
-                font-size: (16/16rem);
+                font-size: var(--fs-base);
                 color: var(--white);
                 display: block;
                 margin-bottom: (2/16rem);
@@ -1768,7 +1764,7 @@
 
         .cs-next-num {
             font-family: var(--headerFont);
-            font-size: (22/16rem);
+            font-size: var(--fs-lg);
             line-height: 1;
             color: var(--redOnDark);
         }
@@ -1790,7 +1786,7 @@
         }
 
         .cs-field-label {
-            font-size: (12/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             letter-spacing: 0.1em;
             text-transform: uppercase;
@@ -1811,7 +1807,7 @@
             input,
             textarea {
                 font: inherit;
-                font-size: 1rem;
+                font-size: var(--fs-base);
                 width: 100%;
                 padding: (10/16rem) 0;
                 background: transparent;
@@ -1864,7 +1860,7 @@
             }
 
             span {
-                font-size: (14/16rem);
+                font-size: var(--fs-sm);
                 font-weight: 700;
                 padding: (10/16rem) (16/16rem);
                 border: 2px solid var(--nearBlack);
@@ -1903,7 +1899,7 @@
         }
 
         .cs-note {
-            font-size: (13/16rem);
+            font-size: var(--fs-sm);
             margin: 0;
             color: #666;
 
@@ -1940,7 +1936,7 @@
         }
 
         .cs-label {
-            font-size: (12/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             letter-spacing: 0.12em;
             text-transform: uppercase;
@@ -1949,7 +1945,7 @@
 
         .cs-title {
             /* 32px - 44px */
-            font-size: clamp(2rem, 3.6vw, 2.75rem);
+            font-size: var(--fs-2xl);
             line-height: 1;
             margin: (10/16rem) 0 (12/16rem);
             color: var(--white);
@@ -2039,7 +2035,7 @@
 
         .cs-title {
             /* 40px - 64px */
-            font-size: clamp(2.5rem, 4.6vw, 4rem);
+            font-size: var(--fs-display);
             line-height: 0.95;
             margin: 0 0 (12/16rem);
         }
@@ -2069,7 +2065,7 @@
         }
 
         label {
-            font-size: (12/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             letter-spacing: 0.1em;
             text-transform: uppercase;
@@ -2087,7 +2083,7 @@
         select,
         textarea {
             font-family: var(--bodyFont);
-            font-size: (16/16rem);
+            font-size: var(--fs-base);
             width: 100%;
             padding: (14/16rem) (16/16rem);
             border: 1px solid rgba(17, 17, 17, 0.2);
@@ -2136,7 +2132,7 @@
         }
 
         .cs-note {
-            font-size: (13/16rem);
+            font-size: var(--fs-sm);
             line-height: 1.5;
             margin: 0;
             color: #6b6b6b;
@@ -2166,7 +2162,7 @@
 
         .cs-info-label {
             font-family: var(--bodyFont);
-            font-size: (12/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             letter-spacing: 0.1em;
             line-height: 1.4;
@@ -2176,7 +2172,7 @@
 
         .cs-info-item a,
         .cs-info-item p {
-            font-size: (17/16rem);
+            font-size: var(--fs-base);
             line-height: 1.5;
             margin: 0;
             color: var(--white);
@@ -2195,7 +2191,7 @@
         }
 
         .cs-hours li {
-            font-size: (15/16rem);
+            font-size: var(--fs-base);
             list-style: none;
             padding: (8/16rem) 0;
             border-bottom: 1px solid rgba(237, 237, 237, 0.12);
@@ -2281,7 +2277,7 @@
         p,
         li {
             /* 17px - 18px */
-            font-size: clamp(1.0625rem, 1.4vw, 1.125rem);
+            font-size: var(--fs-lg);
             line-height: 1.75;
             color: var(--bodyTextColor);
         }
@@ -2292,14 +2288,14 @@
 
         h2 {
             /* 32px - 44px */
-            font-size: clamp(2rem, 3.6vw, 2.75rem);
+            font-size: var(--fs-2xl);
             line-height: 1.05;
             margin: (48/16rem) 0 (16/16rem);
         }
 
         h3 {
             /* 24px - 30px */
-            font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+            font-size: var(--fs-xl);
             line-height: 1.1;
             margin: (32/16rem) 0 (12/16rem);
         }
@@ -2344,7 +2340,7 @@
 
             p {
                 font-family: var(--headerFont);
-                font-size: clamp(1.5rem, 2.6vw, 2rem);
+                font-size: var(--fs-xl);
                 line-height: 1.15;
                 text-transform: uppercase;
                 color: var(--nearBlack);
@@ -2352,7 +2348,7 @@
         }
 
         .cs-updated {
-            font-size: (14/16rem);
+            font-size: var(--fs-sm);
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -2413,7 +2409,7 @@
 
         .cs-title {
             /* 48px - 88px */
-            font-size: clamp(3rem, 5.6vw, 5.5rem);
+            font-size: var(--fs-display);
             line-height: 0.95;
             margin: 0;
         }
@@ -2490,19 +2486,19 @@
         }
 
         .cs-date {
-            font-size: (13/16rem);
+            font-size: var(--fs-sm);
             color: #6b6b6b;
         }
 
         .cs-post-title {
-            font-size: var(--cardTitleFontSize);
+            font-size: var(--cardTitleFontSize);;
             line-height: 1.1;
             margin: 0;
             color: var(--nearBlack);
         }
 
         .cs-post-text {
-            font-size: (15/16rem);
+            font-size: var(--fs-base);
             line-height: 1.6;
             margin: 0;
             color: var(--bodyTextColor);
@@ -2532,7 +2528,7 @@
             }
 
             .cs-post-title {
-                font-size: clamp(2rem, 3vw, 2.75rem);
+                font-size: var(--fs-2xl);
             }
         }
     }
@@ -2546,12 +2542,12 @@
 @media only screen and (max-width: 47.9375rem) {
     .gh-points .cs-title,
     .gh-posts .cs-title {
-        font-size: min(15vw, 4rem);
+        font-size: min(15vw, 4rem);;
     }
 
     .gh-split .cs-title,
     .gh-story .cs-title {
-        font-size: min(12.5vw, 3.5rem);
+        font-size: min(12.5vw, 3.5rem);;
     }
 }
 
@@ -2607,7 +2603,7 @@
 
         .cs-title {
             /* 48px - 88px */
-            font-size: clamp(3rem, 5.6vw, 5.5rem);
+            font-size: var(--fs-display);
             line-height: 0.95;
             margin: 0;
         }
@@ -2702,7 +2698,7 @@
         .cs-number {
             font-family: var(--headerFont);
             /* 72px - 112px */
-            font-size: clamp(4.5rem, 8vw, 7rem);
+            font-size: var(--fs-hero);
             line-height: 0.8;
             color: var(--white);
             text-shadow: 0 0.25rem 1.5rem rgba(17, 17, 17, 0.4);
@@ -2712,13 +2708,13 @@
         }
 
         .cs-stop-title {
-            font-size: var(--cardTitleFontSize);
+            font-size: var(--cardTitleFontSize);;
             line-height: 1.1;
             margin: 0 0 (10/16rem);
         }
 
         .cs-stop-text {
-            font-size: (15/16rem);
+            font-size: var(--fs-base);
             line-height: 1.6;
             margin: 0;
             color: var(--bodyTextColor);
@@ -2823,7 +2819,7 @@
 
         .cs-title {
             /* 48px - 88px */
-            font-size: clamp(3rem, 5.6vw, 5.5rem);
+            font-size: var(--fs-display);
             line-height: 0.95;
             margin: 0;
             color: var(--white);
@@ -2843,94 +2839,80 @@
             color: rgba(255, 255, 255, 0.7);
         }
 
-        .cs-profile {
+        /* two portrait cards - stacked on phones */
+        .cs-group {
+            margin: 0;
+            padding: 0;
+            list-style: none;
             display: grid;
             grid-template-columns: minmax(0, 1fr);
-            gap: (28/16rem);
-            align-items: center;
-            position: relative;
-
-            & + .cs-profile {
-                margin-top: clamp(4rem, 9vw, 8rem);
-            }
+            gap: (48/16rem);
         }
 
-        /* huge outlined index behind each spread */
-        .cs-index {
-            font-family: var(--headerFont);
-            font-size: clamp(8rem, 22vw, 18rem);
-            line-height: 0.8;
-            color: transparent;
-            -webkit-text-stroke: 1px rgba(237, 237, 237, 0.1);
-            position: absolute;
-            top: (-24/16rem);
-            right: 0;
-            z-index: 0;
-            pointer-events: none;
-            user-select: none;
+        /* editorial card - a large portrait, a hairline, then the details */
+        .cs-profile {
+            list-style: none;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+
+            &:hover .cs-picture img {
+                filter: grayscale(0);
+                transform: scale(1.03);
+            }
         }
 
         .cs-picture {
+            width: 100%;
             aspect-ratio: 4 / 5;
-            overflow: hidden;
             background-color: var(--charcoal);
-            position: relative;
-            z-index: 1;
-
-            /* red frame offset behind the portrait */
-            &:after {
-                content: "";
-                position: absolute;
-                inset: 0;
-                border: 1px solid rgba(237, 237, 237, 0.15);
-                pointer-events: none;
-            }
+            overflow: hidden;
+            display: block;
 
             img {
                 width: 100%;
                 height: 100%;
                 object-fit: cover;
+                /* keeps the face in frame when the square photo is cropped to a portrait */
                 object-position: 50% 20%;
-                filter: grayscale(1) contrast(1.1);
-                scale: 1.08;
-                translate: 0 calc(var(--drift, 0) * -4%);
-                transition: filter 0.6s;
                 display: block;
+                /* black and white, colour eases in on hover */
+                filter: grayscale(1);
+                transition: filter 0.6s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
             }
         }
 
-        .cs-profile:hover .cs-picture img {
-            filter: grayscale(0) contrast(1);
-        }
-
         .cs-content {
-            position: relative;
-            z-index: 1;
+            /* 20px - 28px under the photo */
+            margin-top: clamp(1.25rem, 2vw, 1.75rem);
+            padding-top: clamp(1.25rem, 2vw, 1.75rem);
+            border-top: 1px solid rgba(237, 237, 237, 0.15);
         }
 
         .cs-topper {
-            margin-bottom: (16/16rem);
+            letter-spacing: 0.14em;
+            margin-bottom: (10/16rem);
         }
 
         .cs-name {
-            /* 56px - 128px */
-            font-size: clamp(3.5rem, 9vw, 8rem);
-            line-height: 0.88;
-            margin: 0 0 (28/16rem);
+            /* 32px - 44px */
+            font-size: var(--fs-2xl);
+            line-height: 1;
+            margin: 0 0 (14/16rem);
             color: var(--white);
         }
 
         .cs-bio {
-            /* 17px - 20px */
-            font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
-            line-height: 1.6;
+            font-size: var(--bodyFontSize);;
+            line-height: var(--bodyLineHeight);
             max-width: (480/16rem);
-            margin: 0 0 (28/16rem);
-            color: rgba(255, 255, 255, 0.75);
+            margin: 0;
+            color: rgba(255, 255, 255, 0.65);
         }
 
+        /* specialties - quiet outlined labels */
         .cs-tags {
-            margin: 0;
+            margin: (20/16rem) 0 0;
             padding: 0;
             list-style: none;
             display: flex;
@@ -2939,56 +2921,71 @@
         }
 
         .cs-tag {
-            font-size: (12/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             line-height: 1;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.12em;
             text-transform: uppercase;
-            list-style: none;
-            padding: (10/16rem) (14/16rem);
-            border: 1px solid rgba(237, 237, 237, 0.3);
-            color: var(--white);
-            transition: background-color 0.3s, border-color 0.3s;
-
-            &:hover {
-                background-color: var(--primary);
-                border-color: var(--primary);
-            }
+            margin: 0;
+            padding: (8/16rem) (12/16rem);
+            border: 1px solid rgba(237, 237, 237, 0.25);
+            color: rgba(255, 255, 255, 0.8);
         }
     }
 }
 
-/* Desktop - 1024px: portrait and copy side by side, alternating */
+/* Tablet - 768px: two coaches side by side */
+@media only screen and (min-width: 48rem) {
+    .gh-coaches {
+        .cs-group {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: clamp(1.5rem, 3vw, 2.5rem);
+        }
+    }
+}
+
+/* Desktop - 1024px: header beside its intro, more room between the two, a gentle opposite drift */
 @media only screen and (min-width: 64rem) {
     .gh-coaches {
         .cs-header {
             flex-direction: row;
             justify-content: space-between;
             align-items: flex-end;
+            gap: (40/16rem);
         }
 
+        .cs-group {
+            column-gap: clamp(2.5rem, 5vw, 4.5rem);
+        }
+
+        /* compact: a smaller portrait with the details beside it, so the whole section fits one screen */
         .cs-profile {
-            grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
-            gap: (80/16rem);
-
-            &:nth-of-type(even) {
-                grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
-
-                .cs-picture {
-                    order: 2;
-                }
-
-                .cs-index {
-                    right: auto;
-                    left: 0;
-                }
-            }
+            flex-direction: row;
+            align-items: flex-end;
+            gap: clamp(1.5rem, 2.5vw, 2rem);
         }
 
-        .cs-index {
-            top: 50%;
-            transform: translateY(-50%);
+        .cs-picture {
+            width: 46%;
+            flex: none;
         }
+
+        .cs-content {
+            flex: 1;
+            min-width: 0;
+            margin-top: 0;
+        }
+
+        .cs-bio {
+            font-size: var(--fs-base);
+        }
+
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .gh-coaches .cs-picture img {
+        transition: none;
     }
 }
 
@@ -3024,7 +3021,7 @@
         .cs-mark {
             font-family: var(--headerFont);
             /* 160px - 320px */
-            font-size: clamp(10rem, 22vw, 20rem);
+            font-size: var(--fs-hero);
             line-height: 0.6;
             color: var(--nearBlack);
             opacity: 0.25;
@@ -3038,7 +3035,7 @@
             p {
                 font-family: var(--headerFont);
                 /* 36px - 88px */
-                font-size: clamp(2.25rem, 6vw, 5.5rem);
+                font-size: var(--fs-display);
                 line-height: 1;
                 text-transform: uppercase;
                 max-width: (1120/16rem);
@@ -3055,7 +3052,7 @@
         }
 
         .cs-name {
-            font-size: (15/16rem);
+            font-size: var(--fs-sm);
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -3063,7 +3060,7 @@
         }
 
         .cs-role {
-            font-size: (13/16rem);
+            font-size: var(--fs-xs);
             letter-spacing: 0.08em;
             text-transform: uppercase;
             color: rgba(255, 255, 255, 0.75);
@@ -3074,10 +3071,12 @@
             }
         }
 
-        /* the rest - a masonry grid on black */
+        /* the rest - a masonry grid on light grey (it follows a dark section on every page that uses it) */
         .cs-wall {
             padding: var(--sectionPadding);
-            background-color: var(--nearBlack);
+            background-color: var(--lightGrey);
+            --btnBg: var(--nearBlack);
+            --btnText: var(--white);
 
             .cs-container {
                 .gh-container();
@@ -3095,10 +3094,10 @@
 
         .cs-title {
             /* 48px - 88px */
-            font-size: clamp(3rem, 5.6vw, 5.5rem);
+            font-size: var(--fs-display);
             line-height: 0.95;
             margin: 0;
-            color: var(--white);
+            color: var(--nearBlack);
         }
 
         .cs-line {
@@ -3110,7 +3109,7 @@
         }
 
         .cs-link {
-            .gh-arrow-link(var(--white));
+            .gh-arrow-link(var(--nearBlack));
         }
 
         .cs-grid {
@@ -3126,13 +3125,12 @@
             /* 28px - 40px */
             padding: clamp(1.75rem, 3vw, 2.5rem);
             margin-bottom: (20/16rem);
-            background-color: #1a1a1a;
+            background-color: var(--white);
             border-top: 3px solid var(--primary);
             break-inside: avoid;
             transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s;
 
             &:hover {
-                background-color: #202020;
                 transform: translateY(-4px);
             }
 
@@ -3143,7 +3141,7 @@
 
         .cs-card-mark {
             font-family: var(--headerFont);
-            font-size: (72/16rem);
+            font-size: var(--fs-display);
             line-height: 0.7;
             color: var(--primary);
             display: block;
@@ -3154,10 +3152,10 @@
             margin: 0 0 (24/16rem);
 
             p {
-                font-size: (17/16rem);
+                font-size: var(--fs-base);
                 line-height: 1.6;
                 margin: 0 0 (12/16rem);
-                color: rgba(255, 255, 255, 0.85);
+                color: var(--bodyTextColor);
 
                 &:last-child {
                     margin-bottom: 0;
@@ -3174,9 +3172,13 @@
                 display: none;
             }
 
+            .cs-name {
+                color: var(--nearBlack);
+            }
+
             .cs-role {
-                font-size: (12/16rem);
-                color: var(--redOnDark);
+                font-size: var(--fs-xs);
+                color: var(--primary);
             }
         }
     }
@@ -3222,7 +3224,7 @@
 
         .cs-title {
             /* 48px - 88px */
-            font-size: clamp(3rem, 5.6vw, 5.5rem);
+            font-size: var(--fs-display);
             line-height: 0.95;
             margin: 0;
         }
@@ -3255,7 +3257,7 @@
         }
 
         .cs-trial-tag {
-            font-size: var(--topperFontSize);
+            font-size: var(--topperFontSize);;
             font-weight: 700;
             letter-spacing: 0.12em;
             text-transform: uppercase;
@@ -3277,13 +3279,13 @@
         .cs-trial-amount {
             font-family: var(--headerFont);
             /* 72px - 112px */
-            font-size: clamp(4.5rem, 8vw, 7rem);
+            font-size: var(--fs-hero);
             line-height: 0.9;
             color: var(--white);
         }
 
         .cs-trial-term {
-            font-size: (13/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             letter-spacing: 0.1em;
             text-transform: uppercase;
@@ -3299,7 +3301,7 @@
             gap: (10/16rem);
 
             li {
-                font-size: (16/16rem);
+                font-size: var(--fs-base);
                 line-height: 1.4;
                 list-style: none;
                 color: var(--white);
@@ -3351,7 +3353,7 @@
         }
 
         .cs-row-badge {
-            font-size: var(--topperFontSize);
+            font-size: var(--topperFontSize);;
             font-weight: 700;
             letter-spacing: 0.12em;
             text-transform: uppercase;
@@ -3362,13 +3364,13 @@
 
         .cs-row-title {
             /* 32px - 44px */
-            font-size: clamp(2rem, 3.4vw, 2.75rem);
+            font-size: var(--fs-2xl);
             line-height: 1;
             margin: 0 0 (8/16rem);
         }
 
         .cs-row-text {
-            font-size: (15/16rem);
+            font-size: var(--fs-base);
             line-height: 1.5;
             max-width: (320/16rem);
             margin: 0;
@@ -3385,13 +3387,13 @@
         .cs-row-amount {
             font-family: var(--headerFont);
             /* 56px - 80px */
-            font-size: clamp(3.5rem, 5.5vw, 5rem);
+            font-size: var(--fs-display);
             line-height: 1;
             color: var(--nearBlack);
         }
 
         .cs-row-term {
-            font-size: (13/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -3408,7 +3410,7 @@
             gap: (8/16rem);
 
             li {
-                font-size: (15/16rem);
+                font-size: var(--fs-base);
                 line-height: 1.45;
                 list-style: none;
                 color: var(--bodyTextColor);
@@ -3429,7 +3431,7 @@
 
         /* round arrow button */
         .cs-row-button {
-            font-size: (13/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -3475,7 +3477,7 @@
         }
 
         .cs-note {
-            font-size: (13/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -3530,7 +3532,8 @@
 @media only screen and (min-width: 0rem) {
     .gh-paths {
         padding-top: var(--sectionPaddingTop, clamp(3.75rem, 7.82vw, 6.25rem));
-        background-color: var(--nearBlack);
+        /* light - on /boxing/ it follows the dark Max story; the photo tiles keep their own dark overlays */
+        background-color: var(--lightGrey);
         position: relative;
         z-index: 1;
 
@@ -3550,10 +3553,10 @@
 
         .cs-title {
             /* 48px - 88px */
-            font-size: clamp(3rem, 5.6vw, 5.5rem);
+            font-size: var(--fs-display);
             line-height: 0.95;
             margin: 0;
-            color: var(--white);
+            color: var(--nearBlack);
         }
 
         .cs-line {
@@ -3567,7 +3570,7 @@
         .cs-text {
             max-width: (440/16rem);
             margin: 0;
-            color: rgba(255, 255, 255, 0.7);
+            color: var(--bodyTextColor);
         }
 
         .cs-tiles {
@@ -3664,7 +3667,7 @@
 
         .cs-tile-num {
             font-family: var(--headerFont);
-            font-size: (20/16rem);
+            font-size: var(--fs-lg);
             line-height: 1;
             color: var(--redOnDark);
         }
@@ -3672,20 +3675,20 @@
         .cs-tile-title {
             font-family: var(--headerFont);
             /* 44px - 80px */
-            font-size: clamp(2.75rem, 5.5vw, 5rem);
+            font-size: var(--fs-display);
             line-height: 0.92;
             text-transform: uppercase;
             color: var(--white);
         }
 
         .cs-tile-text {
-            font-size: (16/16rem);
+            font-size: var(--fs-base);
             line-height: 1.55;
             color: rgba(255, 255, 255, 0.8);
         }
 
         .cs-tile-cta {
-            font-size: (14/16rem);
+            font-size: var(--fs-sm);
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -3744,7 +3747,8 @@
         padding: var(--sectionPadding);
         padding-left: 0;
         padding-right: 0;
-        background-color: var(--nearBlack);
+        /* light around the black film strip - on /stories/ it sits just before the black footer */
+        background-color: var(--lightGrey);
         position: relative;
         z-index: 1;
         overflow: hidden;
@@ -3767,10 +3771,10 @@
 
         .cs-title {
             /* 48px - 88px */
-            font-size: clamp(3rem, 5.6vw, 5.5rem);
+            font-size: var(--fs-display);
             line-height: 0.95;
             margin: 0;
-            color: var(--white);
+            color: var(--nearBlack);
         }
 
         .cs-line {
@@ -3782,7 +3786,7 @@
         }
 
         .cs-link {
-            .gh-arrow-link(var(--white));
+            .gh-arrow-link(var(--nearBlack));
         }
 
         /* sprocket edges top and bottom, like a strip of film */
@@ -3866,7 +3870,7 @@
     .gh-pricing .cs-title,
     .gh-paths .cs-title,
     .gh-filmstrip .cs-title {
-        font-size: min(15vw, 4rem);
+        font-size: min(15vw, 4rem);;
     }
 }
 
@@ -3893,7 +3897,7 @@
         }
 
         .cs-label {
-            font-size: (13/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             letter-spacing: 0.14em;
             text-transform: uppercase;
@@ -3916,7 +3920,7 @@
             font-family: var(--headerFont);
             font-weight: 400;
             /* 36px - 76px */
-            font-size: clamp(2.25rem, 5.6vw, 4.75rem);
+            font-size: var(--fs-display);
             line-height: 1.02;
             text-transform: uppercase;
             color: var(--nearBlack);
@@ -3972,7 +3976,7 @@
         }
 
         .cs-caption {
-            font-size: (13/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             letter-spacing: 0.1em;
             text-transform: uppercase;
@@ -3998,13 +4002,13 @@
 
         .cs-text {
             /* 16px - 18px */
-            font-size: clamp(1rem, 1.4vw, 1.125rem);
+            font-size: var(--fs-lg);
             line-height: 1.7;
             margin: 0;
 
             &:first-child:first-letter {
                 font-family: var(--headerFont);
-                font-size: 4.4em;
+                font-size: 4.4em;;
                 line-height: 0.8;
                 color: var(--primary);
                 float: left;
@@ -4059,7 +4063,7 @@
         }
 
         .cs-label {
-            font-size: (13/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             letter-spacing: 0.14em;
             text-transform: uppercase;
@@ -4072,7 +4076,7 @@
             font-family: var(--headerFont);
             font-weight: 400;
             /* 60px - 132px */
-            font-size: clamp(3.75rem, 10vw, 8.25rem);
+            font-size: var(--fs-hero);
             line-height: 0.88;
             text-transform: uppercase;
             margin: 0;
@@ -4123,8 +4127,6 @@
                 height: 100%;
                 object-fit: cover;
                 filter: grayscale(1) contrast(1.1);
-                scale: 1.08;
-                translate: 0 calc(var(--drift, 0) * -4%);
                 display: block;
             }
         }
@@ -4138,7 +4140,7 @@
 
         .cs-lead {
             /* 20px - 24px */
-            font-size: clamp(1.25rem, 2vw, 1.5rem);
+            font-size: var(--fs-xl);
             font-weight: 700;
             line-height: 1.35;
             color: var(--nearBlack);
@@ -4196,7 +4198,7 @@
 
         .cs-title {
             /* 44px - 80px */
-            font-size: clamp(2.75rem, 6vw, 5rem);
+            font-size: var(--fs-display);
             line-height: 0.95;
             max-width: none;
             margin: 0 0 (20/16rem);
@@ -4231,7 +4233,7 @@
             font-family: var(--subheadFont);
             font-weight: 700;
             /* 22px - 28px */
-            font-size: clamp(1.375rem, 2.3vw, 1.75rem);
+            font-size: var(--fs-xl);
             line-height: 1.15;
             letter-spacing: -0.01em;
             text-transform: none;
@@ -4246,7 +4248,7 @@
         }
 
         .cs-item {
-            font-size: (17/16rem);
+            font-size: var(--fs-base);
             line-height: 1.45;
             list-style: none;
             padding: (16/16rem) 0;
@@ -4301,7 +4303,7 @@
         }
 
         .cs-badge {
-            font-size: (12/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             letter-spacing: 0.14em;
             text-transform: uppercase;
@@ -4353,7 +4355,7 @@
         }
 
         .cs-label {
-            font-size: (13/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             letter-spacing: 0.14em;
             text-transform: uppercase;
@@ -4366,7 +4368,7 @@
             font-family: var(--bodyFont);
             font-weight: 400;
             /* 28px - 56px */
-            font-size: clamp(1.75rem, 4.4vw, 3.5rem);
+            font-size: var(--fs-2xl);
             line-height: 1.18;
             letter-spacing: -0.02em;
             text-transform: none;
@@ -4400,7 +4402,7 @@
         }
 
         .cs-col-label {
-            font-size: (14/16rem);
+            font-size: var(--fs-sm);
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;

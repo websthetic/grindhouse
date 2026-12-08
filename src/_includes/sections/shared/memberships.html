@@ -33,15 +33,23 @@
             {% endfor %}
         </ul>
         {% if not hidePrivate %}
-        <!-- Private coaching packages -->
+        <!-- Private coaching - a tier box under the plans: what it is, the three packages (with the price per session), and a button -->
         <div class="cs-private">
-            <h3 class="cs-private-title">Private Coaching</h3>
+            <div class="cs-private-intro">
+                <span class="cs-badge">One-on-one</span>
+                <h3 class="cs-private-title">Private Coaching</h3>
+                <p class="cs-private-text">Sessions built entirely around you, available during all operating hours. Buy a package, book when it suits you.</p>
+            </div>
             <ul class="cs-private-list">
                 {% for pack in plans.private %}
-                <li class="cs-private-item"><span class="cs-private-amount">{{ pack.amount }}</span> {{ pack.sessions }} sessions</li>
+                <li class="cs-private-item">
+                    <span class="cs-private-sessions">{{ pack.sessions }} sessions</span>
+                    <span class="cs-private-amount">{{ pack.amount }}</span>
+                    <span class="cs-private-per">{{ pack.perSession }} per session</span>
+                </li>
                 {% endfor %}
             </ul>
-            <a href="/private-training/" class="cs-link">About private coaching <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+            <a href="/private-training/" class="cs-button-outline cs-private-button">Ask About Private Coaching</a>
         </div>
         {% endif %}
     </div>

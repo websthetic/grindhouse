@@ -25,7 +25,7 @@
         </div>
         <ul class="cs-card-group cs-count-{{ _paths | length }}">
             {% for card in _paths %}
-            <li class="cs-item" data-drift>
+            <li class="cs-item">
                 <a href="{{ card.url }}" class="cs-link">
                     <span class="cs-number" aria-hidden="true">{{ "0" if loop.index < 10 }}{{ loop.index }}</span>
                     <span class="cs-picture">

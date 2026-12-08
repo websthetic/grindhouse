@@ -6,7 +6,7 @@
 #}
 <section class="gh-split{% if b.light %} gh-light{% endif %}{% if b.reverse %} gh-reverse{% endif %}"{% if b.id %} id="{{ b.id }}"{% endif %}>
     <div class="cs-container">
-        <div class="cs-picture" data-drift>
+        <div class="cs-picture">
             <img src="{% if b.image.startsWith('/assets/') %}{% getUrl b.image | resize({ width: 1100 }) | webp %}{% else %}{{ b.image }}{% endif %}" alt="{{ b.alt }}" width="1100" height="1375" loading="lazy" decoding="async"{% if b.pos %} style="object-position: {{ b.pos }};"{% endif %}>
             {% if b.tag %}<span class="cs-tag">{{ b.tag | safe }}</span>{% endif %}
         </div>

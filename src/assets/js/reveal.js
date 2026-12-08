@@ -1,21 +1,19 @@
 /*
- * Scroll reveal - fades and lifts content in as it scrolls into view.
- * Elements are tagged here (no extra markup needed); the styles live in root.less under "Scroll Reveal".
- *   data-reveal="up"   - fade in and rise
- *   data-reveal="clip" - photo wipes open from the bottom
- *   data-reveal="lines" - each .cs-line of a heading rises out of a mask
- * Items that share a parent are staggered. Skipped entirely for visitors who prefer reduced motion.
+ * Scroll reveal - content fades up gently as it scrolls into view. One move for everything (headings,
+ * text, cards, photos), same easing and timing everywhere - the styles live in root.less under "Scroll Reveal".
+ * Elements are tagged here (no extra markup needed). Items that share a parent are staggered.
+ * Skipped entirely for visitors who prefer reduced motion.
  */
 (function () {
 	if (!("IntersectionObserver" in window)) return;
 	if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
 	const TARGETS = [
-		// Section headings - each line rises out of a mask (the hero title animates on its own)
-		["main section:not(#hero-143) .cs-title:has(.cs-line), #cs-footer-275 .cs-cta-title", "lines"],
+		// Section headings (the hero title animates on its own)
+		["main section:not(#hero-143) .cs-title:has(.cs-line), #cs-footer-275 .cs-cta-title", "up"],
 		// Brand statement
 		["#brand-statement .cs-intro > *", "up"],
-		["#brand-statement .cs-photo", "clip"],
+		["#brand-statement .cs-photo", "up"],
 		["#brand-statement .cs-feature", "up"],
 		// Training
 		["#training .cs-header > *", "up"],
@@ -23,13 +21,10 @@
 		// Experience
 		["#experience .cs-header > *", "up"],
 		["#experience .cs-item > :not(.cs-picture)", "up"],
-		["#experience .cs-picture", "clip"],
+		["#experience .cs-picture", "up"],
 		// Trainers
 		["#trainers .cs-header > *", "up"],
 		["#trainers .cs-card-group > .cs-item", "up"],
-		// Stories
-		["#featured-story .cs-header > *", "up"],
-		["#featured-story .cs-rail", "up"],
 		// Testimonials
 		["#testimonials .cs-carousel", "up"],
 		// Instagram
@@ -38,18 +33,15 @@
 		// Memberships
 		["#memberships .cs-header > *", "up"],
 		["#memberships .cs-plan", "up"],
-		// Location
-		["#location .cs-content > *", "up"],
-		["#location .cs-map", "clip"],
 		// Footer CTA
 		["#cs-footer-275 .cs-cta > *", "up"],
 		// Inner pages (pages.less) - the page hero animates on its own
-		[".gh-split .cs-picture", "clip"],
+		[".gh-split .cs-picture", "up"],
 		[".gh-split .cs-content > *", "up"],
 		[".gh-points .cs-header > *", "up"],
 		[".gh-points .cs-item", "up"],
 		[".gh-proof .cs-item", "up"],
-		[".gh-story .cs-picture", "clip"],
+		[".gh-story .cs-picture", "up"],
 		[".gh-story .cs-content > *", "up"],
 		[".gh-embed .cs-header > *", "up"],
 		[".gh-embed .cs-frame", "up"],
@@ -65,7 +57,7 @@
 		[".gh-process .cs-intro", "up"],
 		[".gh-process .cs-stop", "up"],
 		[".gh-coaches .cs-header > .cs-text", "up"],
-		[".gh-coaches .cs-picture", "clip"],
+		[".gh-coaches .cs-picture", "up"],
 		[".gh-coaches .cs-content > *", "up"],
 		[".gh-quotes .cs-feature figure > *", "up"],
 		[".gh-quotes .cs-header > .cs-link", "up"],
@@ -79,18 +71,18 @@
 		[".gh-paths .cs-tile", "up"],
 		[".gh-filmstrip .cs-header > .cs-link", "up"],
 		[".gh-origin .cs-header > *", "up"],
-		[".gh-origin .cs-picture", "clip"],
+		[".gh-origin .cs-picture", "up"],
 		[".gh-origin .cs-caption, .gh-origin .cs-text", "up"],
 		[".gh-creed .cs-label, .gh-creed .cs-word", "up"],
-		[".gh-creed .cs-picture", "clip"],
+		[".gh-creed .cs-picture", "up"],
 		[".gh-creed .cs-copy > *", "up"],
 		[".gh-compare .cs-header > *:not(.cs-title), .gh-compare .cs-panel, .gh-compare .cs-note", "up"],
 		[".gh-lede .cs-label, .gh-lede .cs-lede, .gh-lede .cs-col", "up"],
-		[".gh-lede .cs-picture", "clip"],
+		[".gh-lede .cs-picture", "up"],
 	];
 
-	const STAGGER_MS = 90;
-	const MAX_STAGGER = 6;
+	const STAGGER_MS = 80;
+	const MAX_STAGGER = 4;
 
 	const observer = new IntersectionObserver(
 		(entries) => {
@@ -116,21 +108,9 @@
 		});
 	});
 
-	// clear the will-change hint once each animation has finished
+	// clear the will-change hint once each reveal has finished
 	document.addEventListener("transitionend", (event) => {
-		const target = event.target;
-		if (!target.matches) return;
-		let el = null;
-		if (target.matches('[data-reveal="up"]') && event.propertyName === "translate") {
-			// "up" items finish on their own rise
-			el = target;
-		} else if (target.matches('[data-reveal="lines"] .cs-line:last-child') && event.propertyName === "translate") {
-			// headings finish when their last line lands
-			el = target.closest("[data-reveal]");
-		} else if (event.propertyName === "clip-path" && target.closest('[data-reveal="clip"]')) {
-			// photos finish on their image's wipe
-			el = target.closest("[data-reveal]");
-		}
-		if (el && el.matches(".is-revealed")) el.classList.add("is-settled");
+		const el = event.target;
+		if (event.propertyName === "translate" && el.matches && el.matches("[data-reveal].is-revealed")) el.classList.add("is-settled");
 	});
 })();

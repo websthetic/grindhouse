@@ -20,11 +20,12 @@ hero:
 
     {% include "sections/page-hero.html" %}
 
-    {% set storyTopper = "Featured story" %}
-    {% include "blocks/max-story.html" %}
-
+    {# reviews first (red band + light grid), then Max's story (dark) - so dark and light alternate down the page #}
     {% set b = { id: "testimonials", title: ["In their", "words"], list: testimonials.all, feature: testimonials.by.johnMichael } %}
     {% include "inner/quotes.html" %}
+
+    {% set storyTopper = "Featured story" %}
+    {% include "blocks/max-story.html" %}
 
     {# TODO: add member success stories from the owner (photo, name, goal, result) as more .gh-split blocks #}
     {% set b = {

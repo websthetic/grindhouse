@@ -27,8 +27,6 @@
     #brand-statement {
         /* 64px - 112px top (under the dark hero photo), 80px - 128px bottom */
         padding: clamp(4rem, 8vw, 7rem) 0 clamp(5rem, 9vw, 8rem);
-        /* scroll-linked drift for the photos, set by hero.js (-1 entering, 0 centred, 1 leaving) */
-        --drift: 0;
         background-color: var(--lightGrey);
         position: relative;
         /* above the pinned hero - it slides up over it like a curtain */
@@ -50,7 +48,6 @@
 
         .cs-topper {
             margin-bottom: (20/16rem);
-            color: var(--breathe);
         }
 
         .cs-intro {
@@ -63,7 +60,7 @@
 
         .cs-title {
             /* 36px - 64px */
-            font-size: clamp(2.25rem, 4.4vw, 4rem);
+            font-size: var(--fs-display);
             line-height: 1;
             max-width: none;
             margin: 0;
@@ -100,8 +97,6 @@
         .cs-photo {
             grid-row: 1;
             background-color: var(--charcoal);
-            /* scroll drift - the top row rises as you scroll past */
-            transform: translateY(calc(var(--drift) * -1.5rem));
             overflow: hidden;
 
             img {
@@ -124,8 +119,6 @@
             grid-row: 1 / span 2;
             align-self: start;
             height: 40vw;
-            /* the tall photo drifts the other way */
-            transform: translateY(calc(var(--drift) * 2.5rem));
         }
 
         .cs-feature {
@@ -150,7 +143,7 @@
         .cs-big-line {
             font-family: var(--headerFont);
             /* 64px - 152px */
-            font-size: clamp(4rem, 10.5vw, 9.5rem);
+            font-size: var(--fs-hero);
             line-height: 0.85;
             text-transform: uppercase;
             color: var(--accent);
@@ -159,7 +152,7 @@
         .cs-big-sub {
             font-family: var(--headerFont);
             /* 28px - 56px */
-            font-size: clamp(1.75rem, 3.9vw, 3.5rem);
+            font-size: var(--fs-2xl);
             line-height: 1.1;
             text-transform: uppercase;
             color: var(--nearBlack);
@@ -193,13 +186,6 @@
             white-space: nowrap;
         }
 
-        .cs-photo {
-            transform: translateY(calc(var(--drift) * -2.5rem));
-        }
-
-        .cs-photo-3 {
-            transform: translateY(calc(var(--drift) * 4rem));
-        }
 
         .cs-collage {
             grid-template-columns: 16fr 27.5fr 27.5fr 25fr;
@@ -265,12 +251,11 @@
         .cs-topper {
             letter-spacing: 0.12em;
             margin-bottom: (14/16rem);
-            color: var(--breathe);
         }
 
         .cs-title {
             /* 48px - 88px */
-            font-size: clamp(3rem, 5.6vw, 5.5rem);
+            font-size: var(--fs-display);
             line-height: 0.95;
             max-width: none;
             margin: 0;
@@ -284,7 +269,7 @@
         }
 
         .cs-link {
-            font-size: (14/16rem);
+            font-size: var(--fs-sm);
             font-weight: 700;
             line-height: 1.2;
             letter-spacing: 0.06em;
@@ -459,20 +444,20 @@
         }
 
         .cs-tag {
-            font-size: (12/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             line-height: 1.5;
             letter-spacing: 0.12em;
             text-transform: uppercase;
             margin-bottom: (10/16rem);
-            color: var(--fire);
+            color: rgba(255, 255, 255, 0.7);
         }
 
         .cs-card-title {
             font-family: var(--subheadFont);
             font-weight: 700;
             /* 20px - 24px */
-            font-size: clamp(1.25rem, 1.8vw, 1.5rem);
+            font-size: var(--fs-xl);
             line-height: 1.2;
             letter-spacing: -0.01em;
             text-transform: none;
@@ -481,7 +466,7 @@
 
         .cs-card-meta {
             width: 100%;
-            font-size: (13/16rem);
+            font-size: var(--fs-sm);
             padding-top: (14/16rem);
             border-top: 1px solid rgba(237, 237, 237, 0.25);
             color: rgba(255, 255, 255, 0.75);
@@ -492,7 +477,7 @@
         }
 
         .cs-read {
-            font-size: (13/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -525,7 +510,7 @@
 
             .cs-card-title {
                 /* 40px - 56px */
-                font-size: clamp(2.5rem, 4vw, 3.5rem);
+                font-size: var(--fs-2xl);
             }
 
             .cs-card-meta {
@@ -629,7 +614,7 @@
 
         .cs-quote-text {
             /* 14px - 16px */
-            font-size: clamp(0.875rem, 1.5vw, 1rem);
+            font-size: var(--fs-base);
             line-height: 1.5em;
             margin: 0 0 (16/16rem);
             color: var(--charcoal);
@@ -637,7 +622,7 @@
         }
 
         .cs-name {
-            font-size: (16/16rem);
+            font-size: var(--fs-base);
             line-height: 1.2em;
             text-transform: uppercase;
             font-weight: bold;
@@ -647,7 +632,7 @@
         }
 
         .cs-job {
-            font-size: (14/16rem);
+            font-size: var(--fs-sm);
             line-height: 1.5em;
             color: var(--charcoal);
             display: block;
@@ -959,7 +944,7 @@
         }
 
         .cs-item-text {
-            font-size: (16/16rem);
+            font-size: var(--fs-base);
             line-height: 1.5em;
             margin: 0 0 (20/16rem);
             padding-bottom: (20/16rem);
@@ -982,7 +967,7 @@
         }
 
         .cs-name {
-            font-size: (16/16rem);
+            font-size: var(--fs-base);
             line-height: 1.5em;
             font-weight: 700;
             width: 40%;
@@ -992,7 +977,7 @@
         }
 
         .cs-desc {
-            font-size: (14/16rem);
+            font-size: var(--fs-sm);
             font-weight: 400;
             color: var(--charcoal);
             display: block;
@@ -1086,7 +1071,7 @@
 
         .cs-title {
             /* 48px - 88px */
-            font-size: clamp(3rem, 5.6vw, 5.5rem);
+            font-size: var(--fs-display);
             line-height: 0.95;
             max-width: none;
             margin: 0 0 (20/16rem);
@@ -1127,7 +1112,7 @@
         }
 
         .cs-label {
-            font-size: var(--topperFontSize);
+            font-size: var(--topperFontSize);;
             font-weight: 700;
             line-height: var(--topperLineHeight);
             letter-spacing: 0.12em;
@@ -1138,7 +1123,7 @@
 
         .cs-address,
         .cs-contact {
-            font-size: var(--bodyLargeFontSize);
+            font-size: var(--bodyLargeFontSize);;
             font-style: normal;
             line-height: var(--bodyLargeLineHeight);
             color: var(--white);
@@ -1178,7 +1163,7 @@
         }
 
         .cs-link {
-            font-size: (14/16rem);
+            font-size: var(--fs-sm);
             font-weight: 700;
             line-height: 1.2;
             letter-spacing: 0.06em;
@@ -1283,23 +1268,12 @@
     /* longer sentence-style headings stay a little smaller so they don't break word by word */
     #brand-statement .cs-title {
         /* 45px on a 390px phone */
-        font-size: min(11.5vw, 3.25rem);
+        font-size: min(11.5vw, 3.25rem);;
     }
 
     /* short headings - same size as the other section headings */
     #featured-story .cs-title,
     #location .cs-title {
-        font-size: min(15vw, 4rem);
+        font-size: min(15vw, 4rem);;
     }
 }
-
-
-/*-- -------------------------- -->
-<---   Page-wide motion system  -->
-<--- -------------------------- -*/
-
-/* The same moves as the hero and brand statement, applied section by section:
-   scroll drift (--drift from drift.js) on photos and cards. */
-
-
-

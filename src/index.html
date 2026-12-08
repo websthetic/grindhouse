@@ -37,14 +37,10 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
     <!-- Build your week planner -->
     <script defer src="/assets/js/planner.js"></script>
 
-    <!-- Hero photo parallax + brand statement photo drift -->
+    <!-- Hero photo parallax + curtain -->
     <script defer src="/assets/js/hero.js"></script>
-    <!-- Scroll drift (photos and background words move as they pass) -->
-    <script defer src="/assets/js/drift.js"></script>
     <!-- Scroll reveal animations -->
     <script defer src="/assets/js/reveal.js"></script>
-    <!-- Latest stories swipe rail (arrows, drag, progress bar) -->
-    <script defer src="/assets/js/story-rail.js"></script>
     <!-- Experience journey (photos drift in their frames as you scroll) -->
     <script defer src="/assets/js/experience.js"></script>
     <!-- Testimonials quote card (Next / Previous, swipe) -->
@@ -52,6 +48,12 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
 {% endblock %}
 
 {% block body %}
+
+    <!-- Page rhythm - dark and light alternate, never two dark sections in a row:
+         hero (photo) / brand statement (light) / training (dark) / experience (light) / trainers (dark) /
+         build your week (light) / memberships (dark) / testimonials (light) / FAQ (black) / Instagram (light) / footer (dark).
+         Latest stories and Location are off the homepage (the journal, and the footer's address and hours cover them);
+         their styles are kept. -->
 
     <!-- ============================================ -->
     <!--                    Hero                      -->
@@ -134,129 +136,20 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
     {% set coachLink = { url: "/about/", label: "About the club" } %}
     {% include "sections/shared/trainers.html" %}
 
-    <!-- ============================================ -->
-    <!--                Featured Story                -->
-    <!-- ============================================ -->
-
-    <section id="featured-story" aria-labelledby="featured-story-title">
-        <div class="cs-container">
-            <div class="cs-header">
-                <div class="cs-heading">
-                    <span class="cs-topper">From the Grindhouse</span>
-                    <h2 class="cs-title" id="featured-story-title"><span class="cs-line">Latest Stories</span></h2>
-                </div>
-                <div class="cs-controls">
-                    <a href="/blog/" class="cs-link">All stories <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-                    <div class="cs-arrows">
-                        <button class="cs-arrow-button cs-prev" type="button" aria-label="Previous stories" aria-controls="story-rail"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M15 5l-7 7 7 7"/></svg></button>
-                        <button class="cs-arrow-button cs-next" type="button" aria-label="Next stories" aria-controls="story-rail"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M9 5l7 7-7 7"/></svg></button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Swipe rail: every post from the journal (content/blog), newest first, then an "All stories" card.
-             Swipe on phones, drag or use the arrows on desktop (see /assets/js/story-rail.js). -->
-        <ul class="cs-rail" id="story-rail" aria-label="Stories from the journal">
-            {%- for post in collections.post | latestPosts("") %}
-            <li class="cs-card">
-                <a href="{{ post.url }}" class="cs-card-link">
-                    <img class="cs-card-img" src="{% getUrl post.data.image | resize({ width: 700 }) | webp %}" alt="{{ post.data.imageAlt }}" width="480" height="640" loading="lazy" decoding="async" draggable="false">
-                    <span class="cs-card-info">
-                        <span class="cs-tag">{{ post.data.category or "Journal" }}</span>
-                        <span class="cs-card-title">{{ post.data.title }}</span>
-                        <span class="cs-card-meta"><time datetime="{{ post.date | isoDate }}">{{ post.date | postDate }}</time><span class="cs-read">Read <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></span>
-                    </span>
-                </a>
-            </li>
-            {%- endfor %}
-            <li class="cs-card cs-card-all">
-                <a href="/blog/" class="cs-card-link">
-                    <span class="cs-card-info">
-                        <span class="cs-tag">The journal</span>
-                        <span class="cs-card-title">All stories</span>
-                        <span class="cs-card-meta"><span>Training, nutrition, recovery and member stories</span></span>
-                    </span>
-                    <span class="cs-card-big-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="56" height="56" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
-                </a>
-            </li>
-        </ul>
-
-        <div class="cs-container">
-            <div class="cs-progress" aria-hidden="true"><span class="cs-progress-fill"></span></div>
-        </div>
-    </section>
-
-    <!-- Testimonials - sections/shared/testimonials.html -->
-    {% include "sections/shared/testimonials.html" %}
-
-    <!-- Instagram - sections/shared/instagram.html -->
-    {% include "sections/shared/instagram.html" %}
-
     <!-- Build your week - components/planner.html -->
     {% include "components/planner.html" %}
 
     <!-- Memberships - sections/shared/memberships.html -->
     {% include "sections/shared/memberships.html" %}
 
+    <!-- Testimonials - sections/shared/testimonials.html (on light grey here, see sections.less) -->
+    {% include "sections/shared/testimonials.html" %}
+
     <!-- FAQ - inner/faq.html, the same numbered FAQ as the inner pages -->
-    {% set b = { items: faqs.home, text: "Everything you need to know before your first session." } %}
+    {% set b = { items: faqs.home, text: "Everything you need to know before your first session.", dark: true } %}
     {% include "inner/faq.html" %}
 
-    <!-- ============================================ -->
-    <!--                   Location                   -->
-    <!-- ============================================ -->
+    <!-- Instagram - sections/shared/instagram.html (on light grey, between the black FAQ and the black footer) -->
+    {% include "sections/shared/instagram.html" %}
 
-    <!-- Address and hours come from src/_data/client.js (same as the footer).
-         The map is Google's keyless embed - spaces must be "+" in its q= value, or Google returns a blank 404. -->
-    {%- set fullAddress = client.address.lineOne + ", " + client.address.city + ", " + client.address.state + " " + client.address.zip %}
-    <section id="location" aria-labelledby="location-title">
-        <div class="cs-container">
-            <div class="cs-content">
-                <h2 class="cs-title" id="location-title">
-                    <span class="cs-line">Find</span>
-                    <span class="cs-line cs-accent">Grindhouse</span>
-                </h2>
-                <p class="cs-text">
-                    Our boutique club is on the Queensway in Mississauga. Drop in, say hello, and book your first session.
-                </p>
-
-                <div class="cs-details">
-                    <div class="cs-block">
-                        <span class="cs-label">Address</span>
-                        <address class="cs-address">
-                            {{ client.address.lineOne }}<br>
-                            {{ client.address.city }}, {{ client.address.state }} {{ client.address.zip }}
-                        </address>
-                    </div>
-                    <div class="cs-block">
-                        <span class="cs-label">Hours</span>
-                        <dl class="cs-hours">
-                            {%- for row in client.hours %}
-                            <div class="cs-hours-row">
-                                <dt>{{ row.days }}</dt>
-                                <dd>{{ row.time }}</dd>
-                            </div>
-                            {%- endfor %}
-                        </dl>
-                    </div>
-                    {%- if client.phoneForTel %}
-                    <div class="cs-block">
-                        <span class="cs-label">Phone</span>
-                        <a class="cs-contact" href="tel:{{ client.phoneForTel }}">{{ client.phoneFormatted }}</a>
-                    </div>
-                    {%- endif %}
-                </div>
-
-                <div class="cs-actions">
-                    <a href="https://www.google.com/maps/dir/?api=1&destination={{ fullAddress | urlencode }}" class="cs-button-solid" target="_blank" rel="noopener">Get Directions</a>
-                    <a href="{{ client.address.mapLink }}" class="cs-link" target="_blank" rel="noopener">Open in Google Maps <svg class="cs-arrow" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="square"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-                </div>
-            </div>
-
-            <div class="cs-map">
-                <iframe src="https://maps.google.com/maps?q={{ fullAddress | urlencode | replace('%20', '+') }}&z=15&output=embed" title="Map showing Grindhouse at {{ fullAddress }}" width="800" height="640" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            </div>
-        </div>
-    </section>
 {% endblock %}

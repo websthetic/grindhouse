@@ -219,7 +219,7 @@
 		.cs-li-link {
 			font-family: var(--headerFont);
 			/* 36px - 56px */
-			font-size: clamp(2.25rem, 10vw, 3.5rem);
+			font-size: var(--fs-2xl);
 			font-weight: 800;
 			line-height: 1.1em;
 			text-transform: uppercase;
@@ -356,7 +356,7 @@
 		.cs-li-link {
 			&.cs-drop-link {
 				/* 20px - 28px */
-				font-size: clamp(1.25rem, 5.5vw, 1.75rem);
+				font-size: var(--fs-xl);
 				color: var(--white);
 				opacity: 0.8;
 			}
@@ -532,7 +532,7 @@
 		.cs-drop-title {
 			font-family: var(--subheadFont);
 			/* 18px - 20px */
-			font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+			font-size: var(--fs-lg);
 			font-weight: 700;
 			line-height: 1.2;
 			text-transform: none;
@@ -540,7 +540,7 @@
 		}
 
 		.cs-drop-desc {
-			font-size: (14/16rem);
+			font-size: var(--fs-sm);
 			line-height: 1.5em;
 			white-space: normal;
 			color: var(--white);
@@ -709,7 +709,7 @@
 		}
 
 		.cs-int-title {
-			font-size: var(--h1FontSize);
+			font-size: var(--h1FontSize);;
 			font-weight: 800;
 			line-height: var(--h1LineHeight);
 			text-align: center;
@@ -727,7 +727,7 @@
 
 		.cs-link {
 			/* 14px - 16px */
-			font-size: clamp(0.875rem, 1.5vw, 1rem);
+			font-size: var(--fs-base);
 			line-height: 1.2em;
 			text-decoration: none;
 			color: var(--bodyTextColorWhite);
@@ -909,7 +909,7 @@
 
         .cs-cta-title {
             /* 48px - 88px - matches the section headings */
-            font-size: clamp(3rem, 5.6vw, 5.5rem);
+            font-size: var(--fs-display);
             line-height: 0.95;
             margin: 0;
             color: var(--white);
@@ -922,7 +922,7 @@
             /* room for the slant so the last letter isn't clipped */
             padding-right: 0.08em;
             /* Fire gold - the brand highlight on dark */
-            color: var(--fire);
+            color: var(--redOnDark);
         }
 
         .cs-cta-bar {
@@ -939,7 +939,7 @@
         .cs-cta-prompt {
             font-family: var(--headerFont);
             /* 22px - 32px */
-            font-size: clamp(1.375rem, 2.4vw, 2rem);
+            font-size: var(--fs-xl);
             line-height: 1.1;
             text-transform: uppercase;
             margin: 0;
@@ -972,7 +972,7 @@
         .cs-tagline {
             font-family: var(--headerFont);
             /* 24px - 30px */
-            font-size: clamp(1.5rem, 2.4vw, 1.875rem);
+            font-size: var(--fs-xl);
             line-height: 1.05;
             text-transform: uppercase;
             color: var(--white);
@@ -988,7 +988,7 @@
         }
 
         .cs-text {
-            font-size: (15/16rem);
+            font-size: var(--fs-base);
             line-height: 1.6;
             max-width: (340/16rem);
             margin: 0 0 (24/16rem);
@@ -1041,7 +1041,7 @@
         }
 
         .cs-header {
-            font-size: var(--topperFontSize);
+            font-size: var(--topperFontSize);;
             line-height: var(--topperLineHeight);
             font-weight: 700;
             letter-spacing: 0.12em;
@@ -1053,7 +1053,7 @@
 
         .cs-nav-link,
         .cs-contact-link {
-            font-size: (15/16rem);
+            font-size: var(--fs-base);
             line-height: 1.5;
             text-decoration: none;
             color: var(--white);
@@ -1099,14 +1099,14 @@
             flex-direction: column;
 
             dt {
-                font-size: (14/16rem);
+                font-size: var(--fs-sm);
                 line-height: 1.4;
                 color: var(--white);
                 opacity: 0.6;
             }
 
             dd {
-                font-size: (15/16rem);
+                font-size: var(--fs-base);
                 font-weight: 700;
                 line-height: 1.5;
                 margin: 0;
@@ -1161,13 +1161,13 @@
         }
 
         .cs-copyright {
-            font-size: (13/16rem);
+            font-size: var(--fs-sm);
             color: var(--white);
             opacity: 0.5;
         }
 
         .cs-legal {
-            font-size: inherit;
+            font-size: inherit;;
             color: inherit;
             margin-left: (12/16rem);
             text-decoration: underline;
@@ -1175,7 +1175,7 @@
         }
 
         .cs-top {
-            font-size: (13/16rem);
+            font-size: var(--fs-xs);
             font-weight: 700;
             letter-spacing: 0.08em;
             text-transform: uppercase;
@@ -1241,8 +1241,10 @@
         width: 100%;
         padding: (10/16rem) (16/16rem) calc(0.625rem + env(safe-area-inset-bottom));
         box-sizing: border-box;
-        background-color: var(--nearBlack);
-        border-top: 1px solid rgba(237, 237, 237, 0.15);
+        /* brand red (the deeper shade, so the small line passes contrast in white) with a white button */
+        background-color: var(--primary);
+        --btnBg: var(--white);
+        --btnText: var(--nearBlack);
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -1266,16 +1268,16 @@
 
         .cs-sticky-label {
             font-family: var(--headerFont);
-            font-size: (20/16rem);
+            font-size: var(--fs-lg);
             line-height: 1.1;
             text-transform: uppercase;
             color: var(--white);
         }
 
         .cs-sticky-sub {
-            font-size: (12/16rem);
+            font-size: var(--fs-xs);
             line-height: 1.4;
-            color: rgba(255, 255, 255, 0.65);
+            color: var(--white);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;

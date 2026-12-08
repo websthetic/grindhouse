@@ -13,7 +13,7 @@
         </div>
         <div class="cs-side">
             {% if b.photo %}
-            <div class="cs-picture" data-drift>
+            <div class="cs-picture">
                 <img src="{% getUrl b.photo.src | resize({ width: 900 }) | webp %}" alt="{{ b.photo.alt }}" width="900" height="675" loading="lazy" decoding="async"{% if b.photo.pos %} style="object-position: {{ b.photo.pos }};"{% endif %}>
             </div>
             {% endif %}

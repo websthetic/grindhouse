@@ -12,7 +12,7 @@
         </div>
         <ul class="cs-card-group">
             {% for coach in coaches %}
-            <li class="cs-item" data-drift>
+            <li class="cs-item">
                 <div class="cs-picture">
                     <img src="{% if coach.image.startsWith('/assets/') %}{% getUrl coach.image | resize({ width: 700 }) | webp %}{% else %}{{ coach.image }}{% endif %}" alt="{{ coach.alt | safe }}" width="568" height="600" loading="lazy" decoding="async">
                 </div>
