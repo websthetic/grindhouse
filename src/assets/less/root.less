@@ -87,6 +87,14 @@
 		--fs-display: clamp(3rem, 5.6vw, 5.5rem);
 		--fs-hero: clamp(4.5rem, 7.5vw, 7.5rem);
 
+		/* Cards - one look everywhere: a 1px line, the same inner padding, and on hover the line darkens
+		   (no lifting). Photos use two shapes only: 4:5 portrait and 16:9 landscape. */
+		--card-pad: clamp(1.5rem, 2.5vw, 2.25rem);
+		--card-line: var(--sweat);
+		--card-line-hover: var(--nearBlack);
+		--card-line-dark: rgba(237, 237, 237, 0.15);
+		--card-line-dark-hover: rgba(237, 237, 237, 0.45);
+
 		/* display headlines - League Gothic, a free close match for the logo's Knockout, all caps */
 		--headerFont: "League Gothic", "Anton", Impact, "Arial Narrow", sans-serif;
 		/* smaller headings (card and step titles) - Karla Bold, normal case, per the style guide */

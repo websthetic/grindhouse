@@ -272,8 +272,8 @@
             font-size: var(--fs-sm);
             font-weight: 700;
             line-height: 1.2;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
+            letter-spacing: 0;
+            text-transform: none;
             text-decoration: underline;
             text-underline-offset: 4px;
             color: var(--nearBlack);
@@ -361,7 +361,7 @@
         .cs-card {
             /* 260px - 360px wide, 3:4 */
             width: clamp(16.25rem, 26vw, 22.5rem);
-            aspect-ratio: 3 / 4;
+            aspect-ratio: 4 / 5;
             flex: none;
             scroll-snap-align: start;
         }
@@ -444,11 +444,11 @@
         }
 
         .cs-tag {
-            font-size: var(--fs-xs);
+            font-size: var(--fs-sm);
             font-weight: 700;
             line-height: 1.5;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
+            letter-spacing: 0;
+            text-transform: none;
             margin-bottom: (10/16rem);
             color: rgba(255, 255, 255, 0.7);
         }
@@ -477,10 +477,10 @@
         }
 
         .cs-read {
-            font-size: var(--fs-xs);
+            font-size: var(--fs-sm);
             font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
+            letter-spacing: 0;
+            text-transform: none;
             color: var(--white);
             display: inline-flex;
             align-items: center;
@@ -624,7 +624,7 @@
         .cs-name {
             font-size: var(--fs-base);
             line-height: 1.2em;
-            text-transform: uppercase;
+            text-transform: none;
             font-weight: bold;
             margin: 0 0 (4/16rem);
             color: var(--headerColor);
@@ -1112,11 +1112,11 @@
         }
 
         .cs-label {
-            font-size: var(--topperFontSize);;
+            font-size: var(--fs-sm);;
             font-weight: 700;
             line-height: var(--topperLineHeight);
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
+            letter-spacing: 0;
+            text-transform: none;
             /* brighter red - small red text on dark needs it to stay readable */
             color: var(--redOnDark);
         }
@@ -1166,8 +1166,8 @@
             font-size: var(--fs-sm);
             font-weight: 700;
             line-height: 1.2;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
+            letter-spacing: 0;
+            text-transform: none;
             text-decoration: underline;
             text-underline-offset: 4px;
             color: var(--white);

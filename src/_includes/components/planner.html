@@ -18,7 +18,7 @@
     <div class="cs-container">
         <header class="cs-header">
             <h2 class="cs-title" id="planner-title">
-                <span class="cs-topper">{{ _p.topper or "Build your week" }}</span>
+                {% if _p.topper %}<span class="cs-topper">{{ _p.topper }}</span>{% endif %}
                 <span class="cs-line">{{ _title[0] | safe }}</span>
                 <span class="cs-line cs-accent">{{ _title[1] | safe }}</span>
             </h2>
