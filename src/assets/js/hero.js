@@ -2,7 +2,7 @@
  * Hero parallax + curtain
  *   - the hero stays pinned and the brand statement slides up over it like a curtain (CSS: position sticky);
  *     as it's covered, the headline rises slowly, at a quarter of the scroll speed (parallax) (--cover on the hero, 0 - 1)
- *   - the hero photo moves down at a fraction of the scroll speed, so it drifts behind the headline as you scroll
+ *   - the hero photo rises too, in the same direction as the headline but a little slower, so the two move together
  *     (written to --parallax on the photo; the photo is taller than the hero so no edge ever shows - see critical.less)
  * Visitors who prefer reduced motion get a still photo.
  */
@@ -30,7 +30,8 @@
 		const scrolled = -flow.getBoundingClientRect().top;
 		// nothing to do once the curtain has fully covered it
 		if (scrolled > height * 1.1) return;
-		const shift = clamp(scrolled * SPEED, 0, height * MAX_SHIFT);
+		// negative = upwards, the same way the headline moves
+		const shift = -clamp(scrolled * SPEED, 0, height * MAX_SHIFT);
 		photo.style.setProperty("--parallax", shift.toFixed(1) + "px");
 		hero.style.setProperty("--cover", clamp(scrolled / height, 0, 1).toFixed(4));
 	}
