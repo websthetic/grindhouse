@@ -273,8 +273,7 @@
         padding: var(--sectionPadding);
         /* no bottom padding - the photo and the last step run to the section's edge */
         padding-bottom: 0;
-        /* light - it sits between the dark training and trainers sections */
-        background-color: var(--lightGrey);
+        background-color: var(--nearBlack);
         position: relative;
         z-index: 2;
         /* clip, not hidden - hidden would stop the photo from sticking */
@@ -301,7 +300,7 @@
             line-height: 0.95;
             max-width: none;
             margin: 0;
-            color: var(--nearBlack);
+            color: var(--white);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -326,7 +325,7 @@
             line-height: var(--bodyLargeLineHeight);
             max-width: (440/16rem);
             margin: 0 0 (24/16rem);
-            color: var(--bodyTextColor);
+            color: rgba(255, 255, 255, 0.75);
         }
 
         /* ---------- Steps ---------- */
@@ -352,7 +351,7 @@
             }
 
             &:before {
-                background-color: rgba(17, 17, 17, 0.12);
+                background-color: rgba(237, 237, 237, 0.2);
             }
 
             &:after {
@@ -372,8 +371,8 @@
                 content: "";
                 width: (12/16rem);
                 height: (12/16rem);
-                background-color: var(--lightGrey);
-                border: 2px solid rgba(17, 17, 17, 0.3);
+                background-color: var(--nearBlack);
+                border: 2px solid rgba(237, 237, 237, 0.4);
                 position: absolute;
                 top: (6/16rem);
                 left: (-35/16rem);
@@ -386,7 +385,7 @@
             width: 100%;
             aspect-ratio: 16 / 10;
             margin-bottom: (20/16rem);
-            background-color: #e6e6e6;
+            background-color: var(--charcoal);
             display: block;
             overflow: hidden;
 
@@ -407,7 +406,7 @@
             line-height: 1;
             margin-bottom: (12/16rem);
             color: transparent;
-            -webkit-text-stroke: 1.5px rgba(17, 17, 17, 0.3);
+            -webkit-text-stroke: 1.5px rgba(237, 237, 237, 0.4);
             display: block;
             transition: color 0.4s, -webkit-text-stroke-color 0.4s;
         }
@@ -421,7 +420,7 @@
             letter-spacing: -0.01em;
             text-transform: none;
             margin: 0 0 (14/16rem);
-            color: var(--nearBlack);
+            color: var(--white);
         }
 
         .cs-short {
@@ -429,13 +428,13 @@
             font-weight: 700;
             line-height: 1.4;
             margin: 0 0 (8/16rem);
-            color: var(--nearBlack);
+            color: var(--white);
         }
 
         .cs-long {
             max-width: (480/16rem);
             margin: 0;
-            color: var(--bodyTextColor);
+            color: rgba(255, 255, 255, 0.75);
         }
 
         /* the active step */
